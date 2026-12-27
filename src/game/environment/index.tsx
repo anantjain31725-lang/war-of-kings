@@ -50,6 +50,7 @@ const skyFragment = `
 
 export interface ArenaProps {
   quality: 'low' | 'medium' | 'high'
+  shadowQuality: 'low' | 'medium' | 'high'
   coordinates: boolean
   reducedMotion: boolean
   flipped?: boolean
@@ -69,7 +70,7 @@ function TorchLights({ reducedMotion }: { reducedMotion: boolean }) {
   </>
 }
 
-export function Arena({ quality, coordinates, reducedMotion, flipped = false }: ArenaProps) {
+export function Arena({ quality, shadowQuality, coordinates, reducedMotion, flipped = false }: ArenaProps) {
   const { size } = useThree()
   const isNarrow = size.width / Math.max(1, size.height) < 1
   const originals = useLoader(TextureLoader, maps)
@@ -85,7 +86,7 @@ export function Arena({ quality, coordinates, reducedMotion, flipped = false }: 
   useEffect(() => () => textures.forEach(map => map.dispose()), [textures])
   const [marble, marbleNor, wall, wallNor, wallRough, floor, floorNor, floorRough] = textures
   const low = quality === 'low'
-  const resolution = quality === 'high' ? 2048 : 1024
+  const resolution = shadowQuality === 'high' ? 2048 : 768
   return <>
     <fog attach="fog" args={['#18202f', isNarrow ? 30 : 14, isNarrow ? 64 : 34]} />
     <mesh frustumCulled={false} renderOrder={-1}>
@@ -93,15 +94,15 @@ export function Arena({ quality, coordinates, reducedMotion, flipped = false }: 
       <shaderMaterial side={BackSide} depthWrite={false} vertexShader={skyVertex} fragmentShader={skyFragment} />
     </mesh>
     <hemisphereLight color="#8bb1de" groundColor="#573d2d" intensity={0.65} />
-    <directionalLight key={quality} position={[-6, 9, -3]} color="#ffcc85" intensity={1.66}
-      castShadow={!low} shadow-mapSize-width={resolution} shadow-mapSize-height={resolution}
+    <directionalLight key={shadowQuality} position={[-6, 9, -3]} color="#ffcc85" intensity={1.66}
+      castShadow={shadowQuality !== 'low'} shadow-mapSize-width={resolution} shadow-mapSize-height={resolution}
       shadow-camera-left={-6.3} shadow-camera-right={6.3} shadow-camera-top={6.3} shadow-camera-bottom={-6.3}
       shadow-camera-near={2} shadow-camera-far={21} shadow-normalBias={0.015} shadow-bias={-0.00018} />
     <directionalLight position={[5, 4, 6]} color="#7ba4db" intensity={0.57} />
-    {!low && <TorchLights reducedMotion={reducedMotion} />}
+    {quality === 'high' && <TorchLights reducedMotion={reducedMotion} />}
     <Fortress floor={floor} floorNormal={floorNor} floorRough={floorRough} wall={wall} wallNormal={wallNor} wallRough={wallRough} low={low} />
     <Board marble={marble} marbleNormal={marbleNor} coordinates={coordinates} flipped={flipped} low={low} />
     <Heraldry reducedMotion={reducedMotion} />
-    <Fire reducedMotion={reducedMotion} low={low} />
+    <Fire reducedMotion={reducedMotion} low={quality !== 'high'} />
   </>
 }

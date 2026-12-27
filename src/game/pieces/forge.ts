@@ -34,6 +34,8 @@ function mapUV(finish: Finish, u: number, v: number): [number, number] {
  * multi-bone skin weights for capes, and tile-safe UVs into the 4x4 PBR atlas.
  */
 export class Forge {
+  constructor(private readonly detail = 1) {}
+
   private space = new Matrix4()
   private positions: number[] = []
   private colours: number[] = []
@@ -111,7 +113,9 @@ export class Forge {
    * and Gothic medial front ridge (`keel`) for breastplates and visored helms.
    */
   shell(finish: Finish, sections: Section[], sides = 16, opts: { subdiv?: number, keel?: number, flute?: number, caps?: boolean } = {}) {
-    const { subdiv = sections.length >= 3 ? 2 : 1, keel = 0, flute = 0, caps = true } = opts
+    const { subdiv: subdivisions = sections.length >= 3 ? 2 : 1, keel = 0, flute = 0, caps = true } = opts
+    const subdiv = Math.max(1, Math.round(subdivisions * this.detail))
+    if (sides > 6) sides = Math.max(6, Math.round(sides * this.detail))
     let rings: Section[] = sections
     if (subdiv > 1 && sections.length >= 3) {
       const curvePts = sections.map(([y, rx, rz, z = 0, x = 0]) => [y, rx, rz, z, x] as const)
@@ -199,6 +203,10 @@ export class Forge {
   /** Smooth swept curve tube for crown arches, crossguards, horse reins, trim and handles. */
   tube(finish: Finish, points: Point[], radii: number | number[], tubularSegs = 14, radialSegs = 10) {
     const curve = new CatmullRomCurve3(points.map(p => new Vector3(...p)))
+    if (this.detail < 1) {
+      tubularSegs = Math.min(tubularSegs, Math.max(4, Math.round(tubularSegs * this.detail)))
+      radialSegs = Math.min(radialSegs, Math.max(4, Math.round(radialSegs * this.detail)))
+    }
     const frames = curve.computeFrenetFrames(tubularSegs, false)
     const getRadius = (t: number) => {
       if (typeof radii === 'number') return radii

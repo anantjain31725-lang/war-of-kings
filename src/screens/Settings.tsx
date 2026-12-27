@@ -35,7 +35,7 @@ export function Settings() {
           <option value="low">Off</option><option value="medium">Medium</option><option value="high">High</option>
         </select></label>
       </>}
-      <p>Resolution adapts to frame rate. Medium is tuned for integrated graphics.</p>
+      <p>Medium adapts resolution and scenery detail and uses contact shadows. High keeps full-detail animation and projected shadows.</p>
     </>}
     {tab==='Audio' && <>
       <Check name="muted" label="Mute all"/>

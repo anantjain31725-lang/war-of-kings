@@ -387,8 +387,8 @@ function leg(f: Forge, type: PieceSymbol, side: number) {
   ], 14, { subdiv: 1 })
 }
 
-export function buildModel(type: PieceSymbol) {
-  const f = new Forge()
+export function buildModel(type: PieceSymbol, detail = 1) {
+  const f = new Forge(detail)
   const riding = type === 'n'
   if (riding) horse(f)
   f.frame(riding ? [0, 0.25, -0.03] : [0, 0, 0], [0, 0, 0], () => {

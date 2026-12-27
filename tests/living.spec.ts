@@ -44,9 +44,11 @@ test('Living Chess starts classic, morphs into warriors on capture, returns to c
   await button(page, 'Start battle').click()
   await ready(page)
 
-  // Default mode is Living Chess (classic Staunton resting board).
+  // A fresh match defaults to Warriors. Select Living Chess to verify its transformation.
   await button(page, 'Settings').click()
-  await expect(page.getByRole('combobox', { name: 'Display mode' })).toHaveValue('living')
+  const style = page.getByRole('combobox', { name: 'Display mode' })
+  await expect(style).toHaveValue('hybrid')
+  await style.selectOption('living')
   await button(page, 'Close').click()
   await shot(page, 'living-before')
 
@@ -115,6 +117,10 @@ test('mobile 2D Living Chess auto-plays 3D capture and automatically restores 2D
     await button(page, 'Local multiplayer').tap()
     await button(page, 'Start battle').tap()
     await expect(page.getByLabel('Interactive 2D chess board')).toBeVisible()
+
+    await button(page, 'Settings').tap()
+    await page.getByRole('combobox', { name: 'Display mode' }).selectOption('living')
+    await button(page, 'Close').tap()
 
     // Load quick pawn capture position.
     await button(page, 'More controls').tap()

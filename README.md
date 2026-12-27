@@ -5,7 +5,7 @@ An original medieval chess game blending reliable tactical chess with animated w
 
 Play against Stockfish AI or a friend on the same device. Living Chess, Warriors, and Classic modes are available. Online multiplayer requires a separately hosted room server; GitHub Pages hosts only the frontend.
 
-To see the avatars for the whole match, switch to **3D view** and select **Settings → Gameplay → Display mode → Warriors**. Living Chess starts with traditional pieces and reveals warriors during captures. The 2D board displays traditional chess symbols in every mode.
+Warriors is the default display mode for new settings. Switch to **3D view** to see the avatars on the board. Living Chess starts with traditional pieces and reveals warriors during captures. The 2D board displays traditional chess symbols in every mode.
 
 ![Warriors board](docs/screenshots/04-warriors-board.jpg)
 
@@ -19,7 +19,7 @@ Open http://localhost:5173. Room server runs on port 3210. On Windows, the inclu
 
 - Play against AI (five Stockfish levels), local multiplayer, or private-code rooms (local backend required).
 - Chess rules, legal move hints, promotion, PGN/FEN, save/resume, clocks, draws and checkmate. Private rooms are untimed and in-memory.
-- Living Chess defaults to classic Staunton pieces and transforms the two capture participants. Warriors mode uses the six identifiable avatars with small chess glyphs; Classic uses traditional pieces. Choose display mode in Settings → Gameplay. The 2D tactical view is the narrow-screen default.
+- Living Chess uses classic Staunton pieces at rest and transforms the two capture participants. Warriors mode uses the six identifiable avatars with small chess glyphs; Classic uses traditional pieces. Choose display mode in Settings → Gameplay. The 2D tactical view is the narrow-screen default.
 - Quiet move and capture playback, skip, checkmate surrender and 2D/mobile restoration. Capture visuals are still being refined.
 
 ## Verification
