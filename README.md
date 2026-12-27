@@ -1,0 +1,33 @@
+# War of Kings — V1 Refinement
+An original medieval chess game blending reliable tactical chess with animated warriors in a castle courtyard. This repository begins with the tested V1 refinement snapshot; historical V1 and V2 are preserved separately.
+
+![Warriors board](docs/screenshots/04-warriors-board.jpg)
+
+## Run locally
+Requires Node.js 22.12+ and npm, a current Chromium-based browser with WebGL 2 for 3D.
+
+    npm ci
+    npm run dev
+
+Open http://localhost:5173. Room server runs on port 3210. On Windows, the included Start War of Kings.cmd is an alternative launcher.
+
+- Play against AI (five Stockfish levels), local multiplayer, or private-code rooms (local backend required).
+- Chess rules, legal move hints, promotion, PGN/FEN, save/resume, clocks, draws and checkmate. Private rooms are untimed and in-memory.
+- Living Chess defaults to classic Staunton pieces and transforms the two capture participants. Warriors mode uses the six identifiable avatars with small chess glyphs; Classic uses traditional pieces. Choose display mode in Settings → Gameplay. The 2D tactical view is the narrow-screen default.
+- Quiet move and capture playback, skip, checkmate surrender and 2D/mobile restoration. Capture visuals are still being refined.
+
+## Verification
+    npm run lint
+    npm test
+    npm run build
+    npm run e2e
+
+Browser tests use Microsoft Edge by default; install the appropriate supported browser before running them. Stockfish is prepared from the locked npm dependency. No installed dependencies, local secrets, or build output is tracked.
+
+- [Delivery baseline and limitations](docs/DELIVERY.md)
+- [Development roadmap](ROADMAP.md)
+- [Contribution and review workflow](CONTRIBUTING.md)
+- [Asset licenses and provenance](ASSET_LICENSES.md)
+
+## Status
+Development repository, not a public hosted playable release. Local/AI play works; a separate deployed backend is required for internet-accessible rooms. Original source and project assets are GPL-3.0-or-later; third-party assets retain their own licenses.

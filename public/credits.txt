@@ -1,0 +1,29 @@
+WAR OF KINGS
+
+Original project code, courtyard geometry, animated rigs, procedural PBR
+materials, Classic Staunton pieces, vector chess glyphs and effects
+Licensed under the GNU General Public License v3 or later.
+See the project LICENSE and ASSET_LICENSES.md.
+
+Textures and HDRI from Poly Haven under CC0
+Marble Rock 01 and Monastery Stone Floor by Amal Kumar
+Castle Wall Slates by Rob Tuytel
+Qwantani Dusk 2 (Pure Sky) HDRI by Greg Zaal and Jarod Guest
+https://polyhaven.com/license
+
+Original generated menu art by OpenAI ImageGen
+Original generated instrumental theme, ambience and effects by OpenAI Sound
+
+Cinzel and Source Sans 3 under SIL OFL 1.1
+Lucide icons by the Lucide contributors and Cole Bemis under ISC and MIT
+
+Stockfish 19 Lite and Stockfish.js 19.0.2
+Stockfish authors, Nathan Rugg and contributors
+GNU GPL v3. License at /engine/COPYING.txt
+Source https://github.com/nmrugg/stockfish.js/tree/v19.0.2
+
+chess.js by Jeff Hlywa and contributors under BSD-2-Clause
+Three.js, React, React Three Fiber, drei, Zustand, Socket.IO and Howler.js
+
+The production build includes dependency notices in /third-party-licenses.md.
+The source tree includes additional documentation in ASSET_LICENSES.md.
