@@ -30,7 +30,7 @@ function Reflections() {
       const map = generator.fromScene(studio,.035)
       disposedMap = map
       scene.environment = map.texture
-      scene.environmentIntensity = .42
+      scene.environmentIntensity = .32
       studio.dispose()
       generator.dispose()
     }
@@ -40,7 +40,7 @@ function Reflections() {
       const map = generator.fromEquirectangular(hdr)
       disposedMap = map
       scene.environment = map.texture
-      scene.environmentIntensity = .44
+      scene.environmentIntensity = .34
       hdr.dispose()
       generator.dispose()
     }).catch(fallback)
@@ -168,7 +168,7 @@ function Battlefield() {
           <Board/>
           {ready && <Army/>}
           {ready && !visible && <Ready loaded={()=>setVisible(true)}/>}
-          {sequence?.move.captured && !options.reduced && !options.fast && <Impact seq={sequence}/>}
+          {sequence?.battle && !options.reduced && !options.fast && <Impact seq={sequence}/>}
         </Suspense>
         <PerformanceMonitor bounds={() => [29,52]} onDecline={() => setCap(c => Math.max(.72,c-.2))}
           onIncline={() => setCap(c => Math.min(1.5,c+.1))}/>

@@ -60,6 +60,7 @@ function LedgerRows({moves}:{moves:Move[]}) {
   }
   return <div className="ledger-scroll" ref={list}>
     {!rows.size && <p>Awaiting first move</p>}
+    {rows.size > 0 && <div className="ledger-columns"><span>Move</span><span>White</span><span>Black</span></div>}
     {[...rows.entries()].map(([n,row])=><div className="move" key={n}><span>{n}.</span><b>{row.w || '…'}</b><b>{row.b}</b></div>)}
   </div>
 }
@@ -113,10 +114,11 @@ export function Game() {
     s.thinking ? 'AI thinking' : selectedPiece && selected ? pieceTitles[selectedPiece.type] + ' · ' + units[selectedPiece.type] + ' · ' + selected : sideName[turn] + ' to move'
   const waiting = room && !room.started
   const confirm = {restart:()=>start(),resign,draw:agreeDraw,exit:menu}
-  const cinematic = !!(sequence && (sequence.cinematic || sequence.finale>0))
+  const showSkip = !!(sequence && (sequence.battle || sequence.finale > 0))
+  const cinematic = !!(sequence && (sequence.cinematic || (!sequence.battle && sequence.finale > 0)))
   const effectiveView = boardView === 'auto' ? (viewport.isPortraitNarrow ? '2d' : '3d') : boardView
   const is2D = effectiveView === '2d'
-  const showCaptureOverlay = is2D && cinematic && pieceStyle !== 'classic'
+  const showCaptureOverlay = is2D && showSkip && pieceStyle !== 'classic'
   const show3DCanvas = !is2D || showCaptureOverlay
   const toggleView = () => useOptions.getState().update({ boardView: is2D ? '3d' : '2d' })
   useEffect(() => {
@@ -269,12 +271,12 @@ export function Game() {
         </div>
       )}
 
-      {cinematic && (!is2D || showCaptureOverlay) && <button className="skip mobile-skip" onClick={()=>skip()}><SkipForward size={18}/> Skip</button>}
+      {showSkip && (!is2D || showCaptureOverlay) && <button className="skip mobile-skip" onClick={()=>skip()}><SkipForward size={18}/> Skip</button>}
       {sharedModals}
     </main>
   }
 
-  return <main className={cinematic ? 'game cinematic' : 'game'}>
+  return <main className={`game${cinematic ? ' cinematic' : ''}${is2D ? ' view-2d' : ' view-3d'}`}>
     {show3DCanvas ? (
       <div className={is2D ? 'cinematic-overlay' : undefined} style={is2D ? undefined : { position: 'absolute', inset: 0 }}>
         <BattlefieldBoundary onReturnToMenu={is2D ? skip : menu}>
@@ -319,7 +321,7 @@ export function Game() {
       <IconButton label={is2D ? 'Switch to 3D view' : 'Switch to 2D board'} icon={is2D ? Box : LayoutGrid} onClick={toggleView}/>
       <IconButton label="Flip board" icon={ArrowLeftRight} onClick={()=>set({flipped:!s.flipped})}/>
     </div>
-    {cinematic && (!is2D || showCaptureOverlay) && <button className="skip" onClick={()=>skip()}><SkipForward size={16}/> Skip <kbd>Space</kbd></button>}
+    {showSkip && (!is2D || showCaptureOverlay) && <button className="skip" onClick={()=>skip()}><SkipForward size={16}/> Skip <kbd>Space</kbd></button>}
     {sharedModals}
   </main>
 }

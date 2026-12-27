@@ -6,8 +6,8 @@ import { Blocks, useGeometry } from './blocks'
 
 function chessTiles() {
   const tiles = new Blocks(3.85)
-  const ivory = new Color(1.18, 1.22, 1.29)
-  const slate = new Color(0.055, 0.102, 0.184)
+  const ivory = new Color(1.13, 1.08, .98)
+  const slate = new Color(.105, .147, .20)
   for (let rank = 1; rank <= 8; rank++) {
     for (let file = 0; file < 8; file++) {
       const tile = new RoundedBoxGeometry(0.992, 0.095, 0.992, 1, 0.012)
@@ -131,7 +131,6 @@ function Coordinates({ flipped }: { flipped: boolean }) {
 interface BoardProps {
   marble: Texture
   marbleNormal: Texture
-  marbleRough: Texture
   coordinates: boolean
   flipped: boolean
   low: boolean
@@ -141,25 +140,24 @@ interface BoardProps {
 function polishMarble(shader: Parameters<MeshStandardMaterial['onBeforeCompile']>[0]) {
   shader.fragmentShader = shader.fragmentShader.replace('#include <map_fragment>', `
     vec3 stone = texture2D(map, vMapUv).rgb;
-    diffuseColor.rgb *= mix(vec3(.33, .273, .21), stone, .68);
+    diffuseColor.rgb *= mix(vec3(.56, .50, .43), stone, .22);
   `)
 }
 
-export function Board({ marble, marbleNormal, marbleRough, coordinates, flipped, low }: BoardProps) {
+export function Board({ marble, marbleNormal, coordinates, flipped, low }: BoardProps) {
   const squares = useGeometry(chessTiles)
   const base = useGeometry(dais)
   const filigree = useGeometry(inlay)
-  const marbleScale = useMemo(() => new Vector2(0.2, 0.2), [])
+  const marbleScale = useMemo(() => new Vector2(.10, .10), [])
   return <group>
     <mesh geometry={squares} receiveShadow>
       <meshStandardMaterial
         map={marble}
         normalMap={low ? null : marbleNormal}
-        roughnessMap={low ? null : marbleRough}
         normalScale={marbleScale}
         vertexColors
-        roughness={low ? 0.48 : 0.68}
-        metalness={0.05}
+        roughness={.76}
+        metalness={.015}
         onBeforeCompile={polishMarble}
       />
     </mesh>

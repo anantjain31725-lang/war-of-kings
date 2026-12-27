@@ -19,6 +19,7 @@ export interface Options {
   ambient: number
   muted: boolean
   cinematics: boolean
+  extendedCombat: boolean
   speed: number
   hints: boolean
   coordinates: boolean
@@ -32,7 +33,7 @@ export interface Options {
 }
 export const defaults: Options = {
   graphics: 'medium', ...presets.medium, master: .68, music: .4, combat: .8, ambient: .32, muted: false,
-  cinematics: true, speed: 1, hints: true, coordinates: true, autoRotate: false,
+  cinematics: true, extendedCombat: false, speed: 1, hints: true, coordinates: true, autoRotate: false,
   reduced: typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches,
   fast: false,
   pieceStyle: 'living',

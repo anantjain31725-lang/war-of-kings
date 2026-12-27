@@ -20,8 +20,8 @@ export function Settings() {
   const s = useOptions()
   const [tab,setTab] = useState('Gameplay')
   return <>
-    <div className="choices">{['Gameplay','Graphics','Audio'].map(t=>
-      <button key={t} className={tab===t?'chosen':''} onClick={()=>setTab(t)}>{t}</button>)}</div>
+    <div className="choices settings-tabs" role="group" aria-label="Settings category">{['Gameplay','Graphics','Audio'].map(t=>
+      <button key={t} aria-pressed={tab===t} className={tab===t?'chosen':''} onClick={()=>setTab(t)}>{t}</button>)}</div>
     {tab==='Graphics' && <>
       <label className="setting">Quality<select value={s.graphics} onChange={e=>{
         const graphics = e.target.value as Options['graphics']
@@ -58,7 +58,13 @@ export function Settings() {
       <Check name="showMinimap" label="2D board minimap"/>
       <Check name="showHoverName" label="Hover piece names"/>
       <Check name="fast" label="Fast play"/>
-      <Check name="cinematics" label="Cinematic combat"/>
+      <label className="setting">Capture animation<select
+        value={!s.cinematics ? 'simple' : s.extendedCombat ? 'cinematic' : 'quick'}
+        onChange={e=>s.update({cinematics: e.target.value !== 'simple', extendedCombat: e.target.value === 'cinematic'})}>
+        <option value="quick">Quick Battle</option>
+        <option value="cinematic">Extended Cinematic</option>
+        <option value="simple">Traditional Capture</option>
+      </select></label>
       <Range name="speed" label="Animation speed" min={.5} max={2} step={.25}/>
       <Check name="hints" label="Legal move indicators"/>
       <Check name="coordinates" label="Board coordinates"/>

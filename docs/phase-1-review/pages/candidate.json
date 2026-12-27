@@ -1,0 +1,216 @@
+{
+  "url": "http://127.0.0.1:4199/war-of-kings/",
+  "assets": [
+    {
+      "path": "assets/king.png",
+      "bytes": 2273412,
+      "sha256": "916b546200267a0c94c8b2203aca98a00706f53a19c89d8a2b8dac49f97d7945",
+      "contentType": "image/png"
+    },
+    {
+      "path": "credits.txt",
+      "bytes": 1234,
+      "sha256": "7754e26b1e62a25d59eb426f35307b5fcb8293a6c08cb4901a2f519dfad674ed",
+      "contentType": "text/plain"
+    },
+    {
+      "path": "engine/stockfish.js",
+      "bytes": 28360,
+      "sha256": "2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c",
+      "contentType": "text/javascript"
+    },
+    {
+      "path": "engine/stockfish.wasm",
+      "bytes": 1845971,
+      "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+      "contentType": "application/wasm"
+    },
+    {
+      "path": "engine/COPYING.txt",
+      "bytes": 35821,
+      "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+      "contentType": "text/plain"
+    },
+    {
+      "path": "assets/audio/foley.mp3",
+      "bytes": 361364,
+      "sha256": "3f5c767583069c51048c6c72b80b7b099b114eac583c447aa0b082f78068875a",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "path": "assets/audio/score.mp3",
+      "bytes": 998492,
+      "sha256": "d0ed10f566164e61c6d86f4277f18ce8248bc5281b070648852c5b6fd7d2d18f",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "path": "assets/audio/wind.mp3",
+      "bytes": 429788,
+      "sha256": "484931f57a9b54c8ff55cb60965f5635ba47680da5b8624418b277972efb7f1f",
+      "contentType": "audio/mpeg"
+    },
+    {
+      "path": "assets/textures/castle_wall_slates_diff_1k.jpg",
+      "bytes": 625282,
+      "sha256": "1c42fe616560553caf8f61f298750e6a2cee06bf2a4af9156a930057d02da003",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/textures/castle_wall_slates_nor_gl_1k.jpg",
+      "bytes": 1072473,
+      "sha256": "9be1475eb6dde811e8cea0f950f2700ed75bc23c7b3fd66b6d7731c639b7faba",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/textures/castle_wall_slates_rough_1k.jpg",
+      "bytes": 517739,
+      "sha256": "57f07432fea65e2282b31fc730978d5ae98a3cb432c3f7e48f5b9892c3104d6d",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/textures/dusk_sky_1k.hdr",
+      "bytes": 1166018,
+      "sha256": "56dc9cb681f2641c08377e20e83fa5e4865fd900bcce26a15a1883580139b5e2",
+      "contentType": ""
+    },
+    {
+      "path": "assets/textures/marble_rock_01_diff_1k.jpg",
+      "bytes": 972626,
+      "sha256": "dcceb9961c1200d6c857006db0fbfaef92fd6734e626d9587eae5691e6c0262c",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/textures/marble_rock_01_nor_gl_1k.jpg",
+      "bytes": 906767,
+      "sha256": "f58278371ae22559bf290348771b6ec83cc591d5eeba60c9671df4f16013901e",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/textures/marble_rock_01_rough_1k.jpg",
+      "bytes": 552714,
+      "sha256": "04bb741d081383e8b0e1dcee84a0acdba2ba95df8c6af2579937ebf4fd97913e",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/textures/monastery_stone_floor_diff_1k.jpg",
+      "bytes": 766525,
+      "sha256": "8e52ec982469ce9da312cefe3126c1dff05b7150234971bc6dff6e31c3c584ae",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/textures/monastery_stone_floor_nor_gl_1k.jpg",
+      "bytes": 1063115,
+      "sha256": "f2f1c3e8d52c1e3a49ef59695743872f2adaa57bc0d3f64b129ce988966162c1",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/textures/monastery_stone_floor_rough_1k.jpg",
+      "bytes": 477972,
+      "sha256": "8d987222b727442c11c30cd4d8a32ed48f02e46683acd088d994baef5bf311a9",
+      "contentType": "image/jpeg"
+    },
+    {
+      "path": "assets/models/materials/b-albedo.png",
+      "bytes": 293662,
+      "sha256": "bfc8069f1ff9f2227a79d2e21e9e51fd3790bb5f30957e9153e6cb1e003f4abe",
+      "contentType": "image/png"
+    },
+    {
+      "path": "assets/models/materials/normal.png",
+      "bytes": 327033,
+      "sha256": "8e1fcdc5242d4a76551c1deb478e44a90aea14cf1536e764872cf5fd83ada741",
+      "contentType": "image/png"
+    },
+    {
+      "path": "assets/models/materials/orm.png",
+      "bytes": 140451,
+      "sha256": "991bdef331d0e39b938d491764b91bd57a9e0fd99ecd54d40e61af402b91ff06",
+      "contentType": "image/png"
+    },
+    {
+      "path": "assets/models/materials/w-albedo.png",
+      "bytes": 330077,
+      "sha256": "38b4dbea7848dc0e81a1c0c4637b12ebc1603246bc792108ed7916e07171e001",
+      "contentType": "image/png"
+    },
+    {
+      "path": "assets/models/p.glb",
+      "bytes": 576392,
+      "sha256": "f3480a245136bbc46c1ae1674e0293837c913b0add9a4a02c36c75c8b19052e6",
+      "contentType": "model/gltf-binary",
+      "skins": 1
+    },
+    {
+      "path": "assets/models/n.glb",
+      "bytes": 1009712,
+      "sha256": "4cb648b3e688c9c3b3664068caad22be8656e9c5b82ca85b7cf74127086995ee",
+      "contentType": "model/gltf-binary",
+      "skins": 1
+    },
+    {
+      "path": "assets/models/b.glb",
+      "bytes": 626264,
+      "sha256": "b439a23668bb0ecce7bb65dbb74b5a7ed2001a3970c78baf370f82059f3f9b86",
+      "contentType": "model/gltf-binary",
+      "skins": 1
+    },
+    {
+      "path": "assets/models/r.glb",
+      "bytes": 568200,
+      "sha256": "88a0fe402f24d6f7d76f17660e510837dd758c72cf17d7f5bf05a38afc8481c9",
+      "contentType": "model/gltf-binary",
+      "skins": 1
+    },
+    {
+      "path": "assets/models/q.glb",
+      "bytes": 646748,
+      "sha256": "8b13d47fff2f97e9c637774496b4dc1f28c4713bc3c3ca9c8868fa065dce6ac6",
+      "contentType": "model/gltf-binary",
+      "skins": 1
+    },
+    {
+      "path": "assets/models/k.glb",
+      "bytes": 644788,
+      "sha256": "b08b0a52299b4f8789886db1ca5b9ff49e345ea3dce5ce6de9f094b583d3cff4",
+      "contentType": "model/gltf-binary",
+      "skins": 1
+    }
+  ],
+  "browser": "159.0.4402.78",
+  "browserAssetResponses": {
+    "": 200,
+    "assets/index-BhZAlkVU.css": 200,
+    "assets/index-D3atYFmj.js": 200,
+    "assets/king.png": 200,
+    "assets/cinzel-latin-700-normal-Dkw14w9r.woff2": 200,
+    "assets/cinzel-latin-600-normal-Dd5YO2UX.woff2": 200,
+    "assets/source-sans-3-latin-400-normal-DQi5PRDE.woff2": 200,
+    "assets/audio/score.mp3": 200,
+    "assets/audio/wind.mp3": 200,
+    "assets/audio/foley.mp3": 200,
+    "assets/Battlefield-Cvp9bxKZ.js": 200,
+    "assets/index-kcjL-ecJ.js": 200,
+    "assets/models/p.glb": 200,
+    "assets/models/materials/w-albedo.png": 200,
+    "assets/models/materials/b-albedo.png": 200,
+    "assets/models/materials/normal.png": 200,
+    "assets/models/materials/orm.png": 200,
+    "assets/models/n.glb": 200,
+    "assets/models/r.glb": 200,
+    "assets/models/b.glb": 200,
+    "assets/models/q.glb": 200,
+    "assets/models/k.glb": 200,
+    "assets/textures/marble_rock_01_diff_1k.jpg": 200,
+    "assets/textures/castle_wall_slates_diff_1k.jpg": 200,
+    "assets/textures/marble_rock_01_nor_gl_1k.jpg": 200,
+    "assets/textures/castle_wall_slates_nor_gl_1k.jpg": 200,
+    "assets/textures/castle_wall_slates_rough_1k.jpg": 200,
+    "assets/textures/monastery_stone_floor_diff_1k.jpg": 200,
+    "assets/textures/monastery_stone_floor_nor_gl_1k.jpg": 200,
+    "assets/textures/monastery_stone_floor_rough_1k.jpg": 200,
+    "assets/textures/dusk_sky_1k.hdr": 200,
+    "assets/source-sans-3-latin-600-normal-DeckBYAU.woff2": 200,
+    "engine/stockfish.js": 200,
+    "engine/stockfish.wasm": 200
+  }
+}

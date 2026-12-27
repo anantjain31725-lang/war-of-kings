@@ -1,8 +1,8 @@
 import { describe, expect, test } from 'vitest'
 import { Vector3 } from 'three'
 import {
-  clash, duelProgress, ease, frame, guard, impact, landing, reaction, sequence,
-  sequencePhase, strike, transformIn, transformInProgress, transformOut, transformOutProgress,
+  clash, duelTime, duelProgress, ease, frame, guard, impact, landing, reaction, sequence,
+  sequencePhase, strike, transformInProgress, transformOutProgress,
 } from '../src/game/combat/timeline'
 import { safeCameraPosition } from '../src/game/camera/Rig'
 import { readGame } from '../src/game/engine/rules'
@@ -28,8 +28,9 @@ describe('combat timeline', () => {
   })
   test('approaches, impacts, defeats and then schedules the surrender before completion', () => {
     const seq = sequence(mate, true, options)
-    expect(seq.cinematic).toBe(true)
-    expect(seq.finale).toBeGreaterThan(0)
+    expect(seq.battle).toBe(true)
+    expect(seq.cinematic).toBe(false)
+    expect(seq.finale).toBe(2700)
     expect(frame(seq, seq.start - 500).progress).toBe(0)
     expect(frame(seq, seq.start + seq.duration * impact).progress).toBeCloseTo(impact)
     expect(reaction(impact - 0.01).action).toBe('defend')
@@ -52,6 +53,7 @@ describe('combat timeline', () => {
     const walk = sequence(ordinary, false, options)
     expect(walk.cinematic).toBe(false)
     expect(walk.finale).toBe(0)
+    expect(walk.duration).toBe(250)
     const tactical = sequence(mate, false, { ...options, cinematics: false })
     expect(tactical.duration).toBeLessThan(movie.duration)
     expect(tactical.cinematic).toBe(false)
@@ -83,8 +85,17 @@ describe('combat timeline', () => {
 
     const cap = sequence(mate, true, livingOptions)
     expect(cap.living).toBe(true)
-    expect(cap.cinematic).toBe(true)
-    expect(cap.duration).toBeGreaterThan(4500)
+    expect(cap.cinematic).toBe(false)
+    expect(cap.duration).toBe(2200)
+    const transformIn = duelTime(cap, 0)
+    const transformOut = duelTime(cap, 1)
+    expect(duelTime(cap, impact)).not.toBeCloseTo(transformIn + (transformOut - transformIn) * impact)
+    for (const cue of [.36, clash, impact, landing, .9]) {
+      expect(duelProgress(cap, duelTime(cap, cue))).toBeCloseTo(cue)
+    }
+    expect(sequence(mate, false, { ...options, pieceStyle: 'hybrid' }).duration).toBe(1800)
+    expect(sequence(mate, false, { ...livingOptions, extendedCombat: true })).toMatchObject({ cinematic: true, duration: 5400 })
+    expect(sequence(mate, false, { ...options, pieceStyle: 'hybrid', extendedCombat: true }).duration).toBe(4200)
     expect(sequencePhase(cap, 0.05)).toBe('transform-in')
     expect(transformInProgress(cap, transformIn * 0.5)).toBeCloseTo(0.5)
     expect(duelProgress(cap, transformIn)).toBeCloseTo(0)

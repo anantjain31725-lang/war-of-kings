@@ -1,0 +1,62 @@
+{
+  "browser": "159.0.4402.78",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "renderer": {
+    "gpu": "ANGLE (AMD, AMD Radeon(TM) 660M (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+    "buffer": [
+      1440,
+      900
+    ]
+  },
+  "coldReadyMs": 4510,
+  "living": {
+    "idle": {
+      "frames": 176,
+      "ms": 3021,
+      "fps": 58.3,
+      "p95Ms": 17.1
+    },
+    "normal": {
+      "frames": 11,
+      "ms": 334,
+      "fps": 32.9,
+      "p95Ms": 133.4
+    },
+    "capture": {
+      "frames": 134,
+      "ms": 5391,
+      "fps": 24.9,
+      "p95Ms": 83.3
+    }
+  },
+  "warriors": {
+    "idle": {
+      "frames": 59,
+      "ms": 3038,
+      "fps": 19.4,
+      "p95Ms": 83.5
+    },
+    "pointer": {
+      "frames": 41,
+      "ms": 3021,
+      "fps": 13.6,
+      "p95Ms": 83.8
+    },
+    "normal": {
+      "frames": 5,
+      "ms": 334,
+      "fps": 15,
+      "p95Ms": 100.3
+    },
+    "capture": {
+      "frames": 80,
+      "ms": 4208,
+      "fps": 19,
+      "p95Ms": 116.9
+    }
+  },
+  "pageErrors": []
+}
