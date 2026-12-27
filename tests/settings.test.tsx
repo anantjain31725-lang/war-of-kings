@@ -32,7 +32,7 @@ test('graphics choices apply their preset and custom shadow and resolution value
 
 test('muting, fast mode, reduced motion, display mode and minimap are independent',()=>{
   render(<Settings/>)
-  expect(useOptions.getState().pieceStyle).toBe('living')
+  expect(useOptions.getState().pieceStyle).toBe('hybrid')
   fireEvent.change(screen.getByRole('combobox',{name:'Display mode'}),{target:{value:'classic'}})
   fireEvent.click(screen.getByLabelText('2D board minimap'))
   fireEvent.click(screen.getByLabelText('Hover piece names'))

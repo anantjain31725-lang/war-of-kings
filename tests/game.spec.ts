@@ -50,6 +50,29 @@ test('real board, combat, skip, restart, saves, settings and game records',async
   await expect(page.getByRole('group', { name: 'Piece display mode' })).toHaveCount(0)
   await expect(page.getByLabel('2D tactical board minimap')).toHaveCount(0)
   await shot(page,'courtyard')
+  // An idle frame can be reused, but scroll/zoom must wake the renderer.
+  const draws = await page.evaluateHandle(() => {
+    let count = 0
+    const WebGL = WebGL2RenderingContext.prototype
+    const original = WebGL.drawElements
+    WebGL.drawElements = function (...args) {
+      count++
+      return original.apply(this, args)
+    }
+    return () => count
+  })
+  await page.mouse.move(12, 66)
+  await page.waitForTimeout(500)
+  const resting = await draws.evaluate(sample => sample())
+  await page.waitForTimeout(400)
+  expect(await draws.evaluate(sample => sample())).toBe(resting)
+  await page.mouse.move(720, 420)
+  await page.mouse.wheel(0, -120)
+  await expect.poll(() => draws.evaluate(sample => sample())).toBeGreaterThan(resting)
+  await draws.dispose()
+  await button(page,'More controls').click()
+  await button(page,'Reset camera').click()
+  await page.waitForTimeout(700)
   // Hover White Queen d1 to verify piece-name tooltip
   const qCam = new PerspectiveCamera(38,1440/900,.06,95)
   qCam.position.set(0,12.6,7.2); qCam.lookAt(0,-.25,0); qCam.updateMatrixWorld()

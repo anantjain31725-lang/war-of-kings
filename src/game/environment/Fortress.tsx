@@ -86,7 +86,7 @@ function rampart() {
 }
 
 function ground() {
-  const surface = new PlaneGeometry(27, 27, 108, 108)
+  const surface = new PlaneGeometry(27, 27, 64, 64)
   surface.rotateX(-Math.PI / 2)
   surface.translate(0, -0.514, 0)
   const { position, uv } = surface.attributes

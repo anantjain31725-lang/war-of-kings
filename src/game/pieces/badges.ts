@@ -1,18 +1,11 @@
-import { CanvasTexture, SRGBColorSpace } from 'three'
+import { CanvasTexture, InstancedBufferAttribute, PlaneGeometry, ShaderMaterial, SRGBColorSpace } from 'three'
 import type { Color, PieceSymbol } from 'chess.js'
 import { chessGlyphPaths } from '../../components/ChessIcons'
 
-const cache = new Map<string, CanvasTexture>()
+const classes = ['p', 'n', 'b', 'r', 'q', 'k'] as const
+let atlas: CanvasTexture | undefined
 
-/**
- * Generates a crisp circular medallion CanvasTexture displaying a high-contrast
- * standard Staunton chess silhouette for warrior class markers.
- */
-export function pieceBadgeTexture(type: PieceSymbol, color: Color): CanvasTexture {
-  const key = color + type
-  const existing = cache.get(key)
-  if (existing) return existing
-
+function drawBadge(type: PieceSymbol, color: Color) {
   const size = 128
   const canvas = document.createElement('canvas')
   canvas.width = canvas.height = size
@@ -65,15 +58,56 @@ export function pieceBadgeTexture(type: PieceSymbol, color: Color): CanvasTextur
   ctx.stroke(path)
   ctx.restore()
 
-  const texture = new CanvasTexture(canvas)
-  texture.colorSpace = SRGBColorSpace
-  texture.anisotropy = 4
-  texture.needsUpdate = true
-  cache.set(key, texture)
-  return texture
+  return canvas
 }
 
-export function disposeBadgeTextures() {
-  for (const tex of cache.values()) tex.dispose()
-  cache.clear()
+function badgeAtlas() {
+  if (atlas) return atlas
+  const canvas = document.createElement('canvas')
+  canvas.width = 128 * classes.length
+  canvas.height = 256
+  const ctx = canvas.getContext('2d')!
+  classes.forEach((type, i) => {
+    ctx.drawImage(drawBadge(type, 'w'), i * 128, 0)
+    ctx.drawImage(drawBadge(type, 'b'), i * 128, 128)
+  })
+  atlas = new CanvasTexture(canvas)
+  atlas.colorSpace = SRGBColorSpace
+  return atlas
+}
+
+export function createBadgeBatch() {
+  const geometry = new PlaneGeometry(.31, .31)
+  const tile = new InstancedBufferAttribute(new Float32Array(32 * 2), 2)
+  geometry.setAttribute('tile', tile)
+  const material = new ShaderMaterial({
+    uniforms: { atlas: { value: badgeAtlas() } },
+    transparent: true,
+    depthWrite: false,
+    toneMapped: false,
+    vertexShader: `
+      attribute vec2 tile;
+      varying vec2 badgeUv;
+      void main() {
+        vec3 ground = instanceMatrix[3].xyz;
+        vec2 toward = cameraPosition.xz - ground.xz;
+        ground.xz += .42 * toward / max(length(toward), .001);
+        vec4 eye = viewMatrix * vec4(ground, 1.);
+        eye.xy += position.xy * instanceMatrix[0][0];
+        gl_Position = projectionMatrix * eye;
+        badgeUv = (uv + tile) / vec2(6., 2.);
+      }`,
+    fragmentShader: `
+      uniform sampler2D atlas;
+      varying vec2 badgeUv;
+      void main() {
+        gl_FragColor = texture2D(atlas, badgeUv);
+        #include <colorspace_fragment>
+      }`,
+  })
+  return { geometry, material, tile }
+}
+
+export function badgeColumn(type: PieceSymbol) {
+  return classes.indexOf(type)
 }

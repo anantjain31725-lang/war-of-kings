@@ -1,6 +1,6 @@
 import {
-  AnimationMixer, Group, LoopOnce, SkinnedMesh,
-  Sphere, Vector3, type AnimationAction,
+  AnimationMixer, Group, LoopOnce, Mesh, SkinnedMesh,
+  Sphere, Vector3, type AnimationAction, type BufferGeometry,
 } from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 import { clone } from 'three/addons/utils/SkeletonUtils.js'
@@ -12,6 +12,7 @@ import { motion, type Action } from './motion.ts'
 export type { Action }
 
 const models = new Map<PieceSymbol, SkinnedMesh>()
+const boardModels = new Map<PieceSymbol, BufferGeometry>()
 let loading: Promise<{ fallbacks: PieceSymbol[] }> | undefined
 const fallbacks: PieceSymbol[] = []
 const classes: PieceSymbol[] = ['p', 'n', 'r', 'b', 'k', 'q']
@@ -36,26 +37,56 @@ async function loadModel(type: PieceSymbol, loader: GLTFLoader) {
   }
 }
 
+async function loadBoardModel(type: PieceSymbol, loader: GLTFLoader) {
+  try {
+    const gltf = await loader.loadAsync(import.meta.env.BASE_URL + 'assets/models/board/' + type + '.glb')
+    const mesh = gltf.scene.getObjectByName(type)
+    if (mesh instanceof Mesh) boardModels.set(type, mesh.geometry)
+  } catch {
+    // A deployment missing an optional LOD can still draw the full-resolution sculpture.
+  }
+}
+
 export function preloadWarriors() {
   if (!loading) {
     const loader = new GLTFLoader()
-    loading = Promise.all([...classes.map(type => loadModel(type, loader)), preloadArmyMaterials()]).then(() => ({ fallbacks: [...fallbacks] }))
+    loading = Promise.all([
+      ...classes.map(type => loadModel(type, loader)),
+      ...classes.map(type => loadBoardModel(type, loader)),
+      preloadArmyMaterials(),
+    ]).then(() => ({ fallbacks: [...fallbacks] }))
   }
   return loading
 }
 
-export function createWarrior(type: PieceSymbol, color: Color) {
+export function boardGeometry(type: PieceSymbol) {
   if (!models.has(type)) register(type, buildModel(type))
-  const model = clone(models.get(type)!) as SkinnedMesh
-  model.material = armyMaterial(color)
-  model.castShadow = model.receiveShadow = true
-  // The board uses a low-poly hit area instead of skinning triangles for every pointer event.
-  model.raycast = () => {}
-  // Conservative per-instance bounds also enclose the outstretched sword, lance and the fall.
-  model.boundingSphere = new Sphere(new Vector3(0, 0.72, 0), 1.55)
+  return boardModels.get(type) ?? models.get(type)!.geometry
+}
+
+export function createWarrior(type: PieceSymbol, color: Color) {
+  const tacticalGeometry = boardGeometry(type)
+  const template = models.get(type)!
+  const material = armyMaterial(color)
+  const rest = new Mesh(tacticalGeometry, material)
+  rest.castShadow = rest.receiveShadow = true
+  rest.raycast = () => {}
   const root = new Group()
-  root.add(model)
-  const mixer = new AnimationMixer(model)
+  root.add(rest)
+  let animated: { mesh: SkinnedMesh, mixer: AnimationMixer } | undefined
+
+  function getAnimated() {
+    if (!animated) {
+      const mesh = clone(template) as SkinnedMesh
+      mesh.material = material
+      mesh.castShadow = mesh.receiveShadow = true
+      mesh.raycast = () => {}
+      mesh.boundingSphere = new Sphere(new Vector3(0, .72, 0), 1.55)
+      animated = { mesh, mixer: new AnimationMixer(mesh) }
+    }
+    return animated
+  }
+
   let active: AnimationAction | undefined
   let previous: AnimationAction | undefined
   let current: Action | undefined
@@ -63,7 +94,19 @@ export function createWarrior(type: PieceSymbol, color: Color) {
   let lastTime = -Infinity
   const offset = Math.random()
 
-  function pose(action: Action, progress: number, elapsedSeconds: number) {
+  function pose(action: Action, progress: number, elapsedSeconds: number, still?: 'board' | 'detail') {
+    if (still && action === 'idle') {
+      if (animated?.mesh.parent === root) root.remove(animated.mesh)
+      if (rest.parent !== root) root.add(rest)
+      const geometry = still === 'board' ? tacticalGeometry : template.geometry
+      if (rest.geometry !== geometry) rest.geometry = geometry
+      return
+    }
+    const { mesh: model, mixer } = getAnimated()
+    if (model.parent !== root) {
+      root.remove(rest)
+      root.add(model)
+    }
     const fraction = Math.min(1, Math.max(0, progress))
     if (action !== current || !active) {
       previous?.stop()
@@ -96,10 +139,12 @@ export function createWarrior(type: PieceSymbol, color: Color) {
   }
 
   function dispose() {
-    mixer.stopAllAction()
-    mixer.uncacheRoot(model)
+    if (animated) {
+      animated.mixer.stopAllAction()
+      animated.mixer.uncacheRoot(animated.mesh)
+      animated.mesh.skeleton.dispose()
+    }
     active = previous = undefined
-    model.skeleton.dispose()
   }
-  return { root, mesh: model, pose, dispose }
+  return { root, sculpture: rest, get mesh() { return getAnimated().mesh }, pose, dispose }
 }

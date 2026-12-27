@@ -36,7 +36,7 @@ export const defaults: Options = {
   cinematics: true, extendedCombat: false, speed: 1, hints: true, coordinates: true, autoRotate: false,
   reduced: typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches,
   fast: false,
-  pieceStyle: 'living',
+  pieceStyle: 'hybrid',
   boardView: 'auto',
   showMinimap: false,
   showHoverName: true,

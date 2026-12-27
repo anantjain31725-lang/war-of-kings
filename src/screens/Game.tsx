@@ -1,10 +1,11 @@
-import { lazy, Suspense, useEffect, useState, useRef } from 'react'
+import { lazy, Suspense, useEffect, useState, useRef, memo } from 'react'
 import {
   ArrowLeft, ArrowLeftRight, Settings as Gear, RotateCcw, FastForward, Camera, Eye,
   Flag, Handshake, History, FileText, Undo2, BookOpen, SkipForward, Shield, Swords,
   LayoutGrid, Box, MoreHorizontal,
 } from 'lucide-react'
 import { type Color, type Move } from 'chess.js'
+import { useShallow } from 'zustand/react/shallow'
 import { online } from '../multiplayer'
 import { useMatch, start, menu, undo, skip, resign, agreeDraw, clocks, play } from '../store/match'
 import { useOptions } from '../store/settings'
@@ -20,16 +21,17 @@ import { BattlefieldBoundary } from '../game/BattlefieldBoundary'
 
 const Battlefield = lazy(()=>import('../game/Battlefield'))
 
-function Player({color, compact = false}:{color: Color, compact?: boolean}) {
-  const state = useMatch()
-  const {game,config,history,sequence} = state
+const Player = memo(function Player({color, compact = false}:{color: Color, compact?: boolean}) {
+  const { turn,config,history } = useMatch(useShallow(s => ({
+    turn: s.sequence?.move.color ?? s.game.turn(), config: s.config, history: s.history,
+  })))
   const [now,setNow] = useState(Date.now)
   useEffect(()=>{
     if (!config.minutes) return
     const timer = setInterval(()=>setNow(Date.now()),200)
     return ()=>clearInterval(timer)
   },[config.minutes])
-  const active = (sequence?.move.color ?? game.turn()) === color
+  const active = turn === color
   const player = config.mode === 'local' ? color==='w' ? 'Player 1' : 'Player 2' :
     config.side===color ? 'You' : config.mode === 'ai' ? 'AI · '+config.level : 'Opponent'
   const captured = history.filter(m=>m.color===color && m.captured)
@@ -46,9 +48,9 @@ function Player({color, compact = false}:{color: Color, compact?: boolean}) {
         </div>
       )}
     </div>
-    {config.minutes>0 && <time>{formatTime(Math.ceil(clocks(state,now)[color]/1000)*1000)}</time>}
+    {config.minutes>0 && <time>{formatTime(Math.ceil(clocks(useMatch.getState(),now)[color]/1000)*1000)}</time>}
   </div>
-}
+})
 
 function LedgerRows({moves}:{moves:Move[]}) {
   const list = useRef<HTMLDivElement>(null)
@@ -92,18 +94,28 @@ const panels = {
 }
 type Panel = keyof typeof panels
 
+function HoverPiece() {
+  const hovered = useMatch(s => s.hovered)
+  const hoveredPiece = useMatch(useShallow(s => s.hovered && !s.sequence ? s.game.get(s.hovered) : null))
+  const showHoverName = useOptions(o=>o.showHoverName)
+  if (!hovered || !hoveredPiece || !showHoverName) return null
+  return <div className="hover-pill" aria-live="off">
+      <ChessGlyph type={hoveredPiece.type} color={hoveredPiece.color} size={18}/>
+      <strong>{hoveredPiece.color === 'w' ? 'White' : 'Black'} {pieceTitles[hoveredPiece.type]}</strong>
+      <span>{hovered}</span>
+    </div>
+}
+
 export function Game() {
-  const s = useMatch()
+  const s = useMatch(useShallow(({ hovered: _hovered, ...state }) => state))
   const viewport = useViewport()
-  const {game,history,sequence,config,room,result,promotion,selected,hovered,notice} = s
+  const {game,history,sequence,config,room,result,promotion,selected,notice} = s
   const [panel,setPanel] = useState<Panel|null>(null)
   const [ledger,setLedger] = useState(true)
   const fast = useOptions(o=>o.fast)
   const pieceStyle = useOptions(o=>o.pieceStyle)
   const boardView = useOptions(o=>o.boardView)
   const showMinimap = useOptions(o=>o.showMinimap)
-  const showHoverName = useOptions(o=>o.showHoverName)
-  const hoveredPiece = hovered && showHoverName && !sequence ? game.get(hovered) : null
   const selectedPiece = selected ? game.get(selected) : null
   const set = useMatch.setState
   const close = ()=>setPanel(null)
@@ -301,11 +313,7 @@ export function Game() {
     <div className="players top"><Player color={top}/></div>
     <div className="players bottom"><Player color={other(top)}/></div>
     <div aria-live="polite" className={'turn '+(game.inCheck()?'check':'')}><Swords size={16}/>{status}</div>
-    {hoveredPiece && hovered && !is2D && <div className="hover-pill" aria-live="off">
-      <ChessGlyph type={hoveredPiece.type} color={hoveredPiece.color} size={18}/>
-      <strong>{hoveredPiece.color === 'w' ? 'White' : 'Black'} {pieceTitles[hoveredPiece.type]}</strong>
-      <span>{hovered}</span>
-    </div>}
+    {!is2D && <HoverPiece/>}
     {ledger && <Ledger moves={history}/>}
     {showMinimap && !cinematic && !is2D && <Minimap/>}
     {room && !waiting && <div className="room">Room {room.code} {!room.connected?' · Reconnecting…':!room.opponentConnected?' · Opponent disconnected':''}</div>}

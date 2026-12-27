@@ -41,12 +41,21 @@ export function safeCameraPosition(position: Vector3, focus: Vector3) {
   return position
 }
 export function Rig() {
-  const {camera,gl,size} = useThree()
+  const {camera,gl,size,invalidate} = useThree()
   const {sequence, flipped, spectate, resetCamera} = useMatch(useShallow(s => ({
     sequence: s.sequence, flipped: s.flipped, spectate: s.spectate, resetCamera: s.resetCamera,
   })))
   const reduced = useOptions(s => s.reduced)
-  const orbit = useMemo(() => new OrbitControls(camera,gl.domElement), [camera,gl])
+  const orbit = useMemo(() => new OrbitControls(camera), [camera])
+  useLayoutEffect(() => {
+    orbit.connect(gl.domElement)
+    const redraw = () => invalidate()
+    orbit.addEventListener('change', redraw)
+    return () => {
+      orbit.removeEventListener('change', redraw)
+      orbit.dispose()
+    }
+  }, [orbit, gl, invalidate])
   const transition = useRef<{time:number, from:Spherical, delta:number, target:Spherical} | null>(null)
   const aspect = size.width / Math.max(1, size.height)
   const isNarrow = aspect < 1
@@ -70,12 +79,13 @@ export function Rig() {
       camera.fov = targetFov
       camera.updateProjectionMatrix()
     }
-    return () => orbit.dispose()
-  }, [orbit, camera, distance, isNarrow])
+    invalidate()
+  }, [orbit, camera, distance, isNarrow, invalidate])
   useLayoutEffect(() => {
     orbit.autoRotate = spectate && !reduced
     orbit.autoRotateSpeed = .45
-  }, [orbit,spectate,reduced])
+    invalidate()
+  }, [orbit,spectate,reduced,invalidate])
   useLayoutEffect(() => {
     if (!combat) return
     const previous = saved.current.copy(camera.position)
@@ -96,12 +106,14 @@ export function Rig() {
       camera.lookAt(origin)
       first.current = false
       transition.current = null
+      invalidate()
       return
     }
     const from = new Spherical().setFromVector3(camera.position)
     const target = new Spherical().setFromVector3(goal)
     const delta = Math.atan2(Math.sin(target.theta-from.theta),Math.cos(target.theta-from.theta))
     transition.current = { time:performance.now(), from, target, delta }
+    invalidate()
   }, [camera,flipped,resetCamera,distance,reduced]) // eslint-disable-line react-hooks/exhaustive-deps
   useFrame((_,dt) => {
     const now = performance.now()
@@ -114,8 +126,10 @@ export function Rig() {
           tween.from.phi + p*(tween.target.phi-tween.from.phi),
           tween.from.theta + tween.delta*p)
         if (p === 1) transition.current = null
+        else invalidate()
       }
-      orbit.update(dt)
+      orbit.update(Math.min(dt, .05))
+      if (orbit.autoRotate) invalidate()
       return
     }
     const { progress:rawT, endProgress:end } = frame(sequence,now)

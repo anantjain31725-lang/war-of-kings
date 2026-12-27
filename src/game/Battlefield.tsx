@@ -1,9 +1,11 @@
 import { memo, useEffect, useLayoutEffect, useState, useCallback, useRef, Suspense, type RefObject } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { PerformanceMonitor, Stats } from '@react-three/drei'
+import { Stats } from '@react-three/drei'
+import { useShallow } from 'zustand/react/shallow'
 import { HDRLoader } from 'three/addons/loaders/HDRLoader.js'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import { ACESFilmicToneMapping, EquirectangularReflectionMapping, PMREMGenerator, PCFShadowMap } from 'three'
+import { ACESFilmicToneMapping, DataUtils, EquirectangularReflectionMapping, PMREMGenerator, PCFShadowMap, type DataTexture } from 'three'
+import { AdaptiveResolution, adaptiveScales } from './AdaptiveResolution'
 import { Army } from './board/Army'
 import { Impact } from './combat/Effects'
 import { Arena } from './environment'
@@ -17,8 +19,34 @@ import { menu, useMatch } from '../store/match'
 import { useOptions } from '../store/settings'
 import { useViewport } from '../hooks/useViewport'
 
-function Reflections() {
-  const {scene,gl} = useThree()
+function downsampleReflection(hdr: DataTexture) {
+  const { data, width, height } = hdr.image
+  if (!(data instanceof Uint16Array) || width < 1024 || height % 2 || width % 2) return
+  const sizeX = width / 2
+  const sizeY = height / 2
+  const pixels = new Uint16Array(sizeX * sizeY * 4)
+  const { fromHalfFloat, toHalfFloat } = DataUtils
+  for (let y = 0; y < sizeY; y++) {
+    for (let x = 0; x < sizeX; x++) {
+      const source = ((y * 2) * width + x * 2) * 4
+      const target = (y * sizeX + x) * 4
+      for (let channel = 0; channel < 3; channel++) {
+        const a = source + channel
+        const b = a + width * 4
+        pixels[target + channel] = toHalfFloat(.25 * (
+          fromHalfFloat(data[a]) + fromHalfFloat(data[a + 4])
+          + fromHalfFloat(data[b]) + fromHalfFloat(data[b + 4])
+        ))
+      }
+      pixels[target + 3] = 0x3c00
+    }
+  }
+  hdr.image = { data: pixels, width: sizeX, height: sizeY }
+  hdr.needsUpdate = true
+}
+
+function Reflections({ full }: { full: boolean }) {
+  const {scene,gl,invalidate} = useThree()
   useEffect(() => {
     let active = true
     let disposedMap: { dispose: () => void } | null = null
@@ -31,16 +59,19 @@ function Reflections() {
       disposedMap = map
       scene.environment = map.texture
       scene.environmentIntensity = .32
+      invalidate()
       studio.dispose()
       generator.dispose()
     }
     loader.loadAsync(import.meta.env.BASE_URL + 'assets/textures/dusk_sky_1k.hdr').then(hdr => {
       if (!active) { hdr.dispose(); generator.dispose(); return }
+      if (!full) downsampleReflection(hdr)
       hdr.mapping = EquirectangularReflectionMapping
       const map = generator.fromEquirectangular(hdr)
       disposedMap = map
       scene.environment = map.texture
       scene.environmentIntensity = .34
+      invalidate()
       hdr.dispose()
       generator.dispose()
     }).catch(fallback)
@@ -50,7 +81,7 @@ function Reflections() {
       disposedMap?.dispose()
       generator.dispose()
     }
-  },[gl,scene])
+  },[gl,scene,invalidate,full])
   return null
 }
 
@@ -62,10 +93,13 @@ function Ready({loaded}: {loaded:()=>void}) {
 }
 
 function PhaseProbe({ container }: { container: RefObject<HTMLDivElement | null> }) {
+  const seq = useMatch(s => s.sequence)
+  const invalidate = useThree(s => s.invalidate)
+  useLayoutEffect(() => { invalidate() }, [seq, invalidate])
   useFrame(() => {
+    if (seq) invalidate()
     const el = container.current
     if (!el) return
-    const seq = useMatch.getState().sequence
     const phase = seq ? sequencePhase(seq, frame(seq, performance.now()).progress) : 'idle'
     if (el.dataset.phase !== phase) el.dataset.phase = phase
   })
@@ -84,24 +118,41 @@ function BoardShadows({ ready, quality, contextLost }: { ready: boolean; quality
   useLayoutEffect(() => {
     renderer.shadowMap.needsUpdate = true
   }, [renderer, ready, history, pieceStyle, quality, sequence, contextLost])
+  const lastUpdate = useRef(-Infinity)
   useFrame(() => {
-    if (sequence) renderer.shadowMap.needsUpdate = true
+    const now = performance.now()
+    if (quality !== 'low' && sequence && now - lastUpdate.current >= 32) {
+      renderer.shadowMap.needsUpdate = true
+      lastUpdate.current = now
+    }
   })
   return null
 }
 
 function Battlefield() {
-  const options = useOptions()
+  const options = useOptions(useShallow(s => ({
+    graphics: s.graphics, shadows: s.shadows, resolution: s.resolution,
+    coordinates: s.coordinates, reduced: s.reduced, fast: s.fast,
+  })))
   const viewport = useViewport()
   const sequence = useMatch(s => s.sequence)
   const flipped = useMatch(s => s.flipped)
   const containerRef = useRef<HTMLDivElement>(null)
   const mobileDefault = options.graphics === 'medium' && (viewport.isMobile || viewport.isCoarse)
-  const effectiveShadows = mobileDefault ? 'low' : options.shadows
+  const adaptive = options.graphics === 'medium'
+  const [tier, setTier] = useState(1)
+  const [sceneTier, setSceneTier] = useState(1)
+  useEffect(() => {
+    if (!sequence) setSceneTier(tier)
+  }, [sequence, tier])
+  const changeTier = useCallback((direction: number) => {
+    setTier(current => Math.max(0, Math.min(adaptiveScales.length - 1, current + direction)))
+  }, [])
+  const sceneQuality = mobileDefault || (adaptive && sceneTier >= 2) ? 'low' : options.shadows
+  const effectiveShadows = adaptive ? 'low' : options.shadows
   const effectiveRes = mobileDefault ? Math.min(options.resolution, 1.05) : options.resolution
   const [ready, setReady] = useState(false)
   const [visible, setVisible] = useState(false)
-  const [cap,setCap] = useState(mobileDefault ? 1.1 : 1.5)
   const [contextLost, setContextLost] = useState(false)
   const [attempt, setAttempt] = useState(0)
   const [hasWebGL] = useState(supportsWebGL)
@@ -135,10 +186,10 @@ function Battlefield() {
       onReturnToMenu={menu}
     />
   }
-  const dpr = Math.min(window.devicePixelRatio,effectiveRes,cap)
+  const dpr = Math.min(window.devicePixelRatio,effectiveRes) * (adaptive ? adaptiveScales[tier] : 1)
   return <BattlefieldBoundary onReturnToMenu={menu} onRetry={retry}>
     <div ref={containerRef} className="battlefield" data-ready={visible && !contextLost} data-phase="idle">
-      <Canvas key={attempt} shadows={{type:PCFShadowMap}} dpr={dpr}
+      <Canvas key={attempt} frameloop={options.graphics === 'high' && !options.reduced ? 'always' : 'demand'} shadows={effectiveShadows === 'low' ? false : {type:PCFShadowMap}} dpr={dpr}
         gl={{antialias:true,alpha:false,powerPreference:'high-performance',toneMapping:ACESFilmicToneMapping,toneMappingExposure:0.96}}
         camera={{fov:38,near:.06,far:95,position:[0,12.6,7.2]}}
         onCreated={({gl}) => {
@@ -162,16 +213,15 @@ function Battlefield() {
         <Rig/>
         <PhaseProbe container={containerRef}/>
         <Suspense fallback={null}>
-          <Reflections/>
+          <Reflections full={options.graphics === 'high'}/>
           <BoardShadows ready={ready} quality={effectiveShadows} contextLost={contextLost}/>
-          <Arena quality={effectiveShadows} coordinates={options.coordinates} flipped={flipped} reducedMotion={options.reduced}/>
+          <Arena quality={sceneQuality} shadowQuality={effectiveShadows} coordinates={options.coordinates} flipped={flipped} reducedMotion={options.reduced}/>
           <Board/>
           {ready && <Army/>}
           {ready && !visible && <Ready loaded={()=>setVisible(true)}/>}
           {sequence?.battle && !options.reduced && !options.fast && <Impact seq={sequence}/>}
         </Suspense>
-        <PerformanceMonitor bounds={() => [29,52]} onDecline={() => setCap(c => Math.max(.72,c-.2))}
-          onIncline={() => setCap(c => Math.min(1.5,c+.1))}/>
+        <AdaptiveResolution enabled={adaptive} change={changeTier}/>
         {import.meta.env.DEV && new URLSearchParams(location.search).has('stats') && <Stats/>}
       </Canvas>
       {!visible && !contextLost && <div className="loading">Entering the courtyard…</div>}

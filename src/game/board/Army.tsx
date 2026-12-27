@@ -1,18 +1,19 @@
-import { useEffect, useMemo, useRef } from 'react'
+import { memo, useEffect, useMemo, useRef, type RefObject } from 'react'
 import { useFrame, type ThreeEvent } from '@react-three/fiber'
 import { Chess, type Color, type PieceSymbol, type Square } from 'chess.js'
 import {
-  Vector3, MathUtils, Mesh, Plane, PlaneGeometry, RingGeometry, MeshBasicMaterial,
-  ShaderMaterial, BoxGeometry, CylinderGeometry, DoubleSide, type Group, type Sprite,
+  Vector3, MathUtils, Mesh, Plane, PlaneGeometry, RingGeometry, MeshBasicMaterial, Matrix4, type InstancedMesh, type InstancedBufferAttribute,
+  ShaderMaterial, BoxGeometry, CylinderGeometry, DoubleSide, type Group,
 } from 'three'
 import { useMatch, select } from '../../store/match'
 import { useOptions, type PieceStyle } from '../../store/settings'
 import { center, squareAt } from './coordinates'
 import { capturedAt, castle, other } from '../engine/rules'
-import { createWarrior, type Action } from '../pieces'
+import { boardGeometry, createWarrior, type Action } from '../pieces'
+import { armyMaterial } from '../pieces/materials'
 import { height } from '../pieces/models'
 import { createClassicPiece } from '../pieces/classic'
-import { pieceBadgeTexture } from '../pieces/badges'
+import { badgeColumn, createBadgeBatch } from '../pieces/badges'
 import {
   clamp, duelProgress, ease, frame, clash, guard, impact, reaction, strike,
   transformInProgress, transformOutProgress, type Sequence,
@@ -24,10 +25,48 @@ export function Army() {
   const position = useMatch(s => s.sequence?.move.before ?? s.game.fen())
   const pieceStyle = useOptions(s => s.pieceStyle)
   const pieces = useMemo(() => new Chess(position).board().flat().filter(p => !!p), [position])
-  return <>{pieces.map(p => <UnitActor key={p.square + p.type + p.color + pieceStyle} {...p} seq={sequence} pieceStyle={pieceStyle}/>)}</>
+  const shadows = useRef<InstancedMesh>(null)
+  const badges = useRef<InstancedMesh>(null)
+  const isWarriors = pieceStyle === 'hybrid'
+  const badgeBatch = useMemo(() => isWarriors ? createBadgeBatch() : null, [isWarriors])
+  useEffect(() => () => {
+    badgeBatch?.geometry.dispose()
+    badgeBatch?.material.dispose()
+  }, [badgeBatch])
+  const high = useOptions(s => s.graphics === 'high')
+  const sculptures = useRef(new Map<string, InstancedMesh>())
+  const { batches, slots } = useMemo(() => {
+    const batches = new Map<string, { type: PieceSymbol, color: Color, count: number }>()
+    const slots = pieces.map(piece => {
+      const key = piece.color + piece.type
+      const batch = batches.get(key) ?? { type: piece.type, color: piece.color, count: 0 }
+      batches.set(key, batch)
+      return batch.count++
+    })
+    return { batches, slots }
+  }, [pieces])
+  useFrame(({ camera }) => {
+    for (const batch of sculptures.current.values()) batch.visible = camera.position.y > 6.5
+  })
+  const useBatches = isWarriors && !high && !sequence?.cinematic && !sequence?.finale
+  return <>
+    <instancedMesh ref={shadows} args={[shadowPlane, contact, 32]} count={pieces.length} frustumCulled={false} renderOrder={3} raycast={() => {}}/>
+    {badgeBatch && <instancedMesh ref={badges} args={[badgeBatch.geometry, badgeBatch.material, 32]} count={pieces.length} frustumCulled={false} renderOrder={8} raycast={() => {}}/>}
+    {useBatches && [...batches].map(([key, batch]) =>
+      <instancedMesh key={key} ref={mesh => {
+        if (mesh) sculptures.current.set(key, mesh)
+        else sculptures.current.delete(key)
+      }}
+      args={[boardGeometry(batch.type), armyMaterial(batch.color), 32]} count={batch.count}
+      frustumCulled={false} castShadow receiveShadow raycast={() => {}}/>
+    )}
+    {pieces.map((p, index) => <UnitActor key={p.square + p.type + p.color + pieceStyle} {...p}
+      seq={sequence} pieceStyle={pieceStyle} high={high} shadows={shadows} badges={badges}
+      sculptures={sculptures} slot={slots[index]} index={index}/>)}
+  </>
 }
 
-type Unit = { square: Square, type: PieceSymbol, color: Color, seq: Sequence | null, pieceStyle: PieceStyle }
+type Unit = { square: Square, type: PieceSymbol, color: Color, seq: Sequence | null, pieceStyle: PieceStyle, high: boolean, shadows: RefObject<InstancedMesh | null>, badges: RefObject<InstancedMesh | null>, sculptures: RefObject<Map<string, InstancedMesh>>, slot: number, index: number }
 const facing = { w: Math.PI, b: 0 }
 const ground = new Plane(new Vector3(0,1,0),0)
 
@@ -47,10 +86,18 @@ function pickWarrior(event: ThreeEvent<MouseEvent>, square: Square) {
   select(square)
 }
 
-const shadowPlane = new PlaneGeometry(.88,.84)
+const shadowPlane = new PlaneGeometry(.88,.84).rotateX(-Math.PI / 2)
 const contact = new ShaderMaterial({
   transparent:true, depthWrite:false,
-  vertexShader: 'varying vec2 coord; void main(){coord=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',
+  vertexShader: `varying vec2 coord;
+    void main() {
+      coord = uv;
+      vec4 vertex = vec4(position, 1.);
+      #ifdef USE_INSTANCING
+        vertex = instanceMatrix * vertex;
+      #endif
+      gl_Position = projectionMatrix * modelViewMatrix * vertex;
+    }`,
   fragmentShader: 'varying vec2 coord; void main(){gl_FragColor=vec4(.025,.018,.012,.68*(1.-smoothstep(.05,.5,length(coord-.5))));}',
 })
 const warriorHitAreas = {
@@ -66,7 +113,7 @@ const baseRingGeo = new RingGeometry(.355, .398, 32)
 const baseRingMatW = new MeshBasicMaterial({ color: '#9cc4ff', transparent: true, opacity: .62, depthWrite: false, side: DoubleSide, toneMapped: false })
 const baseRingMatB = new MeshBasicMaterial({ color: '#d93848', transparent: true, opacity: .68, depthWrite: false, side: DoubleSide, toneMapped: false })
 
-function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
+const UnitActor = memo(function UnitActor({square, type, color, seq, pieceStyle, high, shadows, badges, sculptures, slot, index}: Unit) {
   const move = seq?.move
   const attacking = move?.from === square
   const defending = !!(move?.captured && capturedAt(move) === square)
@@ -112,15 +159,11 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
   const vx = (dx - fx) / dist, vz = (dz - fz) / dist
   const sign = color === 'w' ? -1 : 1
   const phase = x * 3.3 + z * 2.7
-  const shadow = useMemo(() => {
-    const mesh = new Mesh(shadowPlane,contact)
-    mesh.rotation.x = -Math.PI/2
-    mesh.position.y = .012
-    mesh.renderOrder = 3
-    mesh.raycast = () => {}
-    return mesh
-  },[])
-  const badgeTex = useMemo(() => isWarriorStyle ? pieceBadgeTexture(type, color) : null, [isWarriorStyle, type, color])
+  const sculptureMatrix = useMemo(() => new Matrix4(), [])
+  const lastSculpture = useMemo(() => ({ batch: undefined as InstancedMesh | undefined, slot: -1, batched: false }), [])
+  const shadowVisible = useRef(true)
+  const lastShadow = useMemo(() => ({ x: NaN, z: NaN, scale: NaN, index: -1 }), [])
+  const shadowMatrix = useMemo(() => new Matrix4(), [])
   const baseRing = useMemo(() => {
     const mesh = new Mesh(baseRingGeo, color === 'w' ? baseRingMatW : baseRingMatB)
     mesh.rotation.x = -Math.PI/2
@@ -129,7 +172,8 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
     mesh.raycast = () => {}
     return mesh
   },[color])
-  const badgeRef = useRef<Sprite>(null)
+  const badgeMatrix = useMemo(() => new Matrix4(), [])
+  const lastBadge = useMemo(() => ({ x: NaN, z: NaN, scale: NaN, index: -1 }), [])
   const inCinematic = !!seq && !reduced && (seq.cinematic || seq.finale > 0)
   const showBaseRing = highlighted && !inCinematic
 
@@ -138,10 +182,12 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
     const cRoot = classicActor?.root
     const wRoot = warriorActor?.root
     const pRoot = promotedClassicActor?.root
+    const canUseSculpture = (reduced || !high) && !selected && !attacking && !defending && !rookMove
+    const still = canUseSculpture ? (camera.position.y > 6.5 ? 'board' : 'detail') : undefined
 
     const setActor = (
       root: Group | undefined,
-      actor: { pose: (action: Action, progress: number, elapsedSeconds: number) => void } | null,
+      actor: { pose: (action: Action, progress: number, elapsedSeconds: number, still?: 'board' | 'detail') => void } | null,
       visible: boolean,
       px: number, py: number, pz: number,
       rotY: number,
@@ -152,15 +198,16 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
       if (!root || !actor) return
       root.visible = visible
       if (!visible) return
-      root.position.set(px, py, pz)
-      root.rotation.y = rotY
-      root.scale.setScalar(Math.max(0.01, sc))
-      actor.pose(action, clamp(val), time + 20 + phase)
+      if (root.position.x !== px || root.position.y !== py || root.position.z !== pz) root.position.set(px, py, pz)
+      if (root.rotation.y !== rotY) root.rotation.y = rotY
+      const scale = Math.max(.01, sc)
+      if (root.scale.x !== scale) root.scale.setScalar(scale)
+      actor.pose(action, clamp(val), time + 20 + phase, still)
     }
 
     const baseRotY = facing[color]
     if (pRoot) pRoot.visible = false
-    shadow.visible = true
+    shadowVisible.current = true
     baseRing.visible = showBaseRing && !defending
 
     if (!seq || !move) {
@@ -184,7 +231,7 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
         if (cRoot) cRoot.visible = false
         if (wRoot) wRoot.visible = false
         if (pRoot) pRoot.visible = false
-        shadow.visible = false
+        shadowVisible.current = false
         return
       }
       const rx = attacking || rookMove ? tx : x
@@ -238,7 +285,7 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
       const rotY = baseRotY + Math.atan2(-vx * sign, -vz * sign) * ease(t / 0.185) - recoil * 0.36 + stagger * 0.32
       const px = x + vx * offset, pz = z + vz * offset
       const alive = t < 0.91
-      shadow.visible = t < 0.844
+      shadowVisible.current = t < 0.844
       const hitAction: Action = block && t < impact ? 'defend' : (reaction(t).action as Action)
       const hitVal = block && t < impact ? guard(t) : reaction(t).value
       if (pieceStyle === 'classic') {
@@ -309,7 +356,7 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
         py = arc * 0.63
         px += vz * arc * 0.54
         pz -= vx * arc * 0.54
-        shadow.visible = arc < 0.01
+        shadowVisible.current = arc < 0.01
       }
       const action: Action = bind && t >= 0.18 && t < 0.36 ? 'bind'
         : t < 0.36 ? (dist > 1.6 ? 'run' : 'walk')
@@ -329,7 +376,7 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
     // Quiet move or castling rook move (never transforms in Living Chess!)
     const p = ease(rawT)
     const cavalry = type === 'n'
-    shadow.visible = !cavalry || p < 0.01 || p > 0.99
+    shadowVisible.current = !cavalry || p < 0.01 || p > 0.99
     const xFirst = Math.abs(tx - x) > Math.abs(tz - z)
     const px = MathUtils.lerp(x, tx, cavalry ? (xFirst ? ease(p * 1.5) : ease(3 * p - 2)) : p)
     const py = cavalry ? Math.sin(Math.PI * p) * 0.35 : 0
@@ -345,22 +392,46 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
     }
   })
 
-  useFrame(({camera}) => {
-    const badge = badgeRef.current
-    const warrior = warriorActor?.root
-    if (!badge || !warrior) return
-    // Keep the symbol near the visible edge of the avatar's square.
-    const { x, z } = warrior.position
-    const dx = camera.position.x - x
-    const dz = camera.position.z - z
-    const offset = .42 / (Math.hypot(dx, dz) || 1)
-    badge.visible = warrior.visible
-    badge.position.set(x + dx * offset, .16, z + dz * offset)
+  useFrame(() => {
+    const warriorRoot = warriorActor?.root
+    const sculpture = warriorActor?.sculpture
+    const batch = sculptures.current.get(color + type)
+    const batched = !!(batch?.visible && warriorRoot?.visible && sculpture?.parent === warriorRoot && sculpture?.geometry === batch.geometry)
+    if (sculpture) sculpture.visible = !batched
+    if (batch && (batch !== lastSculpture.batch || slot !== lastSculpture.slot || batched !== lastSculpture.batched)) {
+      if (batched && warriorRoot) sculptureMatrix.compose(warriorRoot.position, warriorRoot.quaternion, warriorRoot.scale)
+      else sculptureMatrix.makeScale(0, 0, 0)
+      batch.setMatrixAt(slot, sculptureMatrix)
+      batch.instanceMatrix.needsUpdate = true
+      Object.assign(lastSculpture, { batch, slot, batched })
+    }
+    const promotedRoot = promotedClassicActor?.root
+    const active = warriorRoot?.visible ? warriorRoot : promotedRoot?.visible ? promotedRoot : classicActor?.root
+    const px = active?.position.x ?? x
+    const pz = active?.position.z ?? z
+    const scale = active?.visible && shadowVisible.current ? active.scale.x : 0
+    if (shadows.current && (lastShadow.x !== px || lastShadow.z !== pz || lastShadow.scale !== scale || lastShadow.index !== index)) {
+      shadows.current.setMatrixAt(index, shadowMatrix.makeScale(scale, 1, scale).setPosition(px, .012, pz))
+      shadows.current.instanceMatrix.needsUpdate = true
+      Object.assign(lastShadow, { x: px, z: pz, scale, index })
+    }
+    const badgeScale = warriorRoot?.visible && !inCinematic && !defending && !(attacking && move?.captured) ? 1 : 0
+    if (badges.current && (lastBadge.x !== px || lastBadge.z !== pz || lastBadge.scale !== badgeScale || lastBadge.index !== index)) {
+      if (lastBadge.index !== index) {
+        const tile = badges.current.geometry.getAttribute('tile') as InstancedBufferAttribute
+        tile.setXY(index, badgeColumn(type), color === 'w' ? 1 : 0)
+        tile.needsUpdate = true
+      }
+      badges.current.setMatrixAt(index, badgeMatrix.makeScale(badgeScale, badgeScale, 1).setPosition(px, .16, pz))
+      badges.current.instanceMatrix.needsUpdate = true
+      Object.assign(lastBadge, { x: px, z: pz, scale: badgeScale, index })
+    }
   })
 
   const showWeaponTrail = !!(seq?.battle && !reduced && warriorActor)
-  const handR = warriorActor?.root.getObjectByName('HandR')
-  const handL = warriorActor?.root.getObjectByName('HandL')
+  const animated = showWeaponTrail && (attacking || defending) ? warriorActor?.mesh : undefined
+  const handR = animated?.getObjectByName('HandR')
+  const handL = animated?.getObjectByName('HandL')
   const clickHandler = (e: ThreeEvent<MouseEvent>) => pickWarrior(e, square)
   const overHandler = (e: ThreeEvent<PointerEvent>) => { e.stopPropagation(); if (useMatch.getState().hovered !== square) useMatch.setState({ hovered: square }) }
   const outHandler = () => { if (useMatch.getState().hovered === square) useMatch.setState({ hovered: null }) }
@@ -369,7 +440,6 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
     {classicActor && (
       <primitive object={classicActor.root} position={[x,0,z]} rotation-y={facing[color]}
         onClick={clickHandler} onPointerOver={overHandler} onPointerOut={outHandler}>
-        {!warriorActor && <primitive object={shadow}/>}
         {!warriorActor && <primitive object={baseRing}/>}
       </primitive>
     )}
@@ -380,14 +450,8 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
       <primitive object={warriorActor.root} position={[x,0,z]} rotation-y={facing[color]}
         onClick={clickHandler} onPointerOver={overHandler} onPointerOut={outHandler}>
         <mesh geometry={warriorHitAreas[type]} material={hitAreaMaterial}/>
-        <primitive object={shadow}/>
         <primitive object={baseRing}/>
       </primitive>
-    )}
-    {badgeTex && !inCinematic && !defending && !(attacking && move?.captured) && (
-      <sprite ref={badgeRef} position={[x, .17, z]} scale={[.31, .31, 1]} renderOrder={8} raycast={() => {}}>
-        <spriteMaterial map={badgeTex} transparent depthWrite={false} toneMapped={false} />
-      </sprite>
     )}
     {livingDuelParticipant && seq && (
       <TransformBurst
@@ -421,6 +485,6 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
     )}
     {showWeaponTrail && attacking && handR && <WeaponTrail seq={seq!} hand={handR}/>}
     {showWeaponTrail && attacking && type==='q' && handL && <WeaponTrail seq={seq!} left hand={handL}/>}
-    {defending && seq?.cinematic && !reduced && warriorActor?.mesh && <Dissolve seq={seq} mesh={warriorActor.mesh}/>}
+    {defending && seq?.cinematic && animated && <Dissolve seq={seq} mesh={animated}/>}
   </>
-}
+})

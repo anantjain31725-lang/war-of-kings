@@ -13,7 +13,9 @@ import '@fontsource/source-sans-3/latin-600.css'
 import './styles.css'
 
 function App() {
-  const { active,sequence,result } = useMatch()
+  const active = useMatch(s => s.active)
+  const sequence = useMatch(s => s.sequence)
+  const result = useMatch(s => s.result)
   const reduced = useOptions(s=>s.reduced)
   useEffect(()=>{
     const unsubscribe = online.subscribe(receiveRoom, notice=>useMatch.setState({notice}))
