@@ -108,6 +108,22 @@ export class Forge {
     this.indices.push(first, first + 1, first + 2, first + 2, first + 3, first)
   }
 
+  /** Smooth indexed surface in the front-facing local XY plane. */
+  patch(finish: Finish, columns: number, rows: number, point: (u: number, v: number) => Point) {
+    const base = this.positions.length / 3
+    const stride = columns + 1
+    for (let row = 0; row <= rows; row++) {
+      for (let column = 0; column <= columns; column++) {
+        const u = column / columns, v = row / rows
+        this.vertex(finish, point(u, v), u, v)
+        if (row && column) {
+          const a = base + (row - 1) * stride + column - 1
+          this.indices.push(a, a + 1, a + 1 + stride, a, a + 1 + stride, a + stride)
+        }
+      }
+    }
+  }
+
   /**
    * Smoothly lofted elliptical armor shell with optional vertical Catmull-Rom interpolation
    * and Gothic medial front ridge (`keel`) for breastplates and visored helms.
@@ -355,10 +371,10 @@ export class Forge {
     }
   }
 
-  finish(name: string) {
+  finish(name: string, neutral = false) {
     const geometry = new BufferGeometry()
     geometry.setAttribute('position', new Float32BufferAttribute(this.positions, 3))
-    geometry.setAttribute('color', new Float32BufferAttribute(this.colours, 3))
+    geometry.setAttribute('color', new Float32BufferAttribute(neutral ? new Float32Array(this.colours.length).fill(1) : this.colours, 3))
     geometry.setAttribute('uv', new Float32BufferAttribute(this.uv, 2))
     geometry.setAttribute('skinIndex', new Uint16BufferAttribute(this.skin, 4))
     geometry.setAttribute('skinWeight', new Float32BufferAttribute(this.weights, 4))
