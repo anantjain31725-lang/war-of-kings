@@ -15,7 +15,7 @@ import { createClassicPiece } from '../pieces/classic'
 import { pieceBadgeTexture } from '../pieces/badges'
 import {
   clamp, duelProgress, ease, frame, clash, guard, impact, reaction, strike,
-  transformIn, transformInProgress, transformOut, transformOutProgress, type Sequence,
+  transformInProgress, transformOutProgress, type Sequence,
 } from '../combat/timeline'
 import { Dissolve, TransformBurst, WeaponTrail } from '../combat/Effects'
 
@@ -218,6 +218,12 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
 
     // Defending piece during a capture
     if (defending) {
+      if (!seq.battle) {
+        const visible = rawT < .75
+        setActor(cRoot, classicActor, visible, x, 0, z, baseRotY, 1, 'idle', 0)
+        setActor(wRoot, warriorActor, visible, x, 0, z, baseRotY, 1, 'idle', 0)
+        return
+      }
       if (inP >= 0) {
         const p = ease(inP)
         setActor(cRoot, classicActor, p < 0.52, x, p * 0.08, z, baseRotY + p * 1.8, 1 - p * 1.6, 'idle', 0)
@@ -239,7 +245,9 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
         setActor(cRoot, classicActor, alive, px, 0, pz, rotY, 1, hitAction, hitVal)
       } else {
         if (cRoot) cRoot.visible = false
-        setActor(wRoot, warriorActor, alive, px, 0, pz, rotY, 1, hitAction, hitVal)
+        // Quick Battle settles the defeated sculpture into its square with the cached armor material.
+        const defeatedScale = seq.cinematic ? 1 : 1 - .93 * ease((t - .76) / .15)
+        setActor(wRoot, warriorActor, alive, px, 0, pz, rotY, defeatedScale, hitAction, hitVal)
       }
       return
     }
@@ -266,7 +274,7 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
     }
 
     // Attacking piece during a capture
-    if (attacking && move.captured) {
+    if (attacking && move.captured && seq.battle) {
       if (inP >= 0) {
         const p = ease(inP)
         setActor(cRoot, classicActor, p < 0.52, fx, p * 0.08, fz, baseRotY + p * 1.8, 1 - p * 1.6, 'idle', 0)
@@ -284,20 +292,19 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
       }
 
       const mounted = type === 'n'
-      const useWarriorMotion = pieceStyle !== 'classic'
       const bind = seq.cinematic && !mounted
       const approach = ease((t - 0.025) / (bind ? 0.21 : 0.34))
       const settle = ease((t - 0.81) / 0.18)
-      const reach = !useWarriorMotion ? 0.72 : { p: 0.82, n: 1.22, r: 1.18, b: 1.08, q: 0.96, k: 1.14 }[type]
+      const reach = { p: 0.82, n: 1.22, r: 1.18, b: 1.08, q: 0.96, k: 1.14 }[type]
       const jab = bind ? 0.145 * ease((t - 0.225) / 0.065) * (1 - ease((t - clash) / 0.074)) : 0
       const thrust = ease((t - 0.431) / 0.094) * (1 - ease((t - 0.575) / 0.142))
-      const travel = (dist - reach) * approach + jab + (mounted ? 0.31 : 0.153) * thrust
+      const travel = Math.max(0, dist - reach) * approach + jab + (mounted ? 0.31 : 0.153) * thrust
       let px = fx + vx * travel, pz = fz + vz * travel
       let py = 0
       px = MathUtils.lerp(px, tx, settle)
       pz = MathUtils.lerp(pz, tz, settle)
       const rotY = baseRotY + Math.atan2(vx * sign, vz * sign) * ease(t / 0.12) * (1 - ease((t - 0.83) / 0.17))
-      if (mounted && useWarriorMotion) {
+      if (mounted && seq.cinematic) {
         const arc = Math.sin(approach * Math.PI)
         py = arc * 0.63
         px += vz * arc * 0.54
@@ -314,12 +321,8 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
         : t < 0.715 ? strike(t)
         : t < 0.81 ? 0
         : settle
-      if (useWarriorMotion) {
-        if (cRoot) cRoot.visible = false
-        setActor(wRoot, warriorActor, true, px, py, pz, rotY, 1, action, val)
-      } else {
-        setActor(cRoot, classicActor, true, px, py, pz, rotY, 1, action, val)
-      }
+      if (cRoot) cRoot.visible = false
+      setActor(wRoot, warriorActor, true, px, py, pz, rotY, 1, action, val)
       return
     }
 
@@ -329,7 +332,7 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
     shadow.visible = !cavalry || p < 0.01 || p > 0.99
     const xFirst = Math.abs(tx - x) > Math.abs(tz - z)
     const px = MathUtils.lerp(x, tx, cavalry ? (xFirst ? ease(p * 1.5) : ease(3 * p - 2)) : p)
-    const py = cavalry ? Math.sin(Math.PI * p) * 0.74 : 0
+    const py = cavalry ? Math.sin(Math.PI * p) * 0.35 : 0
     let pz = MathUtils.lerp(z, tz, cavalry ? (xFirst ? ease(3 * p - 2) : ease(p * 1.5)) : p)
     if (rookMove) pz -= sign * Math.sin(p * Math.PI) * 0.42
     const rotY = baseRotY + Math.atan2((tx - x) * sign, (tz - z) * sign) * ease(rawT * 6) * ease((1 - rawT) * 6)
@@ -355,7 +358,7 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
     badge.position.set(x + dx * offset, .16, z + dz * offset)
   })
 
-  const showWeaponTrail = !!(seq?.cinematic && !reduced && warriorActor)
+  const showWeaponTrail = !!(seq?.battle && !reduced && warriorActor)
   const handR = warriorActor?.root.getObjectByName('HandR')
   const handL = warriorActor?.root.getObjectByName('HandL')
   const clickHandler = (e: ThreeEvent<MouseEvent>) => pickWarrior(e, square)
@@ -390,9 +393,9 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
       <TransformBurst
         position={[x, 0, z]}
         color={color}
+        subtle={!seq.cinematic}
         progress={() => {
-          const rt = frame(seq, performance.now()).progress
-          return rt <= transformIn ? rt / transformIn : 0
+          return transformInProgress(seq, frame(seq, performance.now()).progress)
         }}
       />
     )}
@@ -400,9 +403,9 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
       <TransformBurst
         position={[tx, 0, tz]}
         color={color}
+        subtle={!seq.cinematic}
         progress={() => {
-          const rt = frame(seq, performance.now()).progress
-          return rt >= transformOut && rt < 1 ? (rt - transformOut) / (1 - transformOut) : 0
+          return transformOutProgress(seq, frame(seq, performance.now()).progress)
         }}
       />
     )}
@@ -418,6 +421,6 @@ function UnitActor({square, type, color, seq, pieceStyle}: Unit) {
     )}
     {showWeaponTrail && attacking && handR && <WeaponTrail seq={seq!} hand={handR}/>}
     {showWeaponTrail && attacking && type==='q' && handL && <WeaponTrail seq={seq!} left hand={handL}/>}
-    {defending && seq && !reduced && warriorActor?.mesh && <Dissolve seq={seq} mesh={warriorActor.mesh}/>}
+    {defending && seq?.cinematic && !reduced && warriorActor?.mesh && <Dissolve seq={seq} mesh={warriorActor.mesh}/>}
   </>
 }

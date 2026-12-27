@@ -1,0 +1,171 @@
+{
+  "browser": "159.0.4402.78",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "warmupMs": 6500,
+  "sampleMs": 5000,
+  "samples": [
+    {
+      "round": 1,
+      "build": "checkpoint",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 660M (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startBuffer": [
+        1440,
+        900
+      ],
+      "endBuffer": [
+        1296,
+        810
+      ],
+      "frames": 56,
+      "elapsedMs": 5025,
+      "fps": 11.1,
+      "p95Ms": 150.6,
+      "longTasks": [
+        221
+      ]
+    },
+    {
+      "round": 1,
+      "build": "phase-1",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 660M (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startBuffer": [
+        1440,
+        900
+      ],
+      "endBuffer": [
+        1296,
+        810
+      ],
+      "frames": 75,
+      "elapsedMs": 5040,
+      "fps": 14.9,
+      "p95Ms": 83.7,
+      "longTasks": [
+        214
+      ]
+    },
+    {
+      "round": 2,
+      "build": "phase-1",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 660M (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startBuffer": [
+        1440,
+        900
+      ],
+      "endBuffer": [
+        1296,
+        810
+      ],
+      "frames": 57,
+      "elapsedMs": 5058,
+      "fps": 11.3,
+      "p95Ms": 167,
+      "longTasks": [
+        303
+      ]
+    },
+    {
+      "round": 2,
+      "build": "checkpoint",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 660M (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startBuffer": [
+        1440,
+        900
+      ],
+      "endBuffer": [
+        1296,
+        810
+      ],
+      "frames": 79,
+      "elapsedMs": 5024,
+      "fps": 15.7,
+      "p95Ms": 116.8,
+      "longTasks": [
+        159
+      ]
+    },
+    {
+      "round": 3,
+      "build": "checkpoint",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 660M (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startBuffer": [
+        1440,
+        900
+      ],
+      "endBuffer": [
+        1296,
+        810
+      ],
+      "frames": 50,
+      "elapsedMs": 5091,
+      "fps": 9.8,
+      "p95Ms": 133.6,
+      "longTasks": [
+        346
+      ]
+    },
+    {
+      "round": 3,
+      "build": "phase-1",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 660M (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startBuffer": [
+        1440,
+        900
+      ],
+      "endBuffer": [
+        1296,
+        810
+      ],
+      "frames": 61,
+      "elapsedMs": 5024,
+      "fps": 12.1,
+      "p95Ms": 100.3,
+      "longTasks": [
+        258
+      ]
+    },
+    {
+      "round": 4,
+      "build": "phase-1",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 660M (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startBuffer": [
+        1440,
+        900
+      ],
+      "endBuffer": [
+        1296,
+        810
+      ],
+      "frames": 47,
+      "elapsedMs": 5058,
+      "fps": 9.3,
+      "p95Ms": 150.6,
+      "longTasks": [
+        320
+      ]
+    },
+    {
+      "round": 4,
+      "build": "checkpoint",
+      "gpu": "ANGLE (AMD, AMD Radeon(TM) 660M (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+      "startBuffer": [
+        1440,
+        900
+      ],
+      "endBuffer": [
+        1296,
+        810
+      ],
+      "frames": 47,
+      "elapsedMs": 5041,
+      "fps": 9.3,
+      "p95Ms": 199.8,
+      "longTasks": [
+        277
+      ]
+    }
+  ]
+}

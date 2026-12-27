@@ -80,7 +80,7 @@ describe('legal play and visual synchronization', () => {
     const before = state().game.fen()
     play('e4', 'd5')
     const scene = state().sequence!
-    expect(scene.cinematic).toBe(true)
+    expect(scene.battle).toBe(true)
     expect(scene.move.before).toBe(before)
     expect(scene.move.after).toBe(state().game.fen())
     expect(new Chess(before).get(capturedAt(scene.move))?.color).toBe('b')
@@ -103,7 +103,7 @@ describe('legal play and visual synchronization', () => {
     start(initialConfig, readGame('1. e4 a6 2. e5 d5', 'pgn'))
     play('e5', 'd6')
     const scene = state().sequence!
-    expect(scene.cinematic).toBe(true)
+    expect(scene.battle).toBe(true)
     expect(capturedAt(scene.move)).toBe('d5')
     expect(state().game.get('d5')).toBeUndefined()
     start()

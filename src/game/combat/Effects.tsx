@@ -47,7 +47,7 @@ export function WeaponTrail({hand,seq,left=false}:{hand:Object3D,seq:Sequence,le
   useFrame(()=>{
     if (!ref.current) return
     const t = duelProgress(seq, frame(seq,performance.now()).progress)
-    const duringBind = type!=='n' && (type==='q' ? left : !left) && t>.221 && t<.36
+    const duringBind = seq.cinematic && type!=='n' && (type==='q' ? left : !left) && t>.221 && t<.36
     const cut = left ? .55 : .457
     const span = duringBind ? (t-.221)/.139 : (t-cut)/.184
     ref.current.visible = span>0 && span<1
@@ -62,7 +62,7 @@ export function WeaponTrail({hand,seq,left=false}:{hand:Object3D,seq:Sequence,le
     }
     prev.current=t
     positions.needsUpdate=true
-    uniforms.alpha.value=Math.sin(Math.PI*span)*.78
+    uniforms.alpha.value=Math.sin(Math.PI*span)*(seq.cinematic ? .78 : .36)
   })
   return <mesh ref={ref} geometry={geometry} frustumCulled={false}>
     <shaderMaterial transparent depthWrite={false} blending={AdditiveBlending} side={DoubleSide} uniforms={uniforms}
@@ -139,6 +139,7 @@ export function Impact({seq}:{seq:Sequence}) {
   const d=Math.hypot(x-fx,z-fz)
   const dx=(x-fx)/d, dz=(z-fz)/d
   const heavy=['n','r','b'].includes(seq.move.piece)
+  const sparkCount = seq.cinematic ? count : 16
   const {matrix,point,scale,rotation,dir,color}=useMemo(()=>({
     matrix:new Matrix4(), point:new Vector3(), scale:new Vector3(), rotation:new Quaternion(),
     dir:new Vector3(), color:new Color(),
@@ -149,12 +150,12 @@ export function Impact({seq}:{seq:Sequence}) {
     const first=t<impact
     const fall=t>=landing
     const p=fall ? (t-landing)/.186 : (t-(first?clash:impact))/.164
-    const show=p>=0 && p<1 && (!first || (seq.cinematic && seq.move.piece!=='n'))
+    const show=p>=0 && p<1 && (seq.cinematic ? (!first || seq.move.piece!=='n') : !first && !fall && p < .6)
     sparks.current.visible=show
-    flare.current.visible=show && !fall && p<.28
+    flare.current.visible=seq.cinematic && show && !fall && p<.28
     dust.current.visible=show && fall
     if (!show) return
-    const amount=first ? .58 : heavy ? 1.25 : .92
+    const amount=!seq.cinematic || first ? .58 : heavy ? 1.25 : .92
     const offset=fall ? .39 : first ? -.25 : -.106
     const y=fall ? .07 : seq.move.captured==='n' ? .88 : .64
     const ox=x+dx*offset, oz=z+dz*offset
@@ -165,7 +166,7 @@ export function Impact({seq}:{seq:Sequence}) {
     dust.current.scale.set(1.25+2*p,.3+.8*p,1)
     dust.current.material.opacity=.63*Math.sin(Math.PI*Math.sqrt(p))
     const gravity=fall ? .18 : 1.72
-    for(let i=0;i<count;i++) {
+    for(let i=0;i<sparkCount;i++) {
       const v=particles[i]
       const age=clamp(p*(1+(i%6)*.14))
       const fade=1-age
@@ -184,7 +185,7 @@ export function Impact({seq}:{seq:Sequence}) {
     if (sparks.current.instanceColor) sparks.current.instanceColor.needsUpdate=true
   })
   return <>
-    <instancedMesh ref={sparks} args={[undefined,undefined,count]} frustumCulled={false}>
+    <instancedMesh ref={sparks} args={[undefined,undefined,sparkCount]} frustumCulled={false}>
       <boxGeometry/><meshBasicMaterial transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false}/>
     </instancedMesh>
     <sprite ref={flare}><spriteMaterial map={texture} color="#ffc770" depthWrite={false} blending={AdditiveBlending}/></sprite>
@@ -210,10 +211,12 @@ export function TransformBurst({
   position,
   color,
   progress,
+  subtle = false,
 }: {
   position: [number, number, number]
   color: ChessColor
   progress: () => number
+  subtle?: boolean
 }) {
   const ringRef = useRef<Mesh>(null)
   const pillarRef = useRef<Mesh>(null)
@@ -238,9 +241,9 @@ export function TransformBurst({
 
     const env = Math.sin(Math.PI * p)
     if (ringRef.current) {
-      const rScale = 0.72 + p * 1.18
+      const rScale = 0.72 + p * (subtle ? .5 : 1.18)
       ringRef.current.scale.set(rScale, rScale, 1)
-      ;(ringRef.current.material as MeshBasicMaterial).opacity = env * 0.88
+      ;(ringRef.current.material as MeshBasicMaterial).opacity = env * (subtle ? .44 : .88)
     }
     if (pillarRef.current) {
       const pScale = 0.75 + env * 0.35
@@ -272,14 +275,16 @@ export function TransformBurst({
         <meshBasicMaterial color={color === 'w' ? '#a8d1ff' : '#ffb866'} transparent opacity={0}
           depthWrite={false} blending={AdditiveBlending} side={DoubleSide} toneMapped={false} />
       </mesh>
-      <mesh ref={pillarRef} geometry={burstPillarGeo} position-y={0.62} renderOrder={6} visible={false}>
-        <meshBasicMaterial color={color === 'w' ? '#7abaff' : '#ff5e4d'} transparent opacity={0}
-          depthWrite={false} blending={AdditiveBlending} side={DoubleSide} toneMapped={false} />
-      </mesh>
-      <instancedMesh ref={sparksRef} args={[undefined, undefined, burstCount]} frustumCulled={false} visible={false}>
-        <boxGeometry />
-        <meshBasicMaterial transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
-      </instancedMesh>
+      {!subtle && <>
+        <mesh ref={pillarRef} geometry={burstPillarGeo} position-y={0.62} renderOrder={6} visible={false}>
+          <meshBasicMaterial color={color === 'w' ? '#7abaff' : '#ff5e4d'} transparent opacity={0}
+            depthWrite={false} blending={AdditiveBlending} side={DoubleSide} toneMapped={false} />
+        </mesh>
+        <instancedMesh ref={sparksRef} args={[undefined, undefined, burstCount]} frustumCulled={false} visible={false}>
+          <boxGeometry />
+          <meshBasicMaterial transparent depthWrite={false} blending={AdditiveBlending} toneMapped={false} />
+        </instancedMesh>
+      </>}
     </group>
   )
 }

@@ -1,0 +1,3660 @@
+{
+  "reference": "war-of-kings-github before consolidation",
+  "referenceCommit": "e05a8ab6c8c0c3500a32c0df4dd3840cd2fa2eb3",
+  "folders": {
+    "war-of-kings": {
+      "branch": "main",
+      "head": "f5ac26936dd5793a589ab69bcc13839ad88ceafe",
+      "workingStatus": [],
+      "differences": {
+        "Frontend/backend": {
+          "different": [
+            {
+              "path": "src/game/Battlefield.tsx",
+              "reference": {
+                "sha256": "ccbd09d1e6a2c50a9439e6b9989e95115094574c082237f2567c86cbee3e7494",
+                "bytes": 7888
+              },
+              "folder": {
+                "sha256": "985de0ae1f9070968aeb62355a1edf8f263d086d87dd2519fb1d6f39eb489385",
+                "bytes": 6851
+              }
+            },
+            {
+              "path": "src/game/board/Army.tsx",
+              "reference": {
+                "sha256": "17307866d185e1d75e3eb2789ce4326ab14c65652b47cf44522169046eda1e2c",
+                "bytes": 19791
+              },
+              "folder": {
+                "sha256": "c4322848a1b559ecc88e299522d7cba05ce8309dfa93cb76737285725a314924",
+                "bytes": 18477
+              }
+            },
+            {
+              "path": "src/game/board/Board.tsx",
+              "reference": {
+                "sha256": "783ff85a1ea3695f57cfbb1b03a1f3446a855808c09985cfed84767d0ef21695",
+                "bytes": 5630
+              },
+              "folder": {
+                "sha256": "af1e56ce3fe67aa717695c9cc14e6a1da2e44f2e71247e502f6d21a02d82fa08",
+                "bytes": 5073
+              }
+            },
+            {
+              "path": "src/game/camera/Rig.tsx",
+              "reference": {
+                "sha256": "eecd0472e5aa0fe43512e0b61e08f2a857f017918b0d8b951399d8e1c14c3141",
+                "bytes": 7680
+              },
+              "folder": {
+                "sha256": "76b8e66ed6fa4b2d0224a35681664f6d12e36f25cd741ce40c873611cf172e3f",
+                "bytes": 7342
+              }
+            },
+            {
+              "path": "src/game/combat/timeline.ts",
+              "reference": {
+                "sha256": "b1b4f2028953f8404b21b69c9b22a7beed5c9ab8365213ea4151b2f26c00f25e",
+                "bytes": 3364
+              },
+              "folder": {
+                "sha256": "b1759e7bff2ccd80cc038e5210291b34d77bc152bb255e4c2eca593eb38f15bc",
+                "bytes": 3277
+              }
+            },
+            {
+              "path": "src/game/pieces/badges.ts",
+              "reference": {
+                "sha256": "7e79c92feb8978f93d40ed2542ed94452d0a835fe13192117f41d5f4439e7f99",
+                "bytes": 2266
+              },
+              "folder": {
+                "sha256": "b0dc59ed379340f14519d0c0d08f0504464fd0b6c8dac8437ce8220ab88e962b",
+                "bytes": 2230
+              }
+            },
+            {
+              "path": "src/game/pieces/index.ts",
+              "reference": {
+                "sha256": "8073030e61c6a8b8cf15d40eaa5a9e2915e5f52ca928561d8899ac1b8a6973ad",
+                "bytes": 4066
+              },
+              "folder": {
+                "sha256": "624eded7746001972e04a330def5ac0f44d72355fcd057bc2e6ebbaea64d0371",
+                "bytes": 3788
+              }
+            },
+            {
+              "path": "src/game/pieces/materials.ts",
+              "reference": {
+                "sha256": "35b36041fb41508f640b921e3b43b3764211c490ec0c9dd6c3eafa588760e1d8",
+                "bytes": 15765
+              },
+              "folder": {
+                "sha256": "004e885407316b3580bc89ed8e5bb3a2cfe99ee6cec85436e4e2bc46b2a87661",
+                "bytes": 14071
+              }
+            },
+            {
+              "path": "src/game/pieces/models.ts",
+              "reference": {
+                "sha256": "d091b05eb5fd2ccf06183deaed41edd15c8432ddfa3bc8c36e482b4018ac0e66",
+                "bytes": 16308
+              },
+              "folder": {
+                "sha256": "bd0fa83ad94782bc0fe9a5f2cea10fb926c86190ccb498c4a4d91233075bfafc",
+                "bytes": 15908
+              }
+            },
+            {
+              "path": "src/screens/Game.tsx",
+              "reference": {
+                "sha256": "82439aad492ba0f62dbfa06ed15044daeafc0b57e6ceac69674b86cea4ba85f5",
+                "bytes": 18718
+              },
+              "folder": {
+                "sha256": "1f085e5cb6cea94a8e1325dd6509082ac12a098372605afa4ac774190ad45380",
+                "bytes": 21859
+              }
+            },
+            {
+              "path": "src/screens/Settings.tsx",
+              "reference": {
+                "sha256": "128a1fe3cab678a3360f0a223ca2428f97cdc11b2ba1f1012cfa03939d4c42b4",
+                "bytes": 3860
+              },
+              "folder": {
+                "sha256": "a66c2e355f6fc6b523beb7f023da117032d38d09c5611b960f209613510c1305",
+                "bytes": 3862
+              }
+            },
+            {
+              "path": "src/store/settings.ts",
+              "reference": {
+                "sha256": "0ddc45bfca98321248c32d8b17c7e6cd0e2302b44cd6ec516a838cec0475106f",
+                "bytes": 1796
+              },
+              "folder": {
+                "sha256": "3daee38e9fb2811629da35ec9a060792fe92914a8233321c27db9abef6bb6778",
+                "bytes": 1464
+              }
+            },
+            {
+              "path": "src/styles.css",
+              "reference": {
+                "sha256": "c6439709980c290836ed6463ee15b74c9ec5757af33d7939f573ce546d330f01",
+                "bytes": 24155
+              },
+              "folder": {
+                "sha256": "bd8a90d7232674c56154263932f683da6410c5cee6746277ad84a47ae9eb97cd",
+                "bytes": 25060
+              }
+            }
+          ],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Tooling/tests": {
+          "different": [
+            {
+              "path": "scripts/benchmark.mjs",
+              "reference": {
+                "sha256": "407c68d03edbda5ffe06485faf7ee9cc4190cd77e3a3c8d061e4622a2231717d",
+                "bytes": 6761
+              },
+              "folder": {
+                "sha256": "3371132123aec0e8c0067dc851e4ab5cc3200b5be094458a37ca2e60c56abf43",
+                "bytes": 4497
+              }
+            },
+            {
+              "path": "tests/game.spec.ts",
+              "reference": {
+                "sha256": "2138733a41a59a5298cca26c0914ab013ef0c366131143e7aebc28a01504cb83",
+                "bytes": 9434
+              },
+              "folder": {
+                "sha256": "16cc289c8b5738f2bbd51357c965b54867657dd19c0b30a6f7c5d8c0e1c2c16e",
+                "bytes": 9367
+              }
+            },
+            {
+              "path": "tests/living.spec.ts",
+              "reference": {
+                "sha256": "498847a37aa9f6bf567c07b43a1c08954411e97b6eb6d49bae72b44970187c3b",
+                "bytes": 6749
+              },
+              "folder": {
+                "sha256": "a13a9b60b9a9765716f758b3749dedf53b577bc380579bbed798f6d49898b23e",
+                "bytes": 6516
+              }
+            },
+            {
+              "path": "tests/settings.test.tsx",
+              "reference": {
+                "sha256": "1615f3dbd0560d833cc423fa5ca0cd6dd80d2657f6e9f6dbd79b976718518efe",
+                "bytes": 3358
+              },
+              "folder": {
+                "sha256": "6f1d045ee384acc82cc480a37dd3ff9bab8d5d5a55579f1d89d833fb2a383a61",
+                "bytes": 2889
+              }
+            }
+          ],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Configuration": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": [
+            {
+              "path": ".github/workflows/ci.yml",
+              "reference": {
+                "sha256": "7eeacafbff7f37da64fefa5a13cd9ec0dbf6bd7c9e8552c2666e74610aa00a6c",
+                "bytes": 477
+              }
+            }
+          ]
+        },
+        "Warrior GLBs": {
+          "different": [
+            {
+              "path": "public/assets/models/b.glb",
+              "reference": {
+                "sha256": "b439a23668bb0ecce7bb65dbb74b5a7ed2001a3970c78baf370f82059f3f9b86",
+                "bytes": 626264
+              },
+              "folder": {
+                "sha256": "7dfdb82f05adc189865bb2839ad06cecb3e988c6b397cbc5beda511b4594771a",
+                "bytes": 626268
+              }
+            },
+            {
+              "path": "public/assets/models/k.glb",
+              "reference": {
+                "sha256": "b08b0a52299b4f8789886db1ca5b9ff49e345ea3dce5ce6de9f094b583d3cff4",
+                "bytes": 644788
+              },
+              "folder": {
+                "sha256": "90962e26dab9d22d9970192b3df5c7a0b5136e55472d2cce2b3d89feaa45ed24",
+                "bytes": 644788
+              }
+            },
+            {
+              "path": "public/assets/models/q.glb",
+              "reference": {
+                "sha256": "8b13d47fff2f97e9c637774496b4dc1f28c4713bc3c3ca9c8868fa065dce6ac6",
+                "bytes": 646748
+              },
+              "folder": {
+                "sha256": "ded51dc36fabcca00ae31797bcbc01b52827e7899ff0062787cf30af2e473890",
+                "bytes": 646748
+              }
+            },
+            {
+              "path": "public/assets/models/r.glb",
+              "reference": {
+                "sha256": "88a0fe402f24d6f7d76f17660e510837dd758c72cf17d7f5bf05a38afc8481c9",
+                "bytes": 568200
+              },
+              "folder": {
+                "sha256": "7d76414ba90bd0d309bbf002f6756d1556e326b42aaad88a4d2f27ee3d7b71eb",
+                "bytes": 568200
+              }
+            }
+          ],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Armor atlases": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": [
+            {
+              "path": "public/assets/models/materials/b-albedo.png",
+              "reference": {
+                "sha256": "bfc8069f1ff9f2227a79d2e21e9e51fd3790bb5f30957e9153e6cb1e003f4abe",
+                "bytes": 293662
+              }
+            },
+            {
+              "path": "public/assets/models/materials/normal.png",
+              "reference": {
+                "sha256": "8e1fcdc5242d4a76551c1deb478e44a90aea14cf1536e764872cf5fd83ada741",
+                "bytes": 327033
+              }
+            },
+            {
+              "path": "public/assets/models/materials/orm.png",
+              "reference": {
+                "sha256": "991bdef331d0e39b938d491764b91bd57a9e0fd99ecd54d40e61af402b91ff06",
+                "bytes": 140451
+              }
+            },
+            {
+              "path": "public/assets/models/materials/w-albedo.png",
+              "reference": {
+                "sha256": "38b4dbea7848dc0e81a1c0c4637b12ebc1603246bc792108ed7916e07171e001",
+                "bytes": 330077
+              }
+            }
+          ]
+        },
+        "Textures": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Audio": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Other public assets": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Generated engine": {
+          "different": [],
+          "onlyInFolder": [
+            {
+              "path": "public/engine/COPYING.txt",
+              "folder": {
+                "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+                "bytes": 35821
+              }
+            },
+            {
+              "path": "public/engine/stockfish.js",
+              "folder": {
+                "sha256": "2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c",
+                "bytes": 28360
+              }
+            },
+            {
+              "path": "public/engine/stockfish.wasm",
+              "folder": {
+                "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+                "bytes": 1845971
+              }
+            }
+          ],
+          "onlyInReference": []
+        },
+        "Generated build": {
+          "different": [],
+          "onlyInFolder": [
+            {
+              "path": "dist/assets/Battlefield-D0wsMqb3.js",
+              "folder": {
+                "sha256": "58c55adb22ea999ea73aabf4ed5eba722002c91d38ab598e8138debfddb723e8",
+                "bytes": 256127
+              }
+            },
+            {
+              "path": "dist/assets/audio/foley.mp3",
+              "folder": {
+                "sha256": "3f5c767583069c51048c6c72b80b7b099b114eac583c447aa0b082f78068875a",
+                "bytes": 361364
+              }
+            },
+            {
+              "path": "dist/assets/audio/score.mp3",
+              "folder": {
+                "sha256": "d0ed10f566164e61c6d86f4277f18ce8248bc5281b070648852c5b6fd7d2d18f",
+                "bytes": 998492
+              }
+            },
+            {
+              "path": "dist/assets/audio/wind.mp3",
+              "folder": {
+                "sha256": "484931f57a9b54c8ff55cb60965f5635ba47680da5b8624418b277972efb7f1f",
+                "bytes": 429788
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-600-normal-CH_LB4su.woff",
+              "folder": {
+                "sha256": "7cffb40d1c02861fd0f2fedf9446f36b9d38ce312c723927667ebcffc8690894",
+                "bytes": 17504
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-600-normal-Dd5YO2UX.woff2",
+              "folder": {
+                "sha256": "61efc27ceb7d08bb841652fa8979c0b6833b92548b7f9544c07968a6c02f28e4",
+                "bytes": 15204
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-700-normal-C-gK7hA8.woff",
+              "folder": {
+                "sha256": "83ea41e439a253b4d436cc895d07a0d47f714c4816a23e86df35c442eddffafb",
+                "bytes": 17524
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-700-normal-Dkw14w9r.woff2",
+              "folder": {
+                "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263",
+                "bytes": 15184
+              }
+            },
+            {
+              "path": "dist/assets/index-BvNGZF9i.js",
+              "folder": {
+                "sha256": "66d5077ac79ad1301a7f64114f0f51c6a81fe35f49041a10d33d1232798b6abe",
+                "bytes": 803083
+              }
+            },
+            {
+              "path": "dist/assets/index-CqBl_l6f.js",
+              "folder": {
+                "sha256": "2a0c364ea5475f7b101c2ede951ad2c49ee66e2dd3b572d0f257e99e46ec1acb",
+                "bytes": 398227
+              }
+            },
+            {
+              "path": "dist/assets/index-DjsJZRph.css",
+              "folder": {
+                "sha256": "ed73f112dca8de7ba7d90a56283223428fb6ff8240063e7c458e79b2defdb819",
+                "bytes": 32530
+              }
+            },
+            {
+              "path": "dist/assets/king.png",
+              "folder": {
+                "sha256": "916b546200267a0c94c8b2203aca98a00706f53a19c89d8a2b8dac49f97d7945",
+                "bytes": 2273412
+              }
+            },
+            {
+              "path": "dist/assets/models/b.glb",
+              "folder": {
+                "sha256": "7dfdb82f05adc189865bb2839ad06cecb3e988c6b397cbc5beda511b4594771a",
+                "bytes": 626268
+              }
+            },
+            {
+              "path": "dist/assets/models/k.glb",
+              "folder": {
+                "sha256": "90962e26dab9d22d9970192b3df5c7a0b5136e55472d2cce2b3d89feaa45ed24",
+                "bytes": 644788
+              }
+            },
+            {
+              "path": "dist/assets/models/n.glb",
+              "folder": {
+                "sha256": "4cb648b3e688c9c3b3664068caad22be8656e9c5b82ca85b7cf74127086995ee",
+                "bytes": 1009712
+              }
+            },
+            {
+              "path": "dist/assets/models/p.glb",
+              "folder": {
+                "sha256": "f3480a245136bbc46c1ae1674e0293837c913b0add9a4a02c36c75c8b19052e6",
+                "bytes": 576392
+              }
+            },
+            {
+              "path": "dist/assets/models/q.glb",
+              "folder": {
+                "sha256": "ded51dc36fabcca00ae31797bcbc01b52827e7899ff0062787cf30af2e473890",
+                "bytes": 646748
+              }
+            },
+            {
+              "path": "dist/assets/models/r.glb",
+              "folder": {
+                "sha256": "7d76414ba90bd0d309bbf002f6756d1556e326b42aaad88a4d2f27ee3d7b71eb",
+                "bytes": 568200
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-400-normal-DQi5PRDE.woff2",
+              "folder": {
+                "sha256": "0f73f35e08cde0a2f10c109c6e01d71459d97e4099ecd9a50f1b6c0209e4de2b",
+                "bytes": 15696
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-400-normal-RR2C27NP.woff",
+              "folder": {
+                "sha256": "8969d8c55bd5d6aebf95b2603612503cd6424a4d3b8e9606a38a831bda1cd5c2",
+                "bytes": 19992
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-600-normal-Ck0n4g8U.woff",
+              "folder": {
+                "sha256": "b41e0cd2be7d4261cfc5facc50cf02ea1ecf97dd92ff1169f019c236e3c32ef6",
+                "bytes": 19992
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-600-normal-DeckBYAU.woff2",
+              "folder": {
+                "sha256": "14527d193b0e30bc32ef931549a246cdfd286573bb12869b7e052b8101a39d38",
+                "bytes": 15668
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_diff_1k.jpg",
+              "folder": {
+                "sha256": "1c42fe616560553caf8f61f298750e6a2cee06bf2a4af9156a930057d02da003",
+                "bytes": 625282
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "9be1475eb6dde811e8cea0f950f2700ed75bc23c7b3fd66b6d7731c639b7faba",
+                "bytes": 1072473
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_rough_1k.jpg",
+              "folder": {
+                "sha256": "57f07432fea65e2282b31fc730978d5ae98a3cb432c3f7e48f5b9892c3104d6d",
+                "bytes": 517739
+              }
+            },
+            {
+              "path": "dist/assets/textures/dusk_sky_1k.hdr",
+              "folder": {
+                "sha256": "56dc9cb681f2641c08377e20e83fa5e4865fd900bcce26a15a1883580139b5e2",
+                "bytes": 1166018
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_diff_1k.jpg",
+              "folder": {
+                "sha256": "dcceb9961c1200d6c857006db0fbfaef92fd6734e626d9587eae5691e6c0262c",
+                "bytes": 972626
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "f58278371ae22559bf290348771b6ec83cc591d5eeba60c9671df4f16013901e",
+                "bytes": 906767
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_rough_1k.jpg",
+              "folder": {
+                "sha256": "04bb741d081383e8b0e1dcee84a0acdba2ba95df8c6af2579937ebf4fd97913e",
+                "bytes": 552714
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_diff_1k.jpg",
+              "folder": {
+                "sha256": "8e52ec982469ce9da312cefe3126c1dff05b7150234971bc6dff6e31c3c584ae",
+                "bytes": 766525
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "f2f1c3e8d52c1e3a49ef59695743872f2adaa57bc0d3f64b129ce988966162c1",
+                "bytes": 1063115
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_rough_1k.jpg",
+              "folder": {
+                "sha256": "8d987222b727442c11c30cd4d8a32ed48f02e46683acd088d994baef5bf311a9",
+                "bytes": 477972
+              }
+            },
+            {
+              "path": "dist/credits.txt",
+              "folder": {
+                "sha256": "7dbce3f992a9fcd09f29fb7336d6b254dc99d03bcca7a2f6aa333775de02bddd",
+                "bytes": 1205
+              }
+            },
+            {
+              "path": "dist/engine/COPYING.txt",
+              "folder": {
+                "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+                "bytes": 35821
+              }
+            },
+            {
+              "path": "dist/engine/stockfish.js",
+              "folder": {
+                "sha256": "2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c",
+                "bytes": 28360
+              }
+            },
+            {
+              "path": "dist/engine/stockfish.wasm",
+              "folder": {
+                "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+                "bytes": 1845971
+              }
+            },
+            {
+              "path": "dist/index.html",
+              "folder": {
+                "sha256": "ab814c4a8fae761a04c4ea1af8f3ecfd903b3b9939373e838feee6afa8a0f649",
+                "bytes": 783
+              }
+            },
+            {
+              "path": "dist/third-party-licenses.md",
+              "folder": {
+                "sha256": "026ba1b6bf82873624a44791c43960d8346bd37198c14b21e2a5f6805ab4abff",
+                "bytes": 25810
+              }
+            }
+          ],
+          "onlyInReference": []
+        },
+        "Documentation": {
+          "different": [
+            {
+              "path": "ASSET_LICENSES.md",
+              "reference": {
+                "sha256": "1c38a662cbb7057d256e7492ed66064c9754b55d5eb60960f3b1d8f639a679b1",
+                "bytes": 5902
+              },
+              "folder": {
+                "sha256": "1993072dbd7cc0b7d344fd7b183a3a3a0298e128ab764880863389a7246feb61",
+                "bytes": 5615
+              }
+            },
+            {
+              "path": "DEVELOPMENT_PROGRESS.md",
+              "reference": {
+                "sha256": "e4cf82972f827a4fb5ca06327d8ab71a01d35dc075503ea6e21d919a78f719b6",
+                "bytes": 271
+              },
+              "folder": {
+                "sha256": "deb223389ecedc5b9c821bc6d88dd31862c93237d41cd4ae37a92df8a10971fc",
+                "bytes": 7535
+              }
+            },
+            {
+              "path": "README.md",
+              "reference": {
+                "sha256": "e41145caab6a1ad9d13be9c0db48aa9e9d96ef1d677334c6009e16cb5fa1c8d0",
+                "bytes": 2070
+              },
+              "folder": {
+                "sha256": "0ab50dc570a3d51585aaad23cacdd74d64da0c45ecfec668bf09c779433f530b",
+                "bytes": 7384
+              }
+            },
+            {
+              "path": "docs/DELIVERY.md",
+              "reference": {
+                "sha256": "fb548ef97e04c4b9425c554a8702ec31fb051c04946d61db1f33a8e6d73ebcc1",
+                "bytes": 1998
+              },
+              "folder": {
+                "sha256": "c1e684e07c99cb902a120feec86b37327ee6dfc0f0c8b15d6fad3f930fc1a6e9",
+                "bytes": 21143
+              }
+            }
+          ],
+          "onlyInFolder": [
+            {
+              "path": "docs/capture.mp4",
+              "folder": {
+                "sha256": "8d1ff87460300b850d603e78735d9dc4c6c876372fc362f26e6f318d87e77ee4",
+                "bytes": 2238080
+              }
+            },
+            {
+              "path": "docs/screenshots/checkmate.png",
+              "folder": {
+                "sha256": "89ee1d6efb9db4e5652ab9ff3bbe8767bf2714eee1887040c8f4039198eda678",
+                "bytes": 543119
+              }
+            },
+            {
+              "path": "docs/screenshots/classic.png",
+              "folder": {
+                "sha256": "b3739e272bda400fdaf22128962951e2a4c02188cf71878942e27c57c2348ea9",
+                "bytes": 1780133
+              }
+            },
+            {
+              "path": "docs/screenshots/combat.png",
+              "folder": {
+                "sha256": "0952c6cf63c5453c7d9286effebda8a4ebcac0464c8794e237b192aa5334530b",
+                "bytes": 1701342
+              }
+            },
+            {
+              "path": "docs/screenshots/courtyard.png",
+              "folder": {
+                "sha256": "254068736aa95544d7a4eb21dbc17f26096a7483cdbc6387d73e4c4890cd6dc3",
+                "bytes": 1783772
+              }
+            },
+            {
+              "path": "docs/screenshots/hybrid-select.png",
+              "folder": {
+                "sha256": "1e4f6662acd9c2ca5fca56dc58fa96097b9341a06ab25ee3325830d10824226f",
+                "bytes": 1879288
+              }
+            },
+            {
+              "path": "docs/screenshots/knight-combat.png",
+              "folder": {
+                "sha256": "14f2470db1be37ecb316490540861746c7d5a823308148c2e9fbacc4de42a109",
+                "bytes": 1653441
+              }
+            },
+            {
+              "path": "docs/screenshots/living-after.png",
+              "folder": {
+                "sha256": "b088fc0985491bc96223801b69921ee138d9c561467697bca1d85b8689808bc3",
+                "bytes": 1780394
+              }
+            },
+            {
+              "path": "docs/screenshots/living-before.png",
+              "folder": {
+                "sha256": "baf83da3149278d0ac91c104a628f9ea1dff3d3df19e67f081dd0f1b6f7d1c73",
+                "bytes": 1785148
+              }
+            },
+            {
+              "path": "docs/screenshots/living-duel.png",
+              "folder": {
+                "sha256": "3e5341cae2188b6eaf747ae20fd3dea276eb77eb5ff8a33d30d18897ed4b7ed8",
+                "bytes": 1713361
+              }
+            },
+            {
+              "path": "docs/screenshots/living-transform-in.png",
+              "folder": {
+                "sha256": "00d14d7a8ee71de25d49159a7b78d25a8f20affd6f833539230358e1089b44ee",
+                "bytes": 1708419
+              }
+            },
+            {
+              "path": "docs/screenshots/living-transform-out.png",
+              "folder": {
+                "sha256": "94c9f237178e98a05a2c3ba3dd3adcd81e00c0e49d7453c4cdfc624ad3b7f32a",
+                "bytes": 1498863
+              }
+            },
+            {
+              "path": "docs/screenshots/menu.png",
+              "folder": {
+                "sha256": "e9e02d401335124d7744e43cdfc9a2a8952347e27b60e95738d86a9ac9d736c4",
+                "bytes": 1655250
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-360x800-board.png",
+              "folder": {
+                "sha256": "8c741ae7d5acbc0884b9179bc8c6da179e87b626e5c2281f3f5ecc17448793b9",
+                "bytes": 98774
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-360x800-menu.png",
+              "folder": {
+                "sha256": "80c98607bbb2bbf68b663f51bd525fa44007ab67bdbb125c754d529b7f9af178",
+                "bytes": 331977
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-360x800-settings.png",
+              "folder": {
+                "sha256": "b7e2359ccb10c6d0a2b7a593cb61bc57ac647c58320c2a10680e60ca14740051",
+                "bytes": 154511
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-390x844-3d.png",
+              "folder": {
+                "sha256": "0bb3dcca69320f45feed88bcf7e9d62c84691d2d4ca47cc905aac50c56782426",
+                "bytes": 412612
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-390x844-board.png",
+              "folder": {
+                "sha256": "ae243483f022b41ac4fbd1ce1367e37e376afcfad1687d31b2364547e6277e57",
+                "bytes": 105244
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-390x844-promotion.png",
+              "folder": {
+                "sha256": "71016f48099ca457d64f632ba1d0de1cd2fd4f508cd4e6620f552ef20694bea3",
+                "bytes": 113467
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-800x360-landscape-3d.png",
+              "folder": {
+                "sha256": "13ef11b05da200ad44c327ea85e833de7bd234a40a85c8b3b12ace9a0d84b662",
+                "bytes": 397462
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-800x360-landscape.png",
+              "folder": {
+                "sha256": "216b5ddaa442d156c8253e06fa57c912007d4145dc963161f35e1000d37a41bc",
+                "bytes": 112803
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-844x390-landscape-3d.png",
+              "folder": {
+                "sha256": "edd73ae230627bf776c8f30de398a832aa6d2b905736d910735688292cc57c4e",
+                "bytes": 450192
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-844x390-landscape.png",
+              "folder": {
+                "sha256": "554468655f25e312ca511d9b108b8dcfdf9da606d9e814344bd9a98963e51118",
+                "bytes": 122239
+              }
+            },
+            {
+              "path": "docs/screenshots/surrender.png",
+              "folder": {
+                "sha256": "3e8d02ec6b1cc507d6a4baa5dd2fb497db8a39fcc79bc285a4a7c5a967ddd60d",
+                "bytes": 1324166
+              }
+            },
+            {
+              "path": "docs/screenshots/warriors-closeup.png",
+              "folder": {
+                "sha256": "04f3f82b1d371f46813d11b5f99607125d0e1e3e4d0837a91ccb6a881df71a29",
+                "bytes": 1830851
+              }
+            }
+          ],
+          "onlyInReference": [
+            {
+              "path": "CONTRIBUTING.md",
+              "reference": {
+                "sha256": "57467c67d7bc05495bae54daf6caedd1aa0543a7281a7c7f2a50dafca3754ccb",
+                "bytes": 891
+              }
+            },
+            {
+              "path": "ROADMAP.md",
+              "reference": {
+                "sha256": "e2d3647e96d820d19f7931a3205cb88d8f52795e28bb78d94cf0befc072a4864",
+                "bytes": 1223
+              }
+            },
+            {
+              "path": "docs/screenshots/04-warriors-board.jpg",
+              "reference": {
+                "sha256": "e54ee99f233be125030133fc023ab43aaf6c06d31f690666a185788c2f4eaa7a",
+                "bytes": 201328
+              }
+            },
+            {
+              "path": "docs/screenshots/05-warrior-class-lineup.jpg",
+              "reference": {
+                "sha256": "ae597adf3e1be470e5bfa197ef63dc64e8e0b11d33af9659a5ec8bd26525b20a",
+                "bytes": 286899
+              }
+            },
+            {
+              "path": "docs/screenshots/07-capture-duel.jpg",
+              "reference": {
+                "sha256": "41f64ce44424e90c3027fa4a2feae574bae8e80966722918accc6744839ae84e",
+                "bytes": 196878
+              }
+            },
+            {
+              "path": "docs/screenshots/13-mobile-portrait.jpg",
+              "reference": {
+                "sha256": "761201b0ff5a519f01fb19819fa1c74e8ea3b5a9f34a7c3e02d07a7678c79c6e",
+                "bytes": 40619
+              }
+            }
+          ]
+        }
+      }
+    },
+    "war-of-kings-github": {
+      "branch": "refine/v1",
+      "head": "e05a8ab6c8c0c3500a32c0df4dd3840cd2fa2eb3",
+      "workingStatus": [],
+      "differences": {
+        "Frontend/backend": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Tooling/tests": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Configuration": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Warrior GLBs": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Armor atlases": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Textures": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Audio": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Other public assets": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Generated engine": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Generated build": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Documentation": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        }
+      }
+    },
+    "war-of-kings-pages": {
+      "branch": "fix/github-pages-preview",
+      "head": "671a84866859aa2b5c8c84126d39fbfb41926934",
+      "workingStatus": [],
+      "differences": {
+        "Frontend/backend": {
+          "different": [
+            {
+              "path": "src/ai/engine.ts",
+              "reference": {
+                "sha256": "aa3cc4527d06cd83fded475d2a0e4f822de6737c94b8c2af5d9ee36ba275c767",
+                "bytes": 2200
+              },
+              "folder": {
+                "sha256": "2ea5eb9ee9d46df9d99981345424cda01122837ba591844c9134efa8c86354ac",
+                "bytes": 2226
+              }
+            },
+            {
+              "path": "src/game/Battlefield.tsx",
+              "reference": {
+                "sha256": "ccbd09d1e6a2c50a9439e6b9989e95115094574c082237f2567c86cbee3e7494",
+                "bytes": 7888
+              },
+              "folder": {
+                "sha256": "f0ff93bb0e1f53d2169a8956b6c53b6330fe46eb4760de4af1f478ac9aaa7e50",
+                "bytes": 7914
+              }
+            },
+            {
+              "path": "src/game/audio/sound.ts",
+              "reference": {
+                "sha256": "b1aef08396b4e56661ac2643e22892352d565466c4f46e997c5b073d6799612c",
+                "bytes": 2505
+              },
+              "folder": {
+                "sha256": "494991396c0d281db3f63467b8888684d5720e3891415433b261520994964535",
+                "bytes": 2531
+              }
+            },
+            {
+              "path": "src/game/environment/index.tsx",
+              "reference": {
+                "sha256": "96d0c1ba522c224e65305243177098ba5df384ade47368439bbee537c00389ef",
+                "bytes": 5159
+              },
+              "folder": {
+                "sha256": "8fedff81970be6a7a85fb6f9ae0daaec76c32d63b6e530b2d25669aef3b2efe6",
+                "bytes": 5393
+              }
+            },
+            {
+              "path": "src/game/pieces/index.ts",
+              "reference": {
+                "sha256": "8073030e61c6a8b8cf15d40eaa5a9e2915e5f52ca928561d8899ac1b8a6973ad",
+                "bytes": 4066
+              },
+              "folder": {
+                "sha256": "a70a6ac93aeb4c6e8772791c785701ba1014a0f3f944c829e8a6d60d3d3e3ee3",
+                "bytes": 4092
+              }
+            },
+            {
+              "path": "src/game/pieces/materials.ts",
+              "reference": {
+                "sha256": "35b36041fb41508f640b921e3b43b3764211c490ec0c9dd6c3eafa588760e1d8",
+                "bytes": 15765
+              },
+              "folder": {
+                "sha256": "62e824e5831b492a94a30f94871ec54348bbec226f6d21fc95f7150b8d3167bd",
+                "bytes": 15791
+              }
+            },
+            {
+              "path": "src/screens/Menu.tsx",
+              "reference": {
+                "sha256": "0e027319e5c7e818cecfdcaf074d25e7aff954bfd48b57ebeef8b5a1ef6b48e8",
+                "bytes": 6659
+              },
+              "folder": {
+                "sha256": "695ef99322590ac0e461d0c3840148f8a633c51d8c6dbfd258f65ebb3f5a92d2",
+                "bytes": 6906
+              }
+            }
+          ],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Tooling/tests": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Configuration": {
+          "different": [
+            {
+              "path": ".github/workflows/ci.yml",
+              "reference": {
+                "sha256": "7eeacafbff7f37da64fefa5a13cd9ec0dbf6bd7c9e8552c2666e74610aa00a6c",
+                "bytes": 477
+              },
+              "folder": {
+                "sha256": "302a2dad10f896ed36ab5a8f0acdc9952c8b6032ef7d46ea1f7e78e8e327b24d",
+                "bytes": 499
+              }
+            },
+            {
+              "path": "vite.config.ts",
+              "reference": {
+                "sha256": "aced571f6fc37b4667778580d292169f043a617d54a502810f55f900eadd6c7a",
+                "bytes": 367
+              },
+              "folder": {
+                "sha256": "5683235f0fbad19c5e7d1d31e8663683092f961e73daeda4fb5e66ab91f33b46",
+                "bytes": 434
+              }
+            }
+          ],
+          "onlyInFolder": [
+            {
+              "path": ".github/workflows/pages.yml",
+              "folder": {
+                "sha256": "bf84c059f2bd46120a0463d24f534a06f0b18e3aba84dbed81c7447c8fe1033e",
+                "bytes": 900
+              }
+            }
+          ],
+          "onlyInReference": []
+        },
+        "Warrior GLBs": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Armor atlases": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Textures": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Audio": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Other public assets": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Generated engine": {
+          "different": [],
+          "onlyInFolder": [
+            {
+              "path": "public/engine/COPYING.txt",
+              "folder": {
+                "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+                "bytes": 35821
+              }
+            },
+            {
+              "path": "public/engine/stockfish.js",
+              "folder": {
+                "sha256": "2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c",
+                "bytes": 28360
+              }
+            },
+            {
+              "path": "public/engine/stockfish.wasm",
+              "folder": {
+                "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+                "bytes": 1845971
+              }
+            }
+          ],
+          "onlyInReference": []
+        },
+        "Generated build": {
+          "different": [],
+          "onlyInFolder": [
+            {
+              "path": "dist/assets/Battlefield-B1Itcqvc.js",
+              "folder": {
+                "sha256": "431a6a5060e203e4578666873922dc900fd47cf16dc853ad1a7ecd96f4a51c14",
+                "bytes": 258192
+              }
+            },
+            {
+              "path": "dist/assets/audio/foley.mp3",
+              "folder": {
+                "sha256": "3f5c767583069c51048c6c72b80b7b099b114eac583c447aa0b082f78068875a",
+                "bytes": 361364
+              }
+            },
+            {
+              "path": "dist/assets/audio/score.mp3",
+              "folder": {
+                "sha256": "d0ed10f566164e61c6d86f4277f18ce8248bc5281b070648852c5b6fd7d2d18f",
+                "bytes": 998492
+              }
+            },
+            {
+              "path": "dist/assets/audio/wind.mp3",
+              "folder": {
+                "sha256": "484931f57a9b54c8ff55cb60965f5635ba47680da5b8624418b277972efb7f1f",
+                "bytes": 429788
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-600-normal-CH_LB4su.woff",
+              "folder": {
+                "sha256": "7cffb40d1c02861fd0f2fedf9446f36b9d38ce312c723927667ebcffc8690894",
+                "bytes": 17504
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-600-normal-Dd5YO2UX.woff2",
+              "folder": {
+                "sha256": "61efc27ceb7d08bb841652fa8979c0b6833b92548b7f9544c07968a6c02f28e4",
+                "bytes": 15204
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-700-normal-C-gK7hA8.woff",
+              "folder": {
+                "sha256": "83ea41e439a253b4d436cc895d07a0d47f714c4816a23e86df35c442eddffafb",
+                "bytes": 17524
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-700-normal-Dkw14w9r.woff2",
+              "folder": {
+                "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263",
+                "bytes": 15184
+              }
+            },
+            {
+              "path": "dist/assets/index-BHLIBwqM.css",
+              "folder": {
+                "sha256": "aef300f7e5b890c669cf1917b89ef81ee441bd00edd603c887e7d434ebb08032",
+                "bytes": 31510
+              }
+            },
+            {
+              "path": "dist/assets/index-KgHBtP-Z.js",
+              "folder": {
+                "sha256": "139b5e3178f969329746f89c1e85a0c74890c344dfe6edd99fac7550dbcb9d08",
+                "bytes": 395415
+              }
+            },
+            {
+              "path": "dist/assets/index-kcjL-ecJ.js",
+              "folder": {
+                "sha256": "9cbb8b1adc109ca05eb5e3a203c419de66dbe6dc59e29c2ea5df3c00bb322558",
+                "bytes": 803683
+              }
+            },
+            {
+              "path": "dist/assets/king.png",
+              "folder": {
+                "sha256": "916b546200267a0c94c8b2203aca98a00706f53a19c89d8a2b8dac49f97d7945",
+                "bytes": 2273412
+              }
+            },
+            {
+              "path": "dist/assets/models/b.glb",
+              "folder": {
+                "sha256": "b439a23668bb0ecce7bb65dbb74b5a7ed2001a3970c78baf370f82059f3f9b86",
+                "bytes": 626264
+              }
+            },
+            {
+              "path": "dist/assets/models/k.glb",
+              "folder": {
+                "sha256": "b08b0a52299b4f8789886db1ca5b9ff49e345ea3dce5ce6de9f094b583d3cff4",
+                "bytes": 644788
+              }
+            },
+            {
+              "path": "dist/assets/models/materials/b-albedo.png",
+              "folder": {
+                "sha256": "bfc8069f1ff9f2227a79d2e21e9e51fd3790bb5f30957e9153e6cb1e003f4abe",
+                "bytes": 293662
+              }
+            },
+            {
+              "path": "dist/assets/models/materials/normal.png",
+              "folder": {
+                "sha256": "8e1fcdc5242d4a76551c1deb478e44a90aea14cf1536e764872cf5fd83ada741",
+                "bytes": 327033
+              }
+            },
+            {
+              "path": "dist/assets/models/materials/orm.png",
+              "folder": {
+                "sha256": "991bdef331d0e39b938d491764b91bd57a9e0fd99ecd54d40e61af402b91ff06",
+                "bytes": 140451
+              }
+            },
+            {
+              "path": "dist/assets/models/materials/w-albedo.png",
+              "folder": {
+                "sha256": "38b4dbea7848dc0e81a1c0c4637b12ebc1603246bc792108ed7916e07171e001",
+                "bytes": 330077
+              }
+            },
+            {
+              "path": "dist/assets/models/n.glb",
+              "folder": {
+                "sha256": "4cb648b3e688c9c3b3664068caad22be8656e9c5b82ca85b7cf74127086995ee",
+                "bytes": 1009712
+              }
+            },
+            {
+              "path": "dist/assets/models/p.glb",
+              "folder": {
+                "sha256": "f3480a245136bbc46c1ae1674e0293837c913b0add9a4a02c36c75c8b19052e6",
+                "bytes": 576392
+              }
+            },
+            {
+              "path": "dist/assets/models/q.glb",
+              "folder": {
+                "sha256": "8b13d47fff2f97e9c637774496b4dc1f28c4713bc3c3ca9c8868fa065dce6ac6",
+                "bytes": 646748
+              }
+            },
+            {
+              "path": "dist/assets/models/r.glb",
+              "folder": {
+                "sha256": "88a0fe402f24d6f7d76f17660e510837dd758c72cf17d7f5bf05a38afc8481c9",
+                "bytes": 568200
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-400-normal-DQi5PRDE.woff2",
+              "folder": {
+                "sha256": "0f73f35e08cde0a2f10c109c6e01d71459d97e4099ecd9a50f1b6c0209e4de2b",
+                "bytes": 15696
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-400-normal-RR2C27NP.woff",
+              "folder": {
+                "sha256": "8969d8c55bd5d6aebf95b2603612503cd6424a4d3b8e9606a38a831bda1cd5c2",
+                "bytes": 19992
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-600-normal-Ck0n4g8U.woff",
+              "folder": {
+                "sha256": "b41e0cd2be7d4261cfc5facc50cf02ea1ecf97dd92ff1169f019c236e3c32ef6",
+                "bytes": 19992
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-600-normal-DeckBYAU.woff2",
+              "folder": {
+                "sha256": "14527d193b0e30bc32ef931549a246cdfd286573bb12869b7e052b8101a39d38",
+                "bytes": 15668
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_diff_1k.jpg",
+              "folder": {
+                "sha256": "1c42fe616560553caf8f61f298750e6a2cee06bf2a4af9156a930057d02da003",
+                "bytes": 625282
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "9be1475eb6dde811e8cea0f950f2700ed75bc23c7b3fd66b6d7731c639b7faba",
+                "bytes": 1072473
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_rough_1k.jpg",
+              "folder": {
+                "sha256": "57f07432fea65e2282b31fc730978d5ae98a3cb432c3f7e48f5b9892c3104d6d",
+                "bytes": 517739
+              }
+            },
+            {
+              "path": "dist/assets/textures/dusk_sky_1k.hdr",
+              "folder": {
+                "sha256": "56dc9cb681f2641c08377e20e83fa5e4865fd900bcce26a15a1883580139b5e2",
+                "bytes": 1166018
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_diff_1k.jpg",
+              "folder": {
+                "sha256": "dcceb9961c1200d6c857006db0fbfaef92fd6734e626d9587eae5691e6c0262c",
+                "bytes": 972626
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "f58278371ae22559bf290348771b6ec83cc591d5eeba60c9671df4f16013901e",
+                "bytes": 906767
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_rough_1k.jpg",
+              "folder": {
+                "sha256": "04bb741d081383e8b0e1dcee84a0acdba2ba95df8c6af2579937ebf4fd97913e",
+                "bytes": 552714
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_diff_1k.jpg",
+              "folder": {
+                "sha256": "8e52ec982469ce9da312cefe3126c1dff05b7150234971bc6dff6e31c3c584ae",
+                "bytes": 766525
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "f2f1c3e8d52c1e3a49ef59695743872f2adaa57bc0d3f64b129ce988966162c1",
+                "bytes": 1063115
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_rough_1k.jpg",
+              "folder": {
+                "sha256": "8d987222b727442c11c30cd4d8a32ed48f02e46683acd088d994baef5bf311a9",
+                "bytes": 477972
+              }
+            },
+            {
+              "path": "dist/credits.txt",
+              "folder": {
+                "sha256": "7754e26b1e62a25d59eb426f35307b5fcb8293a6c08cb4901a2f519dfad674ed",
+                "bytes": 1234
+              }
+            },
+            {
+              "path": "dist/engine/COPYING.txt",
+              "folder": {
+                "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+                "bytes": 35821
+              }
+            },
+            {
+              "path": "dist/engine/stockfish.js",
+              "folder": {
+                "sha256": "2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c",
+                "bytes": 28360
+              }
+            },
+            {
+              "path": "dist/engine/stockfish.wasm",
+              "folder": {
+                "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+                "bytes": 1845971
+              }
+            },
+            {
+              "path": "dist/index.html",
+              "folder": {
+                "sha256": "438a2ccb8c27100037fc3886fa3ff7812abeff58f3dffc35a4b0f12843be48a0",
+                "bytes": 823
+              }
+            },
+            {
+              "path": "dist/third-party-licenses.md",
+              "folder": {
+                "sha256": "026ba1b6bf82873624a44791c43960d8346bd37198c14b21e2a5f6805ab4abff",
+                "bytes": 25810
+              }
+            }
+          ],
+          "onlyInReference": []
+        },
+        "Documentation": {
+          "different": [
+            {
+              "path": "README.md",
+              "reference": {
+                "sha256": "e41145caab6a1ad9d13be9c0db48aa9e9d96ef1d677334c6009e16cb5fa1c8d0",
+                "bytes": 2070
+              },
+              "folder": {
+                "sha256": "0af6a8b622aed9887bba7a5757cbfe6965f5adcaceae85f49e73a3a44eff8bc5",
+                "bytes": 2460
+              }
+            }
+          ],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        }
+      }
+    },
+    "war-of-kings-v1-refinement": {
+      "branch": "refine/v1",
+      "head": "b4d73e5a5e2d1e3d3c68c744392ce0337026858c",
+      "workingStatus": [
+        " M scripts/benchmark.mjs",
+        " M src/game/Battlefield.tsx",
+        " M src/game/audio/sound.ts",
+        " M src/game/board/Army.tsx",
+        " M src/game/camera/Rig.tsx",
+        " M src/game/combat/Effects.tsx",
+        " M src/game/combat/timeline.ts",
+        " M src/game/environment/Board.tsx",
+        " M src/game/environment/Fire.tsx",
+        " M src/game/environment/index.tsx",
+        " M src/screens/Game.tsx",
+        " M src/screens/Settings.tsx",
+        " M src/store/settings.ts",
+        " M src/styles.css",
+        " M tests/combat.test.ts",
+        " M tests/game.spec.ts",
+        " M tests/living.spec.ts",
+        " M tests/match.test.ts"
+      ],
+      "differences": {
+        "Frontend/backend": {
+          "different": [
+            {
+              "path": "src/game/Battlefield.tsx",
+              "reference": {
+                "sha256": "ccbd09d1e6a2c50a9439e6b9989e95115094574c082237f2567c86cbee3e7494",
+                "bytes": 7888
+              },
+              "folder": {
+                "sha256": "52b0a28652dd97bf9eb4efd235e11ec0dacc177a0ba8e367126f7241f4a3c15c",
+                "bytes": 7881
+              }
+            },
+            {
+              "path": "src/game/audio/sound.ts",
+              "reference": {
+                "sha256": "b1aef08396b4e56661ac2643e22892352d565466c4f46e997c5b073d6799612c",
+                "bytes": 2505
+              },
+              "folder": {
+                "sha256": "96a00edc470e9a81c0a4f1427c97a20cc48a2c1f2860f082283957634d17d979",
+                "bytes": 2423
+              }
+            },
+            {
+              "path": "src/game/board/Army.tsx",
+              "reference": {
+                "sha256": "17307866d185e1d75e3eb2789ce4326ab14c65652b47cf44522169046eda1e2c",
+                "bytes": 19791
+              },
+              "folder": {
+                "sha256": "fb056a1f1e902436d0eb78e805db18a74cd295622046b4d8295ad574d045a027",
+                "bytes": 19977
+              }
+            },
+            {
+              "path": "src/game/camera/Rig.tsx",
+              "reference": {
+                "sha256": "eecd0472e5aa0fe43512e0b61e08f2a857f017918b0d8b951399d8e1c14c3141",
+                "bytes": 7680
+              },
+              "folder": {
+                "sha256": "416b352d670b94366d85b45865e903002025f1c5e8351670e7ea3125be786e7a",
+                "bytes": 7862
+              }
+            },
+            {
+              "path": "src/game/combat/Effects.tsx",
+              "reference": {
+                "sha256": "bc2c6157f42dee74f32838b6ccbebe193db349c707cf8cb5b629823f8cc92edd",
+                "bytes": 12343
+              },
+              "folder": {
+                "sha256": "2964ed650d3f36b7837c497d52ead7f56e50021180250113622a9ac7cb200ad1",
+                "bytes": 12626
+              }
+            },
+            {
+              "path": "src/game/combat/timeline.ts",
+              "reference": {
+                "sha256": "b1b4f2028953f8404b21b69c9b22a7beed5c9ab8365213ea4151b2f26c00f25e",
+                "bytes": 3364
+              },
+              "folder": {
+                "sha256": "f615a1598a64b1ff86e4f8fe039e62a880bdaa8e3c68acfa28d8b3092f4a1d0a",
+                "bytes": 4499
+              }
+            },
+            {
+              "path": "src/game/environment/Board.tsx",
+              "reference": {
+                "sha256": "76c532545f3ca2a6f0371c52e05b80d834bdf6dfde88658d2a331daa2b4c50cc",
+                "bytes": 6441
+              },
+              "folder": {
+                "sha256": "e4f03bd5133148af17814b9b4ca2c8e4be10e54ed8867e81ac26a10d0cf14c1d",
+                "bytes": 6335
+              }
+            },
+            {
+              "path": "src/game/environment/Fire.tsx",
+              "reference": {
+                "sha256": "c48203ef45d906160cb7b31b9e27970d7f8baa662dfee006d99cb00038e83cd5",
+                "bytes": 5806
+              },
+              "folder": {
+                "sha256": "7a87d6d0f039157db04276492bf208c82893b3ea3a0f1886d7c62665eeaae605",
+                "bytes": 5814
+              }
+            },
+            {
+              "path": "src/game/environment/index.tsx",
+              "reference": {
+                "sha256": "96d0c1ba522c224e65305243177098ba5df384ade47368439bbee537c00389ef",
+                "bytes": 5159
+              },
+              "folder": {
+                "sha256": "d69ca29cbaa99daa77321c78bd6d00cffdd5ea1c1c27d2fbff3800b436ef7962",
+                "bytes": 5069
+              }
+            },
+            {
+              "path": "src/screens/Game.tsx",
+              "reference": {
+                "sha256": "82439aad492ba0f62dbfa06ed15044daeafc0b57e6ceac69674b86cea4ba85f5",
+                "bytes": 18718
+              },
+              "folder": {
+                "sha256": "c7c487a0b18b2b2cb61263a266ec1ce5c899e8772de54d54e8dee8a01cbfe9ca",
+                "bytes": 18966
+              }
+            },
+            {
+              "path": "src/screens/Settings.tsx",
+              "reference": {
+                "sha256": "128a1fe3cab678a3360f0a223ca2428f97cdc11b2ba1f1012cfa03939d4c42b4",
+                "bytes": 3860
+              },
+              "folder": {
+                "sha256": "e5fcad6e65754ce205b24afac09e2486d1c49b2b9604442eb9cf4763c8441f3b",
+                "bytes": 4352
+              }
+            },
+            {
+              "path": "src/store/settings.ts",
+              "reference": {
+                "sha256": "0ddc45bfca98321248c32d8b17c7e6cd0e2302b44cd6ec516a838cec0475106f",
+                "bytes": 1796
+              },
+              "folder": {
+                "sha256": "aacccfe5e17cd60c772b666415d4a6a801e14a3375acb58d6eb9144583086af9",
+                "bytes": 1846
+              }
+            },
+            {
+              "path": "src/styles.css",
+              "reference": {
+                "sha256": "c6439709980c290836ed6463ee15b74c9ec5757af33d7939f573ce546d330f01",
+                "bytes": 24155
+              },
+              "folder": {
+                "sha256": "b46ec26f897bfffda91fa2f00e8b62288bb4b85bafa1cb707bfde50cc07b6dc4",
+                "bytes": 26180
+              }
+            }
+          ],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Tooling/tests": {
+          "different": [
+            {
+              "path": "tests/combat.test.ts",
+              "reference": {
+                "sha256": "660d5473c7ac8fb14d0267f040971557565706f888159141613a7df46cf606ec",
+                "bytes": 5822
+              },
+              "folder": {
+                "sha256": "218aa0a6344e63cc9e3a5d47fff2fd879365eb91749360a6035e17eda6f70486",
+                "bytes": 6524
+              }
+            },
+            {
+              "path": "tests/game.spec.ts",
+              "reference": {
+                "sha256": "2138733a41a59a5298cca26c0914ab013ef0c366131143e7aebc28a01504cb83",
+                "bytes": 9434
+              },
+              "folder": {
+                "sha256": "e383420c9a326a8472387c63e2d88ce57104f14044c01979e7f549e9b575b979",
+                "bytes": 10011
+              }
+            },
+            {
+              "path": "tests/living.spec.ts",
+              "reference": {
+                "sha256": "498847a37aa9f6bf567c07b43a1c08954411e97b6eb6d49bae72b44970187c3b",
+                "bytes": 6749
+              },
+              "folder": {
+                "sha256": "260591d2d56c5f8c98b3746a324c2ad40be9a500e76aea3e3a7adb2cf53a70a7",
+                "bytes": 6753
+              }
+            },
+            {
+              "path": "tests/match.test.ts",
+              "reference": {
+                "sha256": "38a43fb2bb580a960d76e297e72a2859010f4d0e4219c828139c5fb03788d79d",
+                "bytes": 12687
+              },
+              "folder": {
+                "sha256": "f87c7a2fcf087627d5baa22fb319f80c9ecafa62291d3667253632b295f37773",
+                "bytes": 12681
+              }
+            }
+          ],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Configuration": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": [
+            {
+              "path": ".github/workflows/ci.yml",
+              "reference": {
+                "sha256": "7eeacafbff7f37da64fefa5a13cd9ec0dbf6bd7c9e8552c2666e74610aa00a6c",
+                "bytes": 477
+              }
+            }
+          ]
+        },
+        "Warrior GLBs": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Armor atlases": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Textures": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Audio": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Other public assets": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Generated engine": {
+          "different": [],
+          "onlyInFolder": [
+            {
+              "path": "public/engine/COPYING.txt",
+              "folder": {
+                "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+                "bytes": 35821
+              }
+            },
+            {
+              "path": "public/engine/stockfish.js",
+              "folder": {
+                "sha256": "2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c",
+                "bytes": 28360
+              }
+            },
+            {
+              "path": "public/engine/stockfish.wasm",
+              "folder": {
+                "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+                "bytes": 1845971
+              }
+            }
+          ],
+          "onlyInReference": []
+        },
+        "Generated build": {
+          "different": [],
+          "onlyInFolder": [
+            {
+              "path": "dist/assets/Battlefield-BHuGtgy_.js",
+              "folder": {
+                "sha256": "d927bcdd3eaea84eb411c090e10c45f70beb9214f6ec444934da73f1eabc7669",
+                "bytes": 258299
+              }
+            },
+            {
+              "path": "dist/assets/audio/foley.mp3",
+              "folder": {
+                "sha256": "3f5c767583069c51048c6c72b80b7b099b114eac583c447aa0b082f78068875a",
+                "bytes": 361364
+              }
+            },
+            {
+              "path": "dist/assets/audio/score.mp3",
+              "folder": {
+                "sha256": "d0ed10f566164e61c6d86f4277f18ce8248bc5281b070648852c5b6fd7d2d18f",
+                "bytes": 998492
+              }
+            },
+            {
+              "path": "dist/assets/audio/wind.mp3",
+              "folder": {
+                "sha256": "484931f57a9b54c8ff55cb60965f5635ba47680da5b8624418b277972efb7f1f",
+                "bytes": 429788
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-600-normal-CH_LB4su.woff",
+              "folder": {
+                "sha256": "7cffb40d1c02861fd0f2fedf9446f36b9d38ce312c723927667ebcffc8690894",
+                "bytes": 17504
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-600-normal-Dd5YO2UX.woff2",
+              "folder": {
+                "sha256": "61efc27ceb7d08bb841652fa8979c0b6833b92548b7f9544c07968a6c02f28e4",
+                "bytes": 15204
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-700-normal-C-gK7hA8.woff",
+              "folder": {
+                "sha256": "83ea41e439a253b4d436cc895d07a0d47f714c4816a23e86df35c442eddffafb",
+                "bytes": 17524
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-700-normal-Dkw14w9r.woff2",
+              "folder": {
+                "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263",
+                "bytes": 15184
+              }
+            },
+            {
+              "path": "dist/assets/index-C6KfnMVY.js",
+              "folder": {
+                "sha256": "8a85a1e63e5ad26dba098d60649625241475fbc639a949d9f5899d2e2c2a0146",
+                "bytes": 397177
+              }
+            },
+            {
+              "path": "dist/assets/index-h8YAomnH.css",
+              "folder": {
+                "sha256": "b48dbc2cd93dd2917ca8b0f0cdf6d44bc9601e5ad83fbee6d442dd53a66e32c5",
+                "bytes": 33034
+              }
+            },
+            {
+              "path": "dist/assets/index-n_xhgL4x.js",
+              "folder": {
+                "sha256": "63259bfb74581a44523c0ebba6c417a4cd6bd7a9bb383571260a126a6579ff70",
+                "bytes": 803657
+              }
+            },
+            {
+              "path": "dist/assets/king.png",
+              "folder": {
+                "sha256": "916b546200267a0c94c8b2203aca98a00706f53a19c89d8a2b8dac49f97d7945",
+                "bytes": 2273412
+              }
+            },
+            {
+              "path": "dist/assets/models/b.glb",
+              "folder": {
+                "sha256": "b439a23668bb0ecce7bb65dbb74b5a7ed2001a3970c78baf370f82059f3f9b86",
+                "bytes": 626264
+              }
+            },
+            {
+              "path": "dist/assets/models/k.glb",
+              "folder": {
+                "sha256": "b08b0a52299b4f8789886db1ca5b9ff49e345ea3dce5ce6de9f094b583d3cff4",
+                "bytes": 644788
+              }
+            },
+            {
+              "path": "dist/assets/models/materials/b-albedo.png",
+              "folder": {
+                "sha256": "bfc8069f1ff9f2227a79d2e21e9e51fd3790bb5f30957e9153e6cb1e003f4abe",
+                "bytes": 293662
+              }
+            },
+            {
+              "path": "dist/assets/models/materials/normal.png",
+              "folder": {
+                "sha256": "8e1fcdc5242d4a76551c1deb478e44a90aea14cf1536e764872cf5fd83ada741",
+                "bytes": 327033
+              }
+            },
+            {
+              "path": "dist/assets/models/materials/orm.png",
+              "folder": {
+                "sha256": "991bdef331d0e39b938d491764b91bd57a9e0fd99ecd54d40e61af402b91ff06",
+                "bytes": 140451
+              }
+            },
+            {
+              "path": "dist/assets/models/materials/w-albedo.png",
+              "folder": {
+                "sha256": "38b4dbea7848dc0e81a1c0c4637b12ebc1603246bc792108ed7916e07171e001",
+                "bytes": 330077
+              }
+            },
+            {
+              "path": "dist/assets/models/n.glb",
+              "folder": {
+                "sha256": "4cb648b3e688c9c3b3664068caad22be8656e9c5b82ca85b7cf74127086995ee",
+                "bytes": 1009712
+              }
+            },
+            {
+              "path": "dist/assets/models/p.glb",
+              "folder": {
+                "sha256": "f3480a245136bbc46c1ae1674e0293837c913b0add9a4a02c36c75c8b19052e6",
+                "bytes": 576392
+              }
+            },
+            {
+              "path": "dist/assets/models/q.glb",
+              "folder": {
+                "sha256": "8b13d47fff2f97e9c637774496b4dc1f28c4713bc3c3ca9c8868fa065dce6ac6",
+                "bytes": 646748
+              }
+            },
+            {
+              "path": "dist/assets/models/r.glb",
+              "folder": {
+                "sha256": "88a0fe402f24d6f7d76f17660e510837dd758c72cf17d7f5bf05a38afc8481c9",
+                "bytes": 568200
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-400-normal-DQi5PRDE.woff2",
+              "folder": {
+                "sha256": "0f73f35e08cde0a2f10c109c6e01d71459d97e4099ecd9a50f1b6c0209e4de2b",
+                "bytes": 15696
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-400-normal-RR2C27NP.woff",
+              "folder": {
+                "sha256": "8969d8c55bd5d6aebf95b2603612503cd6424a4d3b8e9606a38a831bda1cd5c2",
+                "bytes": 19992
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-600-normal-Ck0n4g8U.woff",
+              "folder": {
+                "sha256": "b41e0cd2be7d4261cfc5facc50cf02ea1ecf97dd92ff1169f019c236e3c32ef6",
+                "bytes": 19992
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-600-normal-DeckBYAU.woff2",
+              "folder": {
+                "sha256": "14527d193b0e30bc32ef931549a246cdfd286573bb12869b7e052b8101a39d38",
+                "bytes": 15668
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_diff_1k.jpg",
+              "folder": {
+                "sha256": "1c42fe616560553caf8f61f298750e6a2cee06bf2a4af9156a930057d02da003",
+                "bytes": 625282
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "9be1475eb6dde811e8cea0f950f2700ed75bc23c7b3fd66b6d7731c639b7faba",
+                "bytes": 1072473
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_rough_1k.jpg",
+              "folder": {
+                "sha256": "57f07432fea65e2282b31fc730978d5ae98a3cb432c3f7e48f5b9892c3104d6d",
+                "bytes": 517739
+              }
+            },
+            {
+              "path": "dist/assets/textures/dusk_sky_1k.hdr",
+              "folder": {
+                "sha256": "56dc9cb681f2641c08377e20e83fa5e4865fd900bcce26a15a1883580139b5e2",
+                "bytes": 1166018
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_diff_1k.jpg",
+              "folder": {
+                "sha256": "dcceb9961c1200d6c857006db0fbfaef92fd6734e626d9587eae5691e6c0262c",
+                "bytes": 972626
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "f58278371ae22559bf290348771b6ec83cc591d5eeba60c9671df4f16013901e",
+                "bytes": 906767
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_rough_1k.jpg",
+              "folder": {
+                "sha256": "04bb741d081383e8b0e1dcee84a0acdba2ba95df8c6af2579937ebf4fd97913e",
+                "bytes": 552714
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_diff_1k.jpg",
+              "folder": {
+                "sha256": "8e52ec982469ce9da312cefe3126c1dff05b7150234971bc6dff6e31c3c584ae",
+                "bytes": 766525
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "f2f1c3e8d52c1e3a49ef59695743872f2adaa57bc0d3f64b129ce988966162c1",
+                "bytes": 1063115
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_rough_1k.jpg",
+              "folder": {
+                "sha256": "8d987222b727442c11c30cd4d8a32ed48f02e46683acd088d994baef5bf311a9",
+                "bytes": 477972
+              }
+            },
+            {
+              "path": "dist/credits.txt",
+              "folder": {
+                "sha256": "7754e26b1e62a25d59eb426f35307b5fcb8293a6c08cb4901a2f519dfad674ed",
+                "bytes": 1234
+              }
+            },
+            {
+              "path": "dist/engine/COPYING.txt",
+              "folder": {
+                "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+                "bytes": 35821
+              }
+            },
+            {
+              "path": "dist/engine/stockfish.js",
+              "folder": {
+                "sha256": "2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c",
+                "bytes": 28360
+              }
+            },
+            {
+              "path": "dist/engine/stockfish.wasm",
+              "folder": {
+                "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+                "bytes": 1845971
+              }
+            },
+            {
+              "path": "dist/index.html",
+              "folder": {
+                "sha256": "039575ee511b33a0405761ef5c22dd5ce917cef831db576ffec4e09722883037",
+                "bytes": 797
+              }
+            },
+            {
+              "path": "dist/third-party-licenses.md",
+              "folder": {
+                "sha256": "026ba1b6bf82873624a44791c43960d8346bd37198c14b21e2a5f6805ab4abff",
+                "bytes": 25810
+              }
+            }
+          ],
+          "onlyInReference": []
+        },
+        "Documentation": {
+          "different": [
+            {
+              "path": "ASSET_LICENSES.md",
+              "reference": {
+                "sha256": "1c38a662cbb7057d256e7492ed66064c9754b55d5eb60960f3b1d8f639a679b1",
+                "bytes": 5902
+              },
+              "folder": {
+                "sha256": "3e8ff53e08a5d3a29fe5cec54bcc46aaedb75d19855c53d9e02389ce92ad9946",
+                "bytes": 5644
+              }
+            },
+            {
+              "path": "DEVELOPMENT_PROGRESS.md",
+              "reference": {
+                "sha256": "e4cf82972f827a4fb5ca06327d8ab71a01d35dc075503ea6e21d919a78f719b6",
+                "bytes": 271
+              },
+              "folder": {
+                "sha256": "e0f014b6aba2f72ced10f9942cde263f95259ba874d5a206bac99b1086e03059",
+                "bytes": 7581
+              }
+            },
+            {
+              "path": "README.md",
+              "reference": {
+                "sha256": "e41145caab6a1ad9d13be9c0db48aa9e9d96ef1d677334c6009e16cb5fa1c8d0",
+                "bytes": 2070
+              },
+              "folder": {
+                "sha256": "d5ac8f9fb8cbd93231f88cc70fb68bdcb9651ef1a8439b5a2750b660c8934057",
+                "bytes": 7440
+              }
+            },
+            {
+              "path": "docs/DELIVERY.md",
+              "reference": {
+                "sha256": "fb548ef97e04c4b9425c554a8702ec31fb051c04946d61db1f33a8e6d73ebcc1",
+                "bytes": 1998
+              },
+              "folder": {
+                "sha256": "ce4330144f52ddfbaaa07792b69bccb260295f2e3d2b0e1c703cd3fac4299f63",
+                "bytes": 21313
+              }
+            }
+          ],
+          "onlyInFolder": [
+            {
+              "path": "docs/capture.mp4",
+              "folder": {
+                "sha256": "8d1ff87460300b850d603e78735d9dc4c6c876372fc362f26e6f318d87e77ee4",
+                "bytes": 2238080
+              }
+            },
+            {
+              "path": "docs/screenshots/checkmate.png",
+              "folder": {
+                "sha256": "89ee1d6efb9db4e5652ab9ff3bbe8767bf2714eee1887040c8f4039198eda678",
+                "bytes": 543119
+              }
+            },
+            {
+              "path": "docs/screenshots/classic.png",
+              "folder": {
+                "sha256": "b3739e272bda400fdaf22128962951e2a4c02188cf71878942e27c57c2348ea9",
+                "bytes": 1780133
+              }
+            },
+            {
+              "path": "docs/screenshots/combat.png",
+              "folder": {
+                "sha256": "0952c6cf63c5453c7d9286effebda8a4ebcac0464c8794e237b192aa5334530b",
+                "bytes": 1701342
+              }
+            },
+            {
+              "path": "docs/screenshots/courtyard.png",
+              "folder": {
+                "sha256": "254068736aa95544d7a4eb21dbc17f26096a7483cdbc6387d73e4c4890cd6dc3",
+                "bytes": 1783772
+              }
+            },
+            {
+              "path": "docs/screenshots/hybrid-select.png",
+              "folder": {
+                "sha256": "1e4f6662acd9c2ca5fca56dc58fa96097b9341a06ab25ee3325830d10824226f",
+                "bytes": 1879288
+              }
+            },
+            {
+              "path": "docs/screenshots/knight-combat.png",
+              "folder": {
+                "sha256": "14f2470db1be37ecb316490540861746c7d5a823308148c2e9fbacc4de42a109",
+                "bytes": 1653441
+              }
+            },
+            {
+              "path": "docs/screenshots/living-after.png",
+              "folder": {
+                "sha256": "b088fc0985491bc96223801b69921ee138d9c561467697bca1d85b8689808bc3",
+                "bytes": 1780394
+              }
+            },
+            {
+              "path": "docs/screenshots/living-before.png",
+              "folder": {
+                "sha256": "baf83da3149278d0ac91c104a628f9ea1dff3d3df19e67f081dd0f1b6f7d1c73",
+                "bytes": 1785148
+              }
+            },
+            {
+              "path": "docs/screenshots/living-duel.png",
+              "folder": {
+                "sha256": "3e5341cae2188b6eaf747ae20fd3dea276eb77eb5ff8a33d30d18897ed4b7ed8",
+                "bytes": 1713361
+              }
+            },
+            {
+              "path": "docs/screenshots/living-transform-in.png",
+              "folder": {
+                "sha256": "00d14d7a8ee71de25d49159a7b78d25a8f20affd6f833539230358e1089b44ee",
+                "bytes": 1708419
+              }
+            },
+            {
+              "path": "docs/screenshots/living-transform-out.png",
+              "folder": {
+                "sha256": "94c9f237178e98a05a2c3ba3dd3adcd81e00c0e49d7453c4cdfc624ad3b7f32a",
+                "bytes": 1498863
+              }
+            },
+            {
+              "path": "docs/screenshots/menu.png",
+              "folder": {
+                "sha256": "e9e02d401335124d7744e43cdfc9a2a8952347e27b60e95738d86a9ac9d736c4",
+                "bytes": 1655250
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-360x800-board.png",
+              "folder": {
+                "sha256": "8c741ae7d5acbc0884b9179bc8c6da179e87b626e5c2281f3f5ecc17448793b9",
+                "bytes": 98774
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-360x800-menu.png",
+              "folder": {
+                "sha256": "80c98607bbb2bbf68b663f51bd525fa44007ab67bdbb125c754d529b7f9af178",
+                "bytes": 331977
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-360x800-settings.png",
+              "folder": {
+                "sha256": "b7e2359ccb10c6d0a2b7a593cb61bc57ac647c58320c2a10680e60ca14740051",
+                "bytes": 154511
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-390x844-3d.png",
+              "folder": {
+                "sha256": "0bb3dcca69320f45feed88bcf7e9d62c84691d2d4ca47cc905aac50c56782426",
+                "bytes": 412612
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-390x844-board.png",
+              "folder": {
+                "sha256": "ae243483f022b41ac4fbd1ce1367e37e376afcfad1687d31b2364547e6277e57",
+                "bytes": 105244
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-390x844-promotion.png",
+              "folder": {
+                "sha256": "71016f48099ca457d64f632ba1d0de1cd2fd4f508cd4e6620f552ef20694bea3",
+                "bytes": 113467
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-800x360-landscape-3d.png",
+              "folder": {
+                "sha256": "13ef11b05da200ad44c327ea85e833de7bd234a40a85c8b3b12ace9a0d84b662",
+                "bytes": 397462
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-800x360-landscape.png",
+              "folder": {
+                "sha256": "216b5ddaa442d156c8253e06fa57c912007d4145dc963161f35e1000d37a41bc",
+                "bytes": 112803
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-844x390-landscape-3d.png",
+              "folder": {
+                "sha256": "edd73ae230627bf776c8f30de398a832aa6d2b905736d910735688292cc57c4e",
+                "bytes": 450192
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile-844x390-landscape.png",
+              "folder": {
+                "sha256": "554468655f25e312ca511d9b108b8dcfdf9da606d9e814344bd9a98963e51118",
+                "bytes": 122239
+              }
+            },
+            {
+              "path": "docs/screenshots/surrender.png",
+              "folder": {
+                "sha256": "3e8d02ec6b1cc507d6a4baa5dd2fb497db8a39fcc79bc285a4a7c5a967ddd60d",
+                "bytes": 1324166
+              }
+            },
+            {
+              "path": "docs/screenshots/warriors-closeup.png",
+              "folder": {
+                "sha256": "04f3f82b1d371f46813d11b5f99607125d0e1e3e4d0837a91ccb6a881df71a29",
+                "bytes": 1830851
+              }
+            }
+          ],
+          "onlyInReference": [
+            {
+              "path": "CONTRIBUTING.md",
+              "reference": {
+                "sha256": "57467c67d7bc05495bae54daf6caedd1aa0543a7281a7c7f2a50dafca3754ccb",
+                "bytes": 891
+              }
+            },
+            {
+              "path": "ROADMAP.md",
+              "reference": {
+                "sha256": "e2d3647e96d820d19f7931a3205cb88d8f52795e28bb78d94cf0befc072a4864",
+                "bytes": 1223
+              }
+            },
+            {
+              "path": "docs/screenshots/04-warriors-board.jpg",
+              "reference": {
+                "sha256": "e54ee99f233be125030133fc023ab43aaf6c06d31f690666a185788c2f4eaa7a",
+                "bytes": 201328
+              }
+            },
+            {
+              "path": "docs/screenshots/05-warrior-class-lineup.jpg",
+              "reference": {
+                "sha256": "ae597adf3e1be470e5bfa197ef63dc64e8e0b11d33af9659a5ec8bd26525b20a",
+                "bytes": 286899
+              }
+            },
+            {
+              "path": "docs/screenshots/07-capture-duel.jpg",
+              "reference": {
+                "sha256": "41f64ce44424e90c3027fa4a2feae574bae8e80966722918accc6744839ae84e",
+                "bytes": 196878
+              }
+            },
+            {
+              "path": "docs/screenshots/13-mobile-portrait.jpg",
+              "reference": {
+                "sha256": "761201b0ff5a519f01fb19819fa1c74e8ea3b5a9f34a7c3e02d07a7678c79c6e",
+                "bytes": 40619
+              }
+            }
+          ]
+        }
+      }
+    },
+    "war-of-kings-v2": {
+      "branch": "main",
+      "head": "d6e00853025dbb2aaa79845929d72b19ed0fe94d",
+      "workingStatus": [],
+      "differences": {
+        "Frontend/backend": {
+          "different": [
+            {
+              "path": "server/index.ts",
+              "reference": {
+                "sha256": "5e8773e9bb75627a9ed1fd62812fb71aea69e4af441d568f7b0866995bf82ab2",
+                "bytes": 230
+              },
+              "folder": {
+                "sha256": "5e9ed4668a6849a7204f87a5b9cca8c061dd5fb1fc048a431785738a2f83624c",
+                "bytes": 230
+              }
+            },
+            {
+              "path": "src/components/ChessIcons.tsx",
+              "reference": {
+                "sha256": "d49c3cd9ccebaf5c4d06b2b3cd0fa5c87c1f27ed6a62cb344ca4d3da90655c25",
+                "bytes": 2006
+              },
+              "folder": {
+                "sha256": "34daa2020a5a30f3f50810478b6228d792c34c3419a4d141d9bef2290fe34c57",
+                "bytes": 2387
+              }
+            },
+            {
+              "path": "src/game/Battlefield.tsx",
+              "reference": {
+                "sha256": "ccbd09d1e6a2c50a9439e6b9989e95115094574c082237f2567c86cbee3e7494",
+                "bytes": 7888
+              },
+              "folder": {
+                "sha256": "5ae3e9ad2e838f2ad4afd16d7eb484e0c0b2de00afd0615f1685ef30c29b485d",
+                "bytes": 3305
+              }
+            },
+            {
+              "path": "src/game/BattlefieldBoundary.tsx",
+              "reference": {
+                "sha256": "d62f8ad9d1cee0c4dbc8895b95d048273deaf113ce5e7ead06564188825ee8d7",
+                "bytes": 2124
+              },
+              "folder": {
+                "sha256": "0aae5f9a368eec61fea0910f1644ccb064135e2836832021f593b65155ba0b3c",
+                "bytes": 2186
+              }
+            },
+            {
+              "path": "src/game/audio/sound.ts",
+              "reference": {
+                "sha256": "b1aef08396b4e56661ac2643e22892352d565466c4f46e997c5b073d6799612c",
+                "bytes": 2505
+              },
+              "folder": {
+                "sha256": "be3e25e3698f4a49e57c1c7e390a6af9cd186953095d4e24dc7f0e453cde5074",
+                "bytes": 2578
+              }
+            },
+            {
+              "path": "src/game/board/Army.tsx",
+              "reference": {
+                "sha256": "17307866d185e1d75e3eb2789ce4326ab14c65652b47cf44522169046eda1e2c",
+                "bytes": 19791
+              },
+              "folder": {
+                "sha256": "9c24b582b2b4b4ce18082a2def8c327f630f2705d813a74224d18688b9ccd19a",
+                "bytes": 4278
+              }
+            },
+            {
+              "path": "src/game/camera/Rig.tsx",
+              "reference": {
+                "sha256": "eecd0472e5aa0fe43512e0b61e08f2a857f017918b0d8b951399d8e1c14c3141",
+                "bytes": 7680
+              },
+              "folder": {
+                "sha256": "e246f95f87d4d289845961ba16f0e0cd9e41c5c5e73ab64b90f45a7224fb4222",
+                "bytes": 1173
+              }
+            },
+            {
+              "path": "src/game/combat/timeline.ts",
+              "reference": {
+                "sha256": "b1b4f2028953f8404b21b69c9b22a7beed5c9ab8365213ea4151b2f26c00f25e",
+                "bytes": 3364
+              },
+              "folder": {
+                "sha256": "7b46647770f83ceb9276550b0c4889e53b0aacb8b934c1e9b40c615744d1d91b",
+                "bytes": 3457
+              }
+            },
+            {
+              "path": "src/game/pieces/generate.mjs",
+              "reference": {
+                "sha256": "526ab0843998d34d8084d6a68b55fbe207af4889c37cae5cc3b65d4128f99f36",
+                "bytes": 1078
+              },
+              "folder": {
+                "sha256": "7be271eca93a395237fbc9606ae5e76ff5e7d6b7d59bce3a04a1b1ecfbc08a0e",
+                "bytes": 1227
+              }
+            },
+            {
+              "path": "src/game/pieces/horse.ts",
+              "reference": {
+                "sha256": "5aecf979e05d58bccd58ed150d5f24b420d0caab95702f06a1024319d49fe4a5",
+                "bytes": 6851
+              },
+              "folder": {
+                "sha256": "f518b3069b448912f8f3263dd5f6803faa96159e68373e828c412d3e19329703",
+                "bytes": 7214
+              }
+            },
+            {
+              "path": "src/game/pieces/index.ts",
+              "reference": {
+                "sha256": "8073030e61c6a8b8cf15d40eaa5a9e2915e5f52ca928561d8899ac1b8a6973ad",
+                "bytes": 4066
+              },
+              "folder": {
+                "sha256": "69178250996467882f0b19aab174042ba9a006a005ab779ab8912733e48febbe",
+                "bytes": 7091
+              }
+            },
+            {
+              "path": "src/game/pieces/materials.ts",
+              "reference": {
+                "sha256": "35b36041fb41508f640b921e3b43b3764211c490ec0c9dd6c3eafa588760e1d8",
+                "bytes": 15765
+              },
+              "folder": {
+                "sha256": "fbb2a60c6944edbd33021d7201dee8968fb51cdd8a43b1dbeb5854b47baa38c0",
+                "bytes": 14451
+              }
+            },
+            {
+              "path": "src/game/pieces/models.ts",
+              "reference": {
+                "sha256": "d091b05eb5fd2ccf06183deaed41edd15c8432ddfa3bc8c36e482b4018ac0e66",
+                "bytes": 16308
+              },
+              "folder": {
+                "sha256": "7635564c079978c0d3887f2cdc44750434ccd62f1f5b496d8284d95d8591a79d",
+                "bytes": 17223
+              }
+            },
+            {
+              "path": "src/game/pieces/motion.ts",
+              "reference": {
+                "sha256": "c9fefa42675fa114c75a1512c3bd9563d937c47b03e93fb1f402055082d7255a",
+                "bytes": 13454
+              },
+              "folder": {
+                "sha256": "a173f95abdc5677b156486d6eb597f6b4a9cc2b1ea6b2d8d558447a3c919a133",
+                "bytes": 13363
+              }
+            },
+            {
+              "path": "src/main.tsx",
+              "reference": {
+                "sha256": "631f47beb70902049a6f7747ba1b7e8f72d799d56e53b413ff50fcf328a2fc3e",
+                "bytes": 2516
+              },
+              "folder": {
+                "sha256": "9b1f83998d2140fb9eddafb609fd91f88c3798e5ee908cbf201511936ef88e38",
+                "bytes": 2671
+              }
+            },
+            {
+              "path": "src/multiplayer/index.ts",
+              "reference": {
+                "sha256": "a67bd4189742bbbf84a8ed8a51de482c4db87a52428b558823295a62432bd612",
+                "bytes": 5671
+              },
+              "folder": {
+                "sha256": "cc4fcf45fbc5518a8b4d49b6dc5544b1c0ae105bfb828da6aa369ca00122df02",
+                "bytes": 5674
+              }
+            },
+            {
+              "path": "src/screens/Game.tsx",
+              "reference": {
+                "sha256": "82439aad492ba0f62dbfa06ed15044daeafc0b57e6ceac69674b86cea4ba85f5",
+                "bytes": 18718
+              },
+              "folder": {
+                "sha256": "1fabf51351c4be35a7e85dc67c4d46ba8cd985b41d90bb1ed3dfa35a8c79a96d",
+                "bytes": 11444
+              }
+            },
+            {
+              "path": "src/screens/Menu.tsx",
+              "reference": {
+                "sha256": "0e027319e5c7e818cecfdcaf074d25e7aff954bfd48b57ebeef8b5a1ef6b48e8",
+                "bytes": 6659
+              },
+              "folder": {
+                "sha256": "a0f6e874c5f9dd7cc29e76f7757400878e485122f028d20c993d71c2c0468da8",
+                "bytes": 6973
+              }
+            },
+            {
+              "path": "src/screens/Settings.tsx",
+              "reference": {
+                "sha256": "128a1fe3cab678a3360f0a223ca2428f97cdc11b2ba1f1012cfa03939d4c42b4",
+                "bytes": 3860
+              },
+              "folder": {
+                "sha256": "fdee98f5e82eb6b9e2c17f71b7f942a63df979de93537009cefea66608d0086e",
+                "bytes": 3681
+              }
+            },
+            {
+              "path": "src/store/match.ts",
+              "reference": {
+                "sha256": "5c102b80c97232bcccd7d16787a5d98d44a1f5387f3fb53c4459e7d0394e85d7",
+                "bytes": 10021
+              },
+              "folder": {
+                "sha256": "f4249c21675ace80788c709a37daf3e0657f376c0d203a401d82232537d51e1d",
+                "bytes": 10087
+              }
+            },
+            {
+              "path": "src/store/settings.ts",
+              "reference": {
+                "sha256": "0ddc45bfca98321248c32d8b17c7e6cd0e2302b44cd6ec516a838cec0475106f",
+                "bytes": 1796
+              },
+              "folder": {
+                "sha256": "b6d33107db6b1afcbcd4f22640f049d8b45470d4625bb20bd603fd04fc3a47cd",
+                "bytes": 1780
+              }
+            },
+            {
+              "path": "src/styles.css",
+              "reference": {
+                "sha256": "c6439709980c290836ed6463ee15b74c9ec5757af33d7939f573ce546d330f01",
+                "bytes": 24155
+              },
+              "folder": {
+                "sha256": "bd8a90d7232674c56154263932f683da6410c5cee6746277ad84a47ae9eb97cd",
+                "bytes": 25060
+              }
+            }
+          ],
+          "onlyInFolder": [
+            {
+              "path": "src/components/ClassicBoard.tsx",
+              "folder": {
+                "sha256": "4fc8696b43a122afbba5b0509b9449c96144bb28d5bcd953497c356e6deca4cb",
+                "bytes": 6142
+              }
+            },
+            {
+              "path": "src/game/RoyalSurrender.tsx",
+              "folder": {
+                "sha256": "00f45bd247c430b60b98ba1f7b6725edb0811cdd1f6321aae6740a0036d21254",
+                "bytes": 4738
+              }
+            },
+            {
+              "path": "src/game/combat/StoneFragments.tsx",
+              "folder": {
+                "sha256": "04ab42fa8ce4f2aa8cb883f5261cf712143cb0a4682e76123e1a66c976b77604",
+                "bytes": 2396
+              }
+            },
+            {
+              "path": "src/game/pieces/avatarConfig.ts",
+              "folder": {
+                "sha256": "b48e49ce9c997e64a5bf3449d854512ae59461d41893adc1657b1a9d401a9bf1",
+                "bytes": 1257
+              }
+            },
+            {
+              "path": "src/v2.css",
+              "folder": {
+                "sha256": "8df333161158d395f86b2a036aaf5b859debc24267e03649e45b6dd90d5ecf91",
+                "bytes": 8002
+              }
+            }
+          ],
+          "onlyInReference": [
+            {
+              "path": "src/components/Minimap.tsx",
+              "reference": {
+                "sha256": "f90dfc7d207a3bd61439a38cfaffa5f3921db0641f780bb84a4937a72f3bbade",
+                "bytes": 4069
+              }
+            },
+            {
+              "path": "src/game/board/Board.tsx",
+              "reference": {
+                "sha256": "783ff85a1ea3695f57cfbb1b03a1f3446a855808c09985cfed84767d0ef21695",
+                "bytes": 5630
+              }
+            },
+            {
+              "path": "src/game/pieces/badges.ts",
+              "reference": {
+                "sha256": "7e79c92feb8978f93d40ed2542ed94452d0a835fe13192117f41d5f4439e7f99",
+                "bytes": 2266
+              }
+            },
+            {
+              "path": "src/hooks/useViewport.ts",
+              "reference": {
+                "sha256": "3ef53e574850592a01edc85bbc2f9ebbaaaa7739bb79665d44ccb51cbb707348",
+                "bytes": 1341
+              }
+            }
+          ]
+        },
+        "Tooling/tests": {
+          "different": [
+            {
+              "path": "scripts/launch.mjs",
+              "reference": {
+                "sha256": "d0974f0f3f4e382075ec571cb172e53335e8e48100a427df4f74a726ad8dfbe6",
+                "bytes": 1283
+              },
+              "folder": {
+                "sha256": "40565b4d889319213430ae00ed3c05e0aa40dc82146f04f9dee89748fde08baa",
+                "bytes": 1286
+              }
+            },
+            {
+              "path": "tests/combat.test.ts",
+              "reference": {
+                "sha256": "660d5473c7ac8fb14d0267f040971557565706f888159141613a7df46cf606ec",
+                "bytes": 5822
+              },
+              "folder": {
+                "sha256": "86c79eb53de0240c1db23261ad024ca869db2fbbf2a3ad884382529d40d6a6a0",
+                "bytes": 4821
+              }
+            },
+            {
+              "path": "tests/match.test.ts",
+              "reference": {
+                "sha256": "38a43fb2bb580a960d76e297e72a2859010f4d0e4219c828139c5fb03788d79d",
+                "bytes": 12687
+              },
+              "folder": {
+                "sha256": "c845cebe3201c2c288d50a82c4564bf35820f1da184c8c58f0e148256aca9ded",
+                "bytes": 12662
+              }
+            },
+            {
+              "path": "tests/recovery.test.tsx",
+              "reference": {
+                "sha256": "4d19054c5ffd2c386d2930f300b45887062ec55a9b35ae3f93f12f7d22ba9588",
+                "bytes": 1611
+              },
+              "folder": {
+                "sha256": "e7f48950d502db1efadc7476371c69a510af8dc2b5b92cf509afaad6f06253c9",
+                "bytes": 1617
+              }
+            },
+            {
+              "path": "tests/settings.test.tsx",
+              "reference": {
+                "sha256": "1615f3dbd0560d833cc423fa5ca0cd6dd80d2657f6e9f6dbd79b976718518efe",
+                "bytes": 3358
+              },
+              "folder": {
+                "sha256": "ad9e5905da14ce006d08ec201afe1ea4ec5158f0980f26d4a702d6da7d5b6036",
+                "bytes": 2771
+              }
+            }
+          ],
+          "onlyInFolder": [
+            {
+              "path": "tests/v2.spec.ts",
+              "folder": {
+                "sha256": "8c9eefd22867204daa2ee02c505dd42ed7c65f3dca6d07894d47aa04632878c3",
+                "bytes": 13263
+              }
+            }
+          ],
+          "onlyInReference": [
+            {
+              "path": "scripts/benchmark.mjs",
+              "reference": {
+                "sha256": "407c68d03edbda5ffe06485faf7ee9cc4190cd77e3a3c8d061e4622a2231717d",
+                "bytes": 6761
+              }
+            },
+            {
+              "path": "tests/game.spec.ts",
+              "reference": {
+                "sha256": "2138733a41a59a5298cca26c0914ab013ef0c366131143e7aebc28a01504cb83",
+                "bytes": 9434
+              }
+            },
+            {
+              "path": "tests/living.spec.ts",
+              "reference": {
+                "sha256": "498847a37aa9f6bf567c07b43a1c08954411e97b6eb6d49bae72b44970187c3b",
+                "bytes": 6749
+              }
+            },
+            {
+              "path": "tests/mobile.spec.ts",
+              "reference": {
+                "sha256": "e2adcdcd05b3d4bb24834c3f4afbc9aa0fa830ddb2345f4e344eb189d2bfe6f5",
+                "bytes": 8862
+              }
+            }
+          ]
+        },
+        "Configuration": {
+          "different": [
+            {
+              "path": "Start War of Kings.cmd",
+              "reference": {
+                "sha256": "8724fb7060d12cb6d1553ff5b19049a6832831a48d0dd69cd873d76e5a529d68",
+                "bytes": 409
+              },
+              "folder": {
+                "sha256": "898fb8a018ceae0eedd5586bfc5f2b0205ad709253413356bfaa3109102a5298",
+                "bytes": 413
+              }
+            },
+            {
+              "path": "index.html",
+              "reference": {
+                "sha256": "a45bd8ee099330d4d04a420ee23ad8d28c38fb58f9b60d8c1eb501496a1b9329",
+                "bytes": 699
+              },
+              "folder": {
+                "sha256": "3f44ef3a2a75e6608d4471e0b013b4fc2b099834159fb9e21687c645f8a90436",
+                "bytes": 685
+              }
+            },
+            {
+              "path": "package-lock.json",
+              "reference": {
+                "sha256": "256eb872c7cae8b31c1e4e7724a1f846ce34e2b94d712f9661841c5b96163b33",
+                "bytes": 227202
+              },
+              "folder": {
+                "sha256": "2c1729e2ca8220ee1a2d427750375ed39b3f8614bc3863fb8a6cb50b69dc7b07",
+                "bytes": 227208
+              }
+            },
+            {
+              "path": "package.json",
+              "reference": {
+                "sha256": "68fc6e94906c6920268e69813a0807b0ccddd1324b610eaca5a254e3836fc6ec",
+                "bytes": 1754
+              },
+              "folder": {
+                "sha256": "a46bcc4456637b86b11e499d6eb5d834d70230b7f375b5b0456e6136665d067a",
+                "bytes": 1757
+              }
+            },
+            {
+              "path": "playwright.config.ts",
+              "reference": {
+                "sha256": "350dd1ce0e6f8e27dcb2a23cbf90ce9a647afcf94928f5bbb4c480e16da5a7ec",
+                "bytes": 560
+              },
+              "folder": {
+                "sha256": "a37750c56f8090c056413478aae7cc4042e04c04ceabc43c2620da0ecf24eceb",
+                "bytes": 405
+              }
+            }
+          ],
+          "onlyInFolder": [],
+          "onlyInReference": [
+            {
+              "path": ".github/workflows/ci.yml",
+              "reference": {
+                "sha256": "7eeacafbff7f37da64fefa5a13cd9ec0dbf6bd7c9e8552c2666e74610aa00a6c",
+                "bytes": 477
+              }
+            }
+          ]
+        },
+        "Warrior GLBs": {
+          "different": [
+            {
+              "path": "public/assets/models/b.glb",
+              "reference": {
+                "sha256": "b439a23668bb0ecce7bb65dbb74b5a7ed2001a3970c78baf370f82059f3f9b86",
+                "bytes": 626264
+              },
+              "folder": {
+                "sha256": "1e9ac5ec1ec8fb816bbb026fbe5c1008a854b28b4f777017418c2f93276884a8",
+                "bytes": 629084
+              }
+            },
+            {
+              "path": "public/assets/models/k.glb",
+              "reference": {
+                "sha256": "b08b0a52299b4f8789886db1ca5b9ff49e345ea3dce5ce6de9f094b583d3cff4",
+                "bytes": 644788
+              },
+              "folder": {
+                "sha256": "f5ca2c7a74d7e271de832190d8618632aca9e2d0a06a08a907d3ac458d87e5ac",
+                "bytes": 659240
+              }
+            },
+            {
+              "path": "public/assets/models/n.glb",
+              "reference": {
+                "sha256": "4cb648b3e688c9c3b3664068caad22be8656e9c5b82ca85b7cf74127086995ee",
+                "bytes": 1009712
+              },
+              "folder": {
+                "sha256": "3f0f2cb9c54f40af75bb9bf12e224731d881a2aef4e52b33fb6d46ec4b7756ef",
+                "bytes": 1042216
+              }
+            },
+            {
+              "path": "public/assets/models/p.glb",
+              "reference": {
+                "sha256": "f3480a245136bbc46c1ae1674e0293837c913b0add9a4a02c36c75c8b19052e6",
+                "bytes": 576392
+              },
+              "folder": {
+                "sha256": "2b5c0cc6d41953398a652fedcb2781beaaaa61d35fa8bd47a4faf6eb9a2daf56",
+                "bytes": 583128
+              }
+            },
+            {
+              "path": "public/assets/models/q.glb",
+              "reference": {
+                "sha256": "8b13d47fff2f97e9c637774496b4dc1f28c4713bc3c3ca9c8868fa065dce6ac6",
+                "bytes": 646748
+              },
+              "folder": {
+                "sha256": "05c3231e85b118825cbdd2c9715285c1f26a44f64602f96c0704ede3cfd47cd9",
+                "bytes": 668148
+              }
+            },
+            {
+              "path": "public/assets/models/r.glb",
+              "reference": {
+                "sha256": "88a0fe402f24d6f7d76f17660e510837dd758c72cf17d7f5bf05a38afc8481c9",
+                "bytes": 568200
+              },
+              "folder": {
+                "sha256": "8f531882aed8d6b6d604f3e8f4f0186f56cf162848ced18aaafccd237e179311",
+                "bytes": 587832
+              }
+            }
+          ],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Armor atlases": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": [
+            {
+              "path": "public/assets/models/materials/b-albedo.png",
+              "reference": {
+                "sha256": "bfc8069f1ff9f2227a79d2e21e9e51fd3790bb5f30957e9153e6cb1e003f4abe",
+                "bytes": 293662
+              }
+            },
+            {
+              "path": "public/assets/models/materials/normal.png",
+              "reference": {
+                "sha256": "8e1fcdc5242d4a76551c1deb478e44a90aea14cf1536e764872cf5fd83ada741",
+                "bytes": 327033
+              }
+            },
+            {
+              "path": "public/assets/models/materials/orm.png",
+              "reference": {
+                "sha256": "991bdef331d0e39b938d491764b91bd57a9e0fd99ecd54d40e61af402b91ff06",
+                "bytes": 140451
+              }
+            },
+            {
+              "path": "public/assets/models/materials/w-albedo.png",
+              "reference": {
+                "sha256": "38b4dbea7848dc0e81a1c0c4637b12ebc1603246bc792108ed7916e07171e001",
+                "bytes": 330077
+              }
+            }
+          ]
+        },
+        "Textures": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Audio": {
+          "different": [],
+          "onlyInFolder": [],
+          "onlyInReference": []
+        },
+        "Other public assets": {
+          "different": [],
+          "onlyInFolder": [
+            {
+              "path": "public/assets/chamber.webp",
+              "folder": {
+                "sha256": "6d0d83dc46eca93ac6b245271c5b3a51add70a75b61034f683d8cc998350498f",
+                "bytes": 131436
+              }
+            },
+            {
+              "path": "public/assets/staunton/bb.png",
+              "folder": {
+                "sha256": "37719f0ac03e1c1ff864a513492dd5e163ced4babf8d7655de7e9a9d7898b5e2",
+                "bytes": 17035
+              }
+            },
+            {
+              "path": "public/assets/staunton/bk.png",
+              "folder": {
+                "sha256": "54a8592c9221e722cc3725b423735c205163df0eb0e2eb2a99971515d520cbb1",
+                "bytes": 22759
+              }
+            },
+            {
+              "path": "public/assets/staunton/bn.png",
+              "folder": {
+                "sha256": "eb5729c12ee29a31d64cd2c9ae8620407fde6149c91c88740022bdcc8f9f761a",
+                "bytes": 17704
+              }
+            },
+            {
+              "path": "public/assets/staunton/bp.png",
+              "folder": {
+                "sha256": "e44a29b8bc5fa5d796c5b6c0c1c57818fab53cd6df589d6fc4b5a92d613d8c58",
+                "bytes": 13860
+              }
+            },
+            {
+              "path": "public/assets/staunton/bq.png",
+              "folder": {
+                "sha256": "561e9cd7859b6dc2b896027432136511631106876aef1958b87eef33fb222392",
+                "bytes": 20954
+              }
+            },
+            {
+              "path": "public/assets/staunton/br.png",
+              "folder": {
+                "sha256": "11e691d58a50c564f72b78a22906cd162ada819f121856cf562221c04f751814",
+                "bytes": 19392
+              }
+            },
+            {
+              "path": "public/assets/staunton/wb.png",
+              "folder": {
+                "sha256": "e65514701dbf19bb98023fcaef54a35152fb71fea81a2a083f97177b0d17f08c",
+                "bytes": 20396
+              }
+            },
+            {
+              "path": "public/assets/staunton/wk.png",
+              "folder": {
+                "sha256": "265bf8de016d2f2dd6d242e3f2e6b0f88b319998f918c026e1ccf3cbbc505c97",
+                "bytes": 28132
+              }
+            },
+            {
+              "path": "public/assets/staunton/wn.png",
+              "folder": {
+                "sha256": "430f622424f6464dc46939fd6334f5ef144040aa543761c09d21ce413f253b04",
+                "bytes": 23124
+              }
+            },
+            {
+              "path": "public/assets/staunton/wp.png",
+              "folder": {
+                "sha256": "4dbf5f8e0648f7371b5c37201598e4f84efc63fd8e06f9a65e5744173c318c28",
+                "bytes": 16424
+              }
+            },
+            {
+              "path": "public/assets/staunton/wq.png",
+              "folder": {
+                "sha256": "248c97b8fb73d03d4f62ab22dfff19e3d1d02de5bdf5536e9e9f65cb010dde84",
+                "bytes": 25919
+              }
+            },
+            {
+              "path": "public/assets/staunton/wr.png",
+              "folder": {
+                "sha256": "751987e8b22186420fcfd1d5636fc51d8be142a1724bb4ac8d06a9b7201f6658",
+                "bytes": 25107
+              }
+            }
+          ],
+          "onlyInReference": []
+        },
+        "Generated engine": {
+          "different": [],
+          "onlyInFolder": [
+            {
+              "path": "public/engine/COPYING.txt",
+              "folder": {
+                "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+                "bytes": 35821
+              }
+            },
+            {
+              "path": "public/engine/stockfish.js",
+              "folder": {
+                "sha256": "2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c",
+                "bytes": 28360
+              }
+            },
+            {
+              "path": "public/engine/stockfish.wasm",
+              "folder": {
+                "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+                "bytes": 1845971
+              }
+            }
+          ],
+          "onlyInReference": []
+        },
+        "Generated build": {
+          "different": [],
+          "onlyInFolder": [
+            {
+              "path": "dist/assets/Battlefield-BYtAXOtg.js",
+              "folder": {
+                "sha256": "c28add486b4cb96f186ba457a158ae6db883d04ab8185f4a775cc47db96b1402",
+                "bytes": 3225
+              }
+            },
+            {
+              "path": "dist/assets/Rig-zw5GMi4p.js",
+              "folder": {
+                "sha256": "b33c6a4ab5c9a9f918716299e9eeddda299e39f8ea40173494189d46461f87fb",
+                "bytes": 984167
+              }
+            },
+            {
+              "path": "dist/assets/RoyalSurrender-DXgKK-UN.js",
+              "folder": {
+                "sha256": "a0e29f11f55cfc3e52607eedf65f5545b419768a63dee797f590b38edbc59d3a",
+                "bytes": 2727
+              }
+            },
+            {
+              "path": "dist/assets/audio/foley.mp3",
+              "folder": {
+                "sha256": "3f5c767583069c51048c6c72b80b7b099b114eac583c447aa0b082f78068875a",
+                "bytes": 361364
+              }
+            },
+            {
+              "path": "dist/assets/audio/score.mp3",
+              "folder": {
+                "sha256": "d0ed10f566164e61c6d86f4277f18ce8248bc5281b070648852c5b6fd7d2d18f",
+                "bytes": 998492
+              }
+            },
+            {
+              "path": "dist/assets/audio/wind.mp3",
+              "folder": {
+                "sha256": "484931f57a9b54c8ff55cb60965f5635ba47680da5b8624418b277972efb7f1f",
+                "bytes": 429788
+              }
+            },
+            {
+              "path": "dist/assets/chamber.webp",
+              "folder": {
+                "sha256": "6d0d83dc46eca93ac6b245271c5b3a51add70a75b61034f683d8cc998350498f",
+                "bytes": 131436
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-600-normal-CH_LB4su.woff",
+              "folder": {
+                "sha256": "7cffb40d1c02861fd0f2fedf9446f36b9d38ce312c723927667ebcffc8690894",
+                "bytes": 17504
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-600-normal-Dd5YO2UX.woff2",
+              "folder": {
+                "sha256": "61efc27ceb7d08bb841652fa8979c0b6833b92548b7f9544c07968a6c02f28e4",
+                "bytes": 15204
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-700-normal-C-gK7hA8.woff",
+              "folder": {
+                "sha256": "83ea41e439a253b4d436cc895d07a0d47f714c4816a23e86df35c442eddffafb",
+                "bytes": 17524
+              }
+            },
+            {
+              "path": "dist/assets/cinzel-latin-700-normal-Dkw14w9r.woff2",
+              "folder": {
+                "sha256": "8efa224fe70fef188a39c095e218b81fd31061809f2752537e33a9ec7b9c2263",
+                "bytes": 15184
+              }
+            },
+            {
+              "path": "dist/assets/index-DG2nSG7O.css",
+              "folder": {
+                "sha256": "1d476af60a96fe4832e094a8688d315af3df0e5bbb9dd59db2275da765ea9d34",
+                "bytes": 38769
+              }
+            },
+            {
+              "path": "dist/assets/index-DvK0IsQQ.js",
+              "folder": {
+                "sha256": "c4e2b47e5c0278194dac8af0bc7b4bda906ccfdc65fbde5802a802b69c874188",
+                "bytes": 389503
+              }
+            },
+            {
+              "path": "dist/assets/king.png",
+              "folder": {
+                "sha256": "916b546200267a0c94c8b2203aca98a00706f53a19c89d8a2b8dac49f97d7945",
+                "bytes": 2273412
+              }
+            },
+            {
+              "path": "dist/assets/models/b.glb",
+              "folder": {
+                "sha256": "1e9ac5ec1ec8fb816bbb026fbe5c1008a854b28b4f777017418c2f93276884a8",
+                "bytes": 629084
+              }
+            },
+            {
+              "path": "dist/assets/models/k.glb",
+              "folder": {
+                "sha256": "f5ca2c7a74d7e271de832190d8618632aca9e2d0a06a08a907d3ac458d87e5ac",
+                "bytes": 659240
+              }
+            },
+            {
+              "path": "dist/assets/models/n.glb",
+              "folder": {
+                "sha256": "3f0f2cb9c54f40af75bb9bf12e224731d881a2aef4e52b33fb6d46ec4b7756ef",
+                "bytes": 1042216
+              }
+            },
+            {
+              "path": "dist/assets/models/p.glb",
+              "folder": {
+                "sha256": "2b5c0cc6d41953398a652fedcb2781beaaaa61d35fa8bd47a4faf6eb9a2daf56",
+                "bytes": 583128
+              }
+            },
+            {
+              "path": "dist/assets/models/q.glb",
+              "folder": {
+                "sha256": "05c3231e85b118825cbdd2c9715285c1f26a44f64602f96c0704ede3cfd47cd9",
+                "bytes": 668148
+              }
+            },
+            {
+              "path": "dist/assets/models/r.glb",
+              "folder": {
+                "sha256": "8f531882aed8d6b6d604f3e8f4f0186f56cf162848ced18aaafccd237e179311",
+                "bytes": 587832
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-400-normal-DQi5PRDE.woff2",
+              "folder": {
+                "sha256": "0f73f35e08cde0a2f10c109c6e01d71459d97e4099ecd9a50f1b6c0209e4de2b",
+                "bytes": 15696
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-400-normal-RR2C27NP.woff",
+              "folder": {
+                "sha256": "8969d8c55bd5d6aebf95b2603612503cd6424a4d3b8e9606a38a831bda1cd5c2",
+                "bytes": 19992
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-600-normal-Ck0n4g8U.woff",
+              "folder": {
+                "sha256": "b41e0cd2be7d4261cfc5facc50cf02ea1ecf97dd92ff1169f019c236e3c32ef6",
+                "bytes": 19992
+              }
+            },
+            {
+              "path": "dist/assets/source-sans-3-latin-600-normal-DeckBYAU.woff2",
+              "folder": {
+                "sha256": "14527d193b0e30bc32ef931549a246cdfd286573bb12869b7e052b8101a39d38",
+                "bytes": 15668
+              }
+            },
+            {
+              "path": "dist/assets/staunton/bb.png",
+              "folder": {
+                "sha256": "37719f0ac03e1c1ff864a513492dd5e163ced4babf8d7655de7e9a9d7898b5e2",
+                "bytes": 17035
+              }
+            },
+            {
+              "path": "dist/assets/staunton/bk.png",
+              "folder": {
+                "sha256": "54a8592c9221e722cc3725b423735c205163df0eb0e2eb2a99971515d520cbb1",
+                "bytes": 22759
+              }
+            },
+            {
+              "path": "dist/assets/staunton/bn.png",
+              "folder": {
+                "sha256": "eb5729c12ee29a31d64cd2c9ae8620407fde6149c91c88740022bdcc8f9f761a",
+                "bytes": 17704
+              }
+            },
+            {
+              "path": "dist/assets/staunton/bp.png",
+              "folder": {
+                "sha256": "e44a29b8bc5fa5d796c5b6c0c1c57818fab53cd6df589d6fc4b5a92d613d8c58",
+                "bytes": 13860
+              }
+            },
+            {
+              "path": "dist/assets/staunton/bq.png",
+              "folder": {
+                "sha256": "561e9cd7859b6dc2b896027432136511631106876aef1958b87eef33fb222392",
+                "bytes": 20954
+              }
+            },
+            {
+              "path": "dist/assets/staunton/br.png",
+              "folder": {
+                "sha256": "11e691d58a50c564f72b78a22906cd162ada819f121856cf562221c04f751814",
+                "bytes": 19392
+              }
+            },
+            {
+              "path": "dist/assets/staunton/wb.png",
+              "folder": {
+                "sha256": "e65514701dbf19bb98023fcaef54a35152fb71fea81a2a083f97177b0d17f08c",
+                "bytes": 20396
+              }
+            },
+            {
+              "path": "dist/assets/staunton/wk.png",
+              "folder": {
+                "sha256": "265bf8de016d2f2dd6d242e3f2e6b0f88b319998f918c026e1ccf3cbbc505c97",
+                "bytes": 28132
+              }
+            },
+            {
+              "path": "dist/assets/staunton/wn.png",
+              "folder": {
+                "sha256": "430f622424f6464dc46939fd6334f5ef144040aa543761c09d21ce413f253b04",
+                "bytes": 23124
+              }
+            },
+            {
+              "path": "dist/assets/staunton/wp.png",
+              "folder": {
+                "sha256": "4dbf5f8e0648f7371b5c37201598e4f84efc63fd8e06f9a65e5744173c318c28",
+                "bytes": 16424
+              }
+            },
+            {
+              "path": "dist/assets/staunton/wq.png",
+              "folder": {
+                "sha256": "248c97b8fb73d03d4f62ab22dfff19e3d1d02de5bdf5536e9e9f65cb010dde84",
+                "bytes": 25919
+              }
+            },
+            {
+              "path": "dist/assets/staunton/wr.png",
+              "folder": {
+                "sha256": "751987e8b22186420fcfd1d5636fc51d8be142a1724bb4ac8d06a9b7201f6658",
+                "bytes": 25107
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_diff_1k.jpg",
+              "folder": {
+                "sha256": "1c42fe616560553caf8f61f298750e6a2cee06bf2a4af9156a930057d02da003",
+                "bytes": 625282
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "9be1475eb6dde811e8cea0f950f2700ed75bc23c7b3fd66b6d7731c639b7faba",
+                "bytes": 1072473
+              }
+            },
+            {
+              "path": "dist/assets/textures/castle_wall_slates_rough_1k.jpg",
+              "folder": {
+                "sha256": "57f07432fea65e2282b31fc730978d5ae98a3cb432c3f7e48f5b9892c3104d6d",
+                "bytes": 517739
+              }
+            },
+            {
+              "path": "dist/assets/textures/dusk_sky_1k.hdr",
+              "folder": {
+                "sha256": "56dc9cb681f2641c08377e20e83fa5e4865fd900bcce26a15a1883580139b5e2",
+                "bytes": 1166018
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_diff_1k.jpg",
+              "folder": {
+                "sha256": "dcceb9961c1200d6c857006db0fbfaef92fd6734e626d9587eae5691e6c0262c",
+                "bytes": 972626
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "f58278371ae22559bf290348771b6ec83cc591d5eeba60c9671df4f16013901e",
+                "bytes": 906767
+              }
+            },
+            {
+              "path": "dist/assets/textures/marble_rock_01_rough_1k.jpg",
+              "folder": {
+                "sha256": "04bb741d081383e8b0e1dcee84a0acdba2ba95df8c6af2579937ebf4fd97913e",
+                "bytes": 552714
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_diff_1k.jpg",
+              "folder": {
+                "sha256": "8e52ec982469ce9da312cefe3126c1dff05b7150234971bc6dff6e31c3c584ae",
+                "bytes": 766525
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_nor_gl_1k.jpg",
+              "folder": {
+                "sha256": "f2f1c3e8d52c1e3a49ef59695743872f2adaa57bc0d3f64b129ce988966162c1",
+                "bytes": 1063115
+              }
+            },
+            {
+              "path": "dist/assets/textures/monastery_stone_floor_rough_1k.jpg",
+              "folder": {
+                "sha256": "8d987222b727442c11c30cd4d8a32ed48f02e46683acd088d994baef5bf311a9",
+                "bytes": 477972
+              }
+            },
+            {
+              "path": "dist/credits.txt",
+              "folder": {
+                "sha256": "7dbce3f992a9fcd09f29fb7336d6b254dc99d03bcca7a2f6aa333775de02bddd",
+                "bytes": 1205
+              }
+            },
+            {
+              "path": "dist/engine/COPYING.txt",
+              "folder": {
+                "sha256": "0b383d5a63da644f628d99c33976ea6487ed89aaa59f0b3257992deac1171e6b",
+                "bytes": 35821
+              }
+            },
+            {
+              "path": "dist/engine/stockfish.js",
+              "folder": {
+                "sha256": "2ecba87750dc4dbd47085c1975610980f0cedba87ebab2e47a91f43ba5c3404c",
+                "bytes": 28360
+              }
+            },
+            {
+              "path": "dist/engine/stockfish.wasm",
+              "folder": {
+                "sha256": "ee4f115bdb2d32cadf96cada104a05b5ec257d7ad6f57582190b49bc71f096de",
+                "bytes": 1845971
+              }
+            },
+            {
+              "path": "dist/index.html",
+              "folder": {
+                "sha256": "171aaee3da705d95d8770aa165773ae9e14904dcea2e775de472c59add2258a3",
+                "bytes": 783
+              }
+            },
+            {
+              "path": "dist/third-party-licenses.md",
+              "folder": {
+                "sha256": "5f4b2e73a57c1d6a3a6c134f4c1757ad54ee0519c16548acc140b532283ca815",
+                "bytes": 24707
+              }
+            }
+          ],
+          "onlyInReference": []
+        },
+        "Documentation": {
+          "different": [
+            {
+              "path": "ASSET_LICENSES.md",
+              "reference": {
+                "sha256": "1c38a662cbb7057d256e7492ed66064c9754b55d5eb60960f3b1d8f639a679b1",
+                "bytes": 5902
+              },
+              "folder": {
+                "sha256": "61a3525ff7291d5fed4fcf5fde15b11c676dff57534af642613cb16da80b35a3",
+                "bytes": 6734
+              }
+            },
+            {
+              "path": "DEVELOPMENT_PROGRESS.md",
+              "reference": {
+                "sha256": "e4cf82972f827a4fb5ca06327d8ab71a01d35dc075503ea6e21d919a78f719b6",
+                "bytes": 271
+              },
+              "folder": {
+                "sha256": "44e0fa0f62a26b280bcf9372ccc7cb566f529f8380cb093abe725ac67a4f6d4f",
+                "bytes": 1883
+              }
+            },
+            {
+              "path": "README.md",
+              "reference": {
+                "sha256": "e41145caab6a1ad9d13be9c0db48aa9e9d96ef1d677334c6009e16cb5fa1c8d0",
+                "bytes": 2070
+              },
+              "folder": {
+                "sha256": "cca4e9ead098dfe3d622387da91beae7aa8790f848baae8358736e9a47828144",
+                "bytes": 2863
+              }
+            },
+            {
+              "path": "docs/DELIVERY.md",
+              "reference": {
+                "sha256": "fb548ef97e04c4b9425c554a8702ec31fb051c04946d61db1f33a8e6d73ebcc1",
+                "bytes": 1998
+              },
+              "folder": {
+                "sha256": "ad176ba37e24160c0aa7cd40ff1accf361f9990de31c6cf7361ee89c9068641b",
+                "bytes": 3230
+              }
+            }
+          ],
+          "onlyInFolder": [
+            {
+              "path": "docs/AVATAR_REPLACEMENT_GUIDE.md",
+              "folder": {
+                "sha256": "c51d7ea7fe36f4f46e356f1b1e6973cec655abf217de75d021a6e596493c3ac3",
+                "bytes": 3168
+              }
+            },
+            {
+              "path": "docs/CHAMBER_ART.md",
+              "folder": {
+                "sha256": "c43d14ca5da2f6fcacdaeb24dadc532acf923a23ed80a764c17b1d57ba6af181",
+                "bytes": 1379
+              }
+            },
+            {
+              "path": "docs/FIGURINES.md",
+              "folder": {
+                "sha256": "088603c4accd41c36a9e641b3dab4a1b39d2bd28769ad1d9b00121254291b51d",
+                "bytes": 1311
+              }
+            },
+            {
+              "path": "docs/capture-demo.mp4",
+              "folder": {
+                "sha256": "73fcc150b6fffed05c50cd18b177b57425006e07935baccb0bf160d6ba19ad0c",
+                "bytes": 8663018
+              }
+            },
+            {
+              "path": "docs/living-board-demo.mp4",
+              "folder": {
+                "sha256": "b65b0fe65769c27409100d3202722f27dc5019c06750684dbdda092563cceddb",
+                "bytes": 1245065
+              }
+            },
+            {
+              "path": "docs/screenshots/bishop.png",
+              "folder": {
+                "sha256": "2c4a7fc4b4e5d860502cdb07e6bf1204ab5b6d3f702f41b14b6e6baff546f29b",
+                "bytes": 617935
+              }
+            },
+            {
+              "path": "docs/screenshots/classic.png",
+              "folder": {
+                "sha256": "b86d2916e3eaa8245b98f8cf2084359eef85616bc633dd662bc7949fae0f3925",
+                "bytes": 1309661
+              }
+            },
+            {
+              "path": "docs/screenshots/duel.png",
+              "folder": {
+                "sha256": "df2ba59e3176d81b92f2e0bce3304ed38a837d1a1778a80ab53236470f6b2584",
+                "bytes": 65846
+              }
+            },
+            {
+              "path": "docs/screenshots/king.png",
+              "folder": {
+                "sha256": "178670dfcd7a6bebe9a1ad3b1d19aa7b7d456fbc003928cd41cca3e9c7025c68",
+                "bytes": 606446
+              }
+            },
+            {
+              "path": "docs/screenshots/knight.png",
+              "folder": {
+                "sha256": "ba0f5e59065841e82bb73700b853aad32bf7f4b2c55892eafd9c40ece69c1487",
+                "bytes": 621516
+              }
+            },
+            {
+              "path": "docs/screenshots/match-result.jpg",
+              "folder": {
+                "sha256": "2128c02e53d9216efa0f9fdaa3dec0395cae530e217684eef04fc7c6f1a17b5c",
+                "bytes": 67146
+              }
+            },
+            {
+              "path": "docs/screenshots/mobile.png",
+              "folder": {
+                "sha256": "efc91b5b5f2184a5bca769ffa11b5d0a6e017de28a3fdbb2d52ac40a8b8f9c5e",
+                "bytes": 321006
+              }
+            },
+            {
+              "path": "docs/screenshots/pawn.png",
+              "folder": {
+                "sha256": "097a7727db262b89ef147ff45dae095ff95b23406027f95e75a9b3826535783e",
+                "bytes": 618092
+              }
+            },
+            {
+              "path": "docs/screenshots/queen.png",
+              "folder": {
+                "sha256": "4e88656fb62bc0125c9ba7cd7563242ee6ccf0e54c617640512f68bfa3986eaf",
+                "bytes": 619488
+              }
+            },
+            {
+              "path": "docs/screenshots/rook.png",
+              "folder": {
+                "sha256": "a6c098f4ab445a41ffc0925530c75d199498105083441309f522622b4f81b74a",
+                "bytes": 620550
+              }
+            },
+            {
+              "path": "docs/screenshots/royal-surrender.png",
+              "folder": {
+                "sha256": "71eb1e6d90ec1bf56e15d6616b01bf7cecd5bb506c36d6e03ceab0233eca37d7",
+                "bytes": 1258082
+              }
+            },
+            {
+              "path": "docs/screenshots/top-down.png",
+              "folder": {
+                "sha256": "f81ce0f65efb6a7e6f1b60ff80b133ba60c12ab278b5193439f39d0f48eba6e4",
+                "bytes": 712220
+              }
+            },
+            {
+              "path": "docs/screenshots/transform.png",
+              "folder": {
+                "sha256": "00e4bb66d245f5f3cbfd207024933135a5331ec51590d82024129975d64a9572",
+                "bytes": 1305962
+              }
+            }
+          ],
+          "onlyInReference": [
+            {
+              "path": "CONTRIBUTING.md",
+              "reference": {
+                "sha256": "57467c67d7bc05495bae54daf6caedd1aa0543a7281a7c7f2a50dafca3754ccb",
+                "bytes": 891
+              }
+            },
+            {
+              "path": "ROADMAP.md",
+              "reference": {
+                "sha256": "e2d3647e96d820d19f7931a3205cb88d8f52795e28bb78d94cf0befc072a4864",
+                "bytes": 1223
+              }
+            },
+            {
+              "path": "docs/ARTWORK.md",
+              "reference": {
+                "sha256": "c796a59895c30c184ad8991c40b9179033fff2b2e87b07a034f431d7740cebaf",
+                "bytes": 1663
+              }
+            },
+            {
+              "path": "docs/screenshots/04-warriors-board.jpg",
+              "reference": {
+                "sha256": "e54ee99f233be125030133fc023ab43aaf6c06d31f690666a185788c2f4eaa7a",
+                "bytes": 201328
+              }
+            },
+            {
+              "path": "docs/screenshots/05-warrior-class-lineup.jpg",
+              "reference": {
+                "sha256": "ae597adf3e1be470e5bfa197ef63dc64e8e0b11d33af9659a5ec8bd26525b20a",
+                "bytes": 286899
+              }
+            },
+            {
+              "path": "docs/screenshots/07-capture-duel.jpg",
+              "reference": {
+                "sha256": "41f64ce44424e90c3027fa4a2feae574bae8e80966722918accc6744839ae84e",
+                "bytes": 196878
+              }
+            },
+            {
+              "path": "docs/screenshots/13-mobile-portrait.jpg",
+              "reference": {
+                "sha256": "761201b0ff5a519f01fb19819fa1c74e8ea3b5a9f34a7c3e02d07a7678c79c6e",
+                "bytes": 40619
+              }
+            }
+          ]
+        }
+      }
+    }
+  },
+  "synchronization": {
+    "base": "63bad2c33d6713c0cb08e352e9785e92f80cd640",
+    "sourceAndConfigurationChangesAgainstBase": [
+      "src/game/Battlefield.tsx",
+      "src/game/audio/sound.ts",
+      "src/game/board/Army.tsx",
+      "src/game/camera/Rig.tsx",
+      "src/game/combat/Effects.tsx",
+      "src/game/combat/timeline.ts",
+      "src/game/environment/Board.tsx",
+      "src/game/environment/Fire.tsx",
+      "src/game/environment/index.tsx",
+      "src/screens/Game.tsx",
+      "src/screens/Settings.tsx",
+      "src/store/settings.ts",
+      "src/styles.css",
+      "tests/combat.test.ts",
+      "tests/game.spec.ts",
+      "tests/living.spec.ts",
+      "tests/match.test.ts"
+    ],
+    "publicSourceAssetsMatchBase": true
+  }
+}

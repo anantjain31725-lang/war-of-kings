@@ -90,7 +90,7 @@ const flameFragment = `
     vec3 core = vec3(2.4, 1.45, .52) * smoothstep(.45, .95, mask * (1.15 - h * .6));
     vec3 bodyCol = vec3(1.25, .42, .05) * mask * flicker;
     vec3 halo = vec3(.85, .24, .03) * glow * glow * glow * flicker * .42;
-    gl_FragColor = vec4(halo + bodyCol + core, 1.);
+    gl_FragColor = vec4((halo + bodyCol + core) * .68, 1.);
   }`
 
 function sparks() {

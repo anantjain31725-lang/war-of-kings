@@ -53,7 +53,7 @@ export function Rig() {
   const distance = isNarrow ? Math.max(1.2, 0.88 / aspect) : Math.max(1, 1.32 / aspect)
   const saved = useRef(new Vector3())
   const look = useMemo(() => new Vector3(), [])
-  const combat = !!sequence && !reduced && (sequence.cinematic || !!sequence.finale)
+  const combat = !!sequence && !reduced && (sequence.battle || !!sequence.finale)
   useLayoutEffect(() => {
     orbit.enablePan = false
     orbit.enableDamping = true
@@ -132,7 +132,11 @@ export function Rig() {
       safeCameraPosition(camera.position, look)
       camera.position.lerp(saved.current,1-blend)
       camera.lookAt(look.lerp(origin,1-blend))
-    } else if (sequence.cinematic) {
+    } else if (!sequence.cinematic) {
+      const zoom = sequence.battle ? .015 * Math.sin(Math.PI * rawT) ** 2 : 0
+      camera.position.copy(saved.current).lerp(origin, zoom)
+      camera.lookAt(origin)
+    } else {
       const [fx,fz] = center(move.from)
       const [x,z] = center(capturedAt(move))
       const d = Math.hypot(x-fx,z-fz) || 1

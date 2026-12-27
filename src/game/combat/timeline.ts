@@ -6,6 +6,7 @@ export interface Sequence {
   start: number
   duration: number
   finale: number
+  battle: boolean
   cinematic: boolean
   living: boolean
 }
@@ -13,8 +14,13 @@ export interface Sequence {
 export const clash = .29
 export const impact = .525
 export const landing = .79
-export const transformIn = .16
-export const transformOut = .86
+const quickTransform = [.15, .855] as const
+const cinematicTransform = [.16, .86] as const
+
+// Clock fractions for approach, impact, defeat and recovery. The pose keys stay
+// shared by the two modes, including the strike, defeat and synchronized sound.
+const quickClock = [0, .38, .55, .73, .83, 1]
+const duelKeys = [0, .36, impact, .73, .81, 1]
 
 export const clamp = (x: number) => Math.min(1, Math.max(0, x))
 export function ease(x: number) {
@@ -24,37 +30,60 @@ export function ease(x: number) {
 
 export function sequence(move: Move, mate: boolean, settings: Options): Sequence {
   const instant = settings.fast || settings.reduced
-  const cinematic = !!move.captured && settings.cinematics && !instant
-  const living = cinematic && settings.pieceStyle === 'living'
-  const duration = instant ? 90 : (living ? 5400 : cinematic ? 4200 : move.captured ? 900 : 320) / settings.speed
+  const battle = !!move.captured && settings.cinematics && settings.pieceStyle !== 'classic' && !instant
+  const cinematic = battle && settings.extendedCombat
+  const living = battle && settings.pieceStyle === 'living'
+  const base = cinematic ? (living ? 5400 : 4200) : battle ? (living ? 2200 : 1800) : move.captured ? 360 : 250
+  const duration = instant ? 90 : base / settings.speed
   const finale = mate && !instant ? 2700 / settings.speed : 0
-  return { move, start: performance.now(), cinematic, living, duration, finale }
+  return { move, start: performance.now(), cinematic, battle, living, duration, finale }
 }
 
-/** Map a raw sequence progress `t` (0..1) into the inner duel timeline (0..1). */
-export function duelProgress(seq: Sequence, t: number): number {
-  if (!seq.living) return clamp(t)
-  return clamp((t - transformIn) / (transformOut - transformIn))
+function remap(t: number, from: readonly number[], to: readonly number[]) {
+  const value = clamp(t)
+  for (let i = 1; i < from.length; i++) {
+    if (value <= from[i]) {
+      const p = (value - from[i - 1]) / (from[i] - from[i - 1])
+      return to[i - 1] + p * (to[i] - to[i - 1])
+    }
+  }
+  return 1
 }
 
-/** Smooth 0..1 progress of the Classic -> Warrior reveal burst. */
+function duelWindow(seq: Sequence) {
+  return seq.living ? (seq.cinematic ? cinematicTransform : quickTransform) : [0, 1] as const
+}
+
+/** Map a raw sequence fraction into the shared choreography. */
+export function duelProgress(seq: Sequence, t: number) {
+  const [start, end] = duelWindow(seq)
+  const inner = clamp((t - start) / (end - start))
+  return seq.battle && !seq.cinematic ? remap(inner, quickClock, duelKeys) : inner
+}
+
+/** Convert a choreography cue into the raw sequence clock for audio and effects. */
+export function duelTime(seq: Sequence, key: number) {
+  const [start, end] = duelWindow(seq)
+  const inner = seq.battle && !seq.cinematic ? remap(key, duelKeys, quickClock) : clamp(key)
+  return start + (end - start) * inner
+}
+
 export function transformInProgress(seq: Sequence, t: number): number {
-  if (!seq.living) return -1
-  return t >= 0 && t <= transformIn ? clamp(t / transformIn) : -1
+  const [start] = duelWindow(seq)
+  return seq.living && t >= 0 && t <= start ? clamp(t / start) : -1
 }
 
-/** Smooth 0..1 progress of the Warrior -> Classic return burst. */
 export function transformOutProgress(seq: Sequence, t: number): number {
-  if (!seq.living) return -1
-  return t >= transformOut && t <= 1 ? clamp((t - transformOut) / (1 - transformOut)) : -1
+  const [, end] = duelWindow(seq)
+  return seq.living && t >= end && t <= 1 ? clamp((t - end) / (1 - end)) : -1
 }
 
 /** Human-readable phase tag for diagnostics and E2E verification. */
 export function sequencePhase(seq: Sequence, t: number): 'transform-in' | 'duel' | 'transform-out' | 'done' {
   if (t >= 1) return 'done'
-  if (!seq.living) return 'duel'
-  if (t < transformIn) return 'transform-in'
-  if (t >= transformOut) return 'transform-out'
+  const [start, end] = duelWindow(seq)
+  if (t < start) return 'transform-in'
+  if (t >= end) return 'transform-out'
   return 'duel'
 }
 

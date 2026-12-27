@@ -58,27 +58,27 @@ test('Living Chess starts classic, morphs into warriors on capture, returns to c
 
   // Load Knight capture position and capture before/during/after screenshots.
   await loadFen(page, 'rnbqkbnr/ppp2ppp/8/4p3/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2')
+  const battlefield = page.locator('.battlefield')
+  // Capture phase changes continuously so taking screenshots cannot consume a short phase.
+  const phases = await battlefield.evaluateHandle(element => {
+    const visited: string[] = []
+    const observer = new MutationObserver(() => {
+      const phase = element.getAttribute('data-phase')
+      if (phase && visited.at(-1) !== phase) visited.push(phase)
+      if (phase === 'idle') observer.disconnect()
+    })
+    observer.observe(element, { attributes: true, attributeFilter: ['data-phase'] })
+    return visited
+  })
   await click(page, 'f3')
   await click(page, 'e5')
 
-  // Verify transform-in phase renders.
-  await expect(page.locator('.battlefield')).toHaveAttribute('data-phase', 'transform-in', { timeout: 5000 })
-  await page.waitForTimeout(180)
-  await shot(page, 'living-transform-in')
-
-  // Verify duel phase renders (transformed warriors fighting).
-  await expect(page.locator('.battlefield')).toHaveAttribute('data-phase', 'duel', { timeout: 5000 })
-  await page.waitForTimeout(1900)
-  await shot(page, 'living-duel')
-
-  // Verify transform-out phase renders (winning warrior returning to classic piece).
-  await expect(page.locator('.battlefield')).toHaveAttribute('data-phase', 'transform-out', { timeout: 6000 })
-  await page.waitForTimeout(200)
-  await shot(page, 'living-transform-out')
-
   // Verify full natural completion restores idle classic board with updated turn & square.
-  await expect(page.locator('.battlefield')).toHaveAttribute('data-phase', 'idle', { timeout: 5000 })
+  await expect(battlefield).toHaveAttribute('data-phase', 'idle', { timeout: 5000 })
   await expect(page.locator('.turn')).toContainText('Crimson')
+  const observed = await phases.jsonValue()
+  await phases.dispose()
+  expect(observed.filter(phase => phase !== 'done')).toEqual(['transform-in', 'duel', 'transform-out', 'idle'])
   await expect(page.locator('.ledger')).toContainText('Nxe5')
   await shot(page, 'living-after')
 
