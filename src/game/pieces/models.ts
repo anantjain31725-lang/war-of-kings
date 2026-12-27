@@ -1,6 +1,7 @@
 import type { PieceSymbol } from 'chess.js'
 import { Forge, type Point } from './forge.ts'
 import { horse } from './horse.ts'
+import { buildPawn } from './pawn.ts'
 import { sides, star, weapon } from './armory.ts'
 
 // Distinct readability-tuned scale per class (compact pawns keep back rank unobstructed; tall king with bold cross).
@@ -388,6 +389,7 @@ function leg(f: Forge, type: PieceSymbol, side: number) {
 }
 
 export function buildModel(type: PieceSymbol, detail = 1) {
+  if (type === 'p') return buildPawn(detail, height.p)
   const f = new Forge(detail)
   const riding = type === 'n'
   if (riding) horse(f)

@@ -7,6 +7,7 @@ import { clone } from 'three/addons/utils/SkeletonUtils.js'
 import type { Color, PieceSymbol } from 'chess.js'
 import { armyMaterial, preloadArmyMaterials } from './materials.ts'
 import { buildModel } from './models.ts'
+import { tintPawnColors } from './pawn.ts'
 import { motion, type Action } from './motion.ts'
 
 export type { Action }
@@ -23,6 +24,12 @@ function register(type: PieceSymbol, mesh: SkinnedMesh) {
   models.set(type, mesh)
 }
 
+function builtInModel(type: PieceSymbol) {
+  const mesh = buildModel(type)
+  if (type === 'p') tintPawnColors(mesh.geometry)
+  return mesh
+}
+
 async function loadModel(type: PieceSymbol, loader: GLTFLoader) {
   if (models.has(type)) return
   try {
@@ -33,7 +40,7 @@ async function loadModel(type: PieceSymbol, loader: GLTFLoader) {
   } catch {
     // Preserve play when a host strips binary assets or an interrupted request fails.
     fallbacks.push(type)
-    register(type, buildModel(type))
+    register(type, builtInModel(type))
   }
 }
 
@@ -60,7 +67,7 @@ export function preloadWarriors() {
 }
 
 export function boardGeometry(type: PieceSymbol) {
-  if (!models.has(type)) register(type, buildModel(type))
+  if (!models.has(type)) register(type, builtInModel(type))
   return boardModels.get(type) ?? models.get(type)!.geometry
 }
 

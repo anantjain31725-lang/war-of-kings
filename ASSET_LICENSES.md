@@ -31,3 +31,6 @@ The project license applies to custom source and original project assets to the 
 
 ## V1 refinement addition
 The four prebuilt armor atlas PNGs in public/assets/models/materials/ are derived from the original project procedural PBR material system and share the project GPL-3.0-or-later license. The runtime retains procedural fallback.
+
+## Phase 2 pawn
+The two pawn GLBs are original War of Kings procedural models under GPL-3.0-or-later. Their armor, face, cloth, sword and shield ship as part of the indexed mesh. Both factions use the existing project-owned atlas, with no new textures, recordings, or external model dependencies. The [pawn source](src/game/pieces/pawn.ts) and [asset specification](docs/phase-2-pawn/asset-specification.md) document regeneration and compatibility.

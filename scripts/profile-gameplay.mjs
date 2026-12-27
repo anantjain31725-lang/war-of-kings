@@ -6,8 +6,8 @@ import { promisify } from 'node:util'
 import { chromium, expect } from '@playwright/test'
 import { PerspectiveCamera, Vector3 } from 'three'
 
-const [url, output, mode] = process.argv.slice(2)
-if (!url || !output) throw new Error('Usage: node scripts/profile-gameplay.mjs <production URL> <output directory> [--record]')
+const [url, output, ...options] = process.argv.slice(2)
+if (!url || !output) throw new Error('Usage: node scripts/profile-gameplay.mjs <production URL> <output directory> [--record] [--pawn-capture]')
 await mkdir(output, { recursive: true })
 const viewport = { width: 1440, height: 900 }
 const browser = await chromium.launch({
@@ -19,7 +19,10 @@ const camera = new PerspectiveCamera(38, viewport.width / viewport.height, .06, 
 camera.position.set(0, 12.6, 7.2)
 camera.lookAt(0, -.25, 0)
 camera.updateMatrixWorld()
-const captureFen = 'rnbqkbnr/ppp2ppp/8/4p3/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2'
+const pawnCapture = options.includes('--pawn-capture')
+const capturePosition = pawnCapture
+  ? { fen: 'rnbqkbnr/ppp1pppp/8/3p4/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - 0 2', from: 'e4', to: 'd5' }
+  : { fen: 'rnbqkbnr/ppp2ppp/8/4p3/8/5N2/PPPPPPPP/RNBQKB1R w KQkq - 0 2', from: 'f3', to: 'e5' }
 const button = (page, name) => page.getByRole('button', { name, exact: true })
 const field = page => page.locator('.battlefield')
 const pause = (page, ms) => page.waitForTimeout(ms)
@@ -101,7 +104,7 @@ async function move(page, from, to) {
 async function loadCapture(page) {
   await button(page, 'Game records').click()
   await button(page, 'FEN').click()
-  await page.getByLabel('Game data').fill(captureFen)
+  await page.getByLabel('Game data').fill(capturePosition.fen)
   await button(page, 'Replace game from FEN').click()
   await expect(page.getByRole('dialog', { name: 'Game records' })).toHaveCount(0)
   await pause(page, 500)
@@ -185,7 +188,7 @@ try {
   const idle = await measure(page, 'idle')
   const normal = await measure(page, 'normal', () => move(page, 'e2', 'e4'))
   await loadCapture(page)
-  const capture = await measure(page, 'capture', () => move(page, 'f3', 'e5'))
+  const capture = await measure(page, 'capture', () => move(page, capturePosition.from, capturePosition.to))
   await button(page, 'More controls').click()
   await button(page, 'Restart battle').click()
   await button(page, 'Confirm').click()
@@ -198,7 +201,7 @@ try {
       i += 53
     }
   })
-  const result = { url, browser: browser.version(), headed: true, defaultStyle, viewport, ...rendering,
+  const result = { url, browser: browser.version(), headed: true, captureMove: capturePosition.from + capturePosition.to, defaultStyle, viewport, ...rendering,
     devices: gpu.gpu.devices, featureStatus: gpu.gpu.featureStatus, samples: [idle, pointer, normal, capture], pageErrors: errors }
   await writeFile(join(output, 'profile.json'), JSON.stringify(result, null, 2))
   await page.mouse.move(12, 66)
@@ -209,7 +212,7 @@ try {
     ...row, cpuPct: rounded(cpu.reduce((sum, p) => sum + p.oneCorePct, 0)), gpuProcessMemory,
   })) }, null, 2))
   assert.deepEqual(errors, [])
-  if (mode === '--record') {
+  if (options.includes('--record')) {
     const videoContext = await browser.newContext({ viewport, recordVideo: { dir: output, size: { width: 1152, height: 720 } } })
     const videoPage = await videoContext.newPage()
     const video = videoPage.video()
