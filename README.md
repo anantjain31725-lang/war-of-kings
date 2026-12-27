@@ -1,6 +1,10 @@
 # War of Kings — V1 Refinement
 An original medieval chess game blending reliable tactical chess with animated warriors in a castle courtyard. This repository begins with the tested V1 refinement snapshot; historical V1 and V2 are preserved separately.
 
+**[▶ Play Now — free public development preview](https://anantjain31725-lang.github.io/war-of-kings/)**
+
+Play against Stockfish AI or a friend on the same device. Living Chess, Warriors, and Classic modes are available. Online multiplayer requires a separately hosted room server; GitHub Pages hosts only the frontend.
+
 ![Warriors board](docs/screenshots/04-warriors-board.jpg)
 
 ## Run locally
@@ -30,4 +34,4 @@ Browser tests use Microsoft Edge by default; install the appropriate supported b
 - [Asset licenses and provenance](ASSET_LICENSES.md)
 
 ## Status
-Development repository, not a public hosted playable release. Local/AI play works; a separate deployed backend is required for internet-accessible rooms. Original source and project assets are GPL-3.0-or-later; third-party assets retain their own licenses.
+Public development preview (not a finished release). GitHub Actions deploys the tested Pages build from main automatically. Local/AI play works; a separate deployed backend is required for internet-accessible rooms. Original source and project assets are GPL-3.0-or-later; third-party assets retain their own licenses.

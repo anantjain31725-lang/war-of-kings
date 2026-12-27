@@ -25,7 +25,7 @@ function register(type: PieceSymbol, mesh: SkinnedMesh) {
 async function loadModel(type: PieceSymbol, loader: GLTFLoader) {
   if (models.has(type)) return
   try {
-    const gltf = await loader.loadAsync('/assets/models/' + type + '.glb')
+    const gltf = await loader.loadAsync(import.meta.env.BASE_URL + 'assets/models/' + type + '.glb')
     const mesh = gltf.scene.getObjectByName(type)
     if (!(mesh instanceof SkinnedMesh)) throw new Error('Missing skinned mesh')
     register(type, mesh)

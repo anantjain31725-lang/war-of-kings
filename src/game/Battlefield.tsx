@@ -34,7 +34,7 @@ function Reflections() {
       studio.dispose()
       generator.dispose()
     }
-    loader.loadAsync('/assets/textures/dusk_sky_1k.hdr').then(hdr => {
+    loader.loadAsync(import.meta.env.BASE_URL + 'assets/textures/dusk_sky_1k.hdr').then(hdr => {
       if (!active) { hdr.dispose(); generator.dispose(); return }
       hdr.mapping = EquirectangularReflectionMapping
       const map = generator.fromEquirectangular(hdr)

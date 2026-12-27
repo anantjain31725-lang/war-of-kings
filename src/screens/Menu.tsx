@@ -45,6 +45,7 @@ function NewGame({mode}:{mode:'ai'|'local'}) {
 function Lobby() {
   const [code,setCode] = useState('')
   const notice = useMatch(s=>s.notice)
+  if (import.meta.env.MODE === 'pages' && !import.meta.env.VITE_SERVER_URL) return <p>Online multiplayer requires a separately hosted room server. This public development preview supports AI and local multiplayer.</p>
   return <>
     <p>Share a private room code with your opponent. Both players must connect to the same game server.</p>
     {online.hasSession() && <button className="steel mb-3" onClick={online.resume}>Reconnect to room</button>}
@@ -114,7 +115,7 @@ export function Menu() {
         <p>War of Kings combines six original warrior models and a custom castle courtyard with stone textures from Amal Kumar and Dimitrios Savva on Poly Haven.</p>
         <p>Original artwork by OpenAI ImageGen. Music, ambience and effects by OpenAI Sound. Typography by the Cinzel and Source Sans teams.</p>
         <p>Powered by Three.js, React Three Fiber, chess.js and Stockfish 19 Lite by the Stockfish contributors and Nathan Rugg.</p>
-        <a className="link-btn" href="/credits.txt" target="_blank" rel="noreferrer">Licenses and credits</a>
+        <a className="link-btn" href={import.meta.env.BASE_URL + 'credits.txt'} target="_blank" rel="noreferrer">Licenses and credits</a>
       </>}
     </Modal>}
   </main>
