@@ -7,15 +7,15 @@ import { Fortress } from './Fortress'
 import { Heraldry } from './Heraldry'
 
 const maps = [
-  '/assets/textures/marble_rock_01_diff_1k.jpg',
-  '/assets/textures/marble_rock_01_nor_gl_1k.jpg',
-  '/assets/textures/marble_rock_01_rough_1k.jpg',
-  '/assets/textures/castle_wall_slates_diff_1k.jpg',
-  '/assets/textures/castle_wall_slates_nor_gl_1k.jpg',
-  '/assets/textures/castle_wall_slates_rough_1k.jpg',
-  '/assets/textures/monastery_stone_floor_diff_1k.jpg',
-  '/assets/textures/monastery_stone_floor_nor_gl_1k.jpg',
-  '/assets/textures/monastery_stone_floor_rough_1k.jpg',
+  import.meta.env.BASE_URL + 'assets/textures/marble_rock_01_diff_1k.jpg',
+  import.meta.env.BASE_URL + 'assets/textures/marble_rock_01_nor_gl_1k.jpg',
+  import.meta.env.BASE_URL + 'assets/textures/marble_rock_01_rough_1k.jpg',
+  import.meta.env.BASE_URL + 'assets/textures/castle_wall_slates_diff_1k.jpg',
+  import.meta.env.BASE_URL + 'assets/textures/castle_wall_slates_nor_gl_1k.jpg',
+  import.meta.env.BASE_URL + 'assets/textures/castle_wall_slates_rough_1k.jpg',
+  import.meta.env.BASE_URL + 'assets/textures/monastery_stone_floor_diff_1k.jpg',
+  import.meta.env.BASE_URL + 'assets/textures/monastery_stone_floor_nor_gl_1k.jpg',
+  import.meta.env.BASE_URL + 'assets/textures/monastery_stone_floor_rough_1k.jpg',
 ]
 
 const skyVertex = `

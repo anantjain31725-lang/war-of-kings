@@ -276,7 +276,7 @@ export function preloadArmyMaterials() {
     const loader = new TextureLoader()
     // Both armies share the same relief and metal/roughness data.
     const maps = await Promise.allSettled(['w-albedo', 'b-albedo', 'normal', 'orm'].map(
-      name => loader.loadAsync('/assets/models/materials/' + name + '.png'),
+      name => loader.loadAsync(import.meta.env.BASE_URL + 'assets/models/materials/' + name + '.png'),
     ))
     if (maps.some(map => map.status === 'rejected')) {
       // The original procedural material remains available if a host omits an atlas.

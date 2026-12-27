@@ -20,7 +20,7 @@ function mix() {
 export function unlockAudio() {
   if (effects || Howler.noAudio) return
   const track = (name: string, loop: boolean) => new Howl({
-    src: ['/assets/audio/' + name + '.mp3'], loop, sprite: loop ? {} : sprite,
+    src: [import.meta.env.BASE_URL + 'assets/audio/' + name + '.mp3'], loop, sprite: loop ? {} : sprite,
     onloaderror: () => console.warn('Audio unavailable', name),
   })
   score = track('score',true)

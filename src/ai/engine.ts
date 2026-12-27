@@ -37,7 +37,7 @@ export class Opponent {
     }
     this.timer = setTimeout(resolve, 18000)
     try {
-      const worker = new Worker('/engine/stockfish.js')
+      const worker = new Worker(import.meta.env.BASE_URL + 'engine/stockfish.js')
       this.worker = worker
       worker.onerror = () => resolve()
       worker.onmessage = ({ data }) => {
