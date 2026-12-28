@@ -40,6 +40,7 @@ export function GraphicsFallback({
       <p>{message}</p>
       {detail && <p style={{ fontSize: 13, opacity: 0.72, wordBreak: 'break-word' }}>{detail}</p>}
       {onRetry && <button className="gold mt-4" onClick={onRetry}>Retry renderer</button>}
+      <a className="steel mt-3" style={{ display: 'block', textAlign: 'center', padding: 12 }} href={`${import.meta.env.BASE_URL}graphics-help.html`} target="_blank" rel="noopener noreferrer">How to fix graphics errors</a>
       <button className="steel mt-3" onClick={onReturnToMenu}>Main menu</button>
     </div>
   </div>
