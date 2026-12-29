@@ -19,8 +19,8 @@ Open http://localhost:5173. Room server runs on port 3210. On Windows, the inclu
 
 - Play against AI (five Stockfish levels), local multiplayer, or private-code rooms (local backend required).
 - Chess rules, legal move hints, promotion, PGN/FEN, save/resume, clocks, draws and checkmate. Private rooms are untimed and in-memory.
-- Living Chess uses classic Staunton pieces at rest and transforms the two capture participants. Warriors mode uses the six identifiable avatars with small chess glyphs; Classic uses traditional pieces. Choose display mode in Settings → Gameplay. The 2D tactical view is the narrow-screen default.
-- Quiet move and capture playback, skip, checkmate surrender and 2D/mobile restoration. Capture visuals are still being refined.
+- Living Chess uses classic Staunton pieces at rest and transforms the two capture participants. Warriors mode uses the six identifiable avatars with small chess glyphs; Classic uses traditional pieces. Choose display mode in Settings → Gameplay. Auto selects 2D on compact portrait and landscape screens. 3D is available from the view switch.
+- The 2D board plays moves and captures in place without loading the 3D renderer. If the 3D battlefield fails, choose **Continue in 2D** to keep playing the same match.
 
 ## Verification
     npm run lint

@@ -9,6 +9,7 @@ export interface Sequence {
   battle: boolean
   cinematic: boolean
   living: boolean
+  flat?: boolean
 }
 
 export const clash = .29
@@ -28,15 +29,15 @@ export function ease(x: number) {
   return t * t * (3 - 2 * t)
 }
 
-export function sequence(move: Move, mate: boolean, settings: Options): Sequence {
+export function sequence(move: Move, mate: boolean, settings: Options, flat = false): Sequence {
   const instant = settings.fast || settings.reduced
-  const battle = !!move.captured && settings.cinematics && settings.pieceStyle !== 'classic' && !instant
+  const battle = !flat && !!move.captured && settings.cinematics && settings.pieceStyle !== 'classic' && !instant
   const cinematic = battle && settings.extendedCombat
   const living = battle && settings.pieceStyle === 'living'
-  const base = cinematic ? (living ? 5400 : 4200) : battle ? (living ? 2200 : 1800) : move.captured ? 360 : 250
-  const duration = instant ? 90 : base / settings.speed
-  const finale = mate && !instant ? 2700 / settings.speed : 0
-  return { move, start: performance.now(), cinematic, battle, living, duration, finale }
+  const base = flat ? (move.captured && settings.cinematics ? 480 : 220) : cinematic ? (living ? 5400 : 4200) : battle ? (living ? 2200 : 1800) : move.captured ? 360 : 250
+  const duration = instant ? (flat ? 0 : 90) : base / settings.speed
+  const finale = mate && !instant ? (flat ? 550 : 2700) / settings.speed : 0
+  return { move, start: performance.now(), cinematic, battle, living, duration, finale, flat }
 }
 
 function remap(t: number, from: readonly number[], to: readonly number[]) {
