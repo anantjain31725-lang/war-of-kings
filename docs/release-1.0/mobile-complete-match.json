@@ -1,0 +1,13 @@
+{
+  "game": "1858 Opera Game replay",
+  "plies": 33,
+  "finalFen": "1n1Rkb1r/p4ppp/4q3/4p1B1/4P3/8/PPP2PPP/2K5 b k - 1 17",
+  "durationSeconds": 20.468747800000003,
+  "checkmate": true,
+  "browser": "159.0.4402.78",
+  "viewport": {
+    "width": 844,
+    "height": 390
+  },
+  "pageErrors": []
+}

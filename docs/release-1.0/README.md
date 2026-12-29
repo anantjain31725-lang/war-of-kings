@@ -36,3 +36,5 @@ Verification on this branch passed 74 Vitest tests, 12 desktop and emulated mobi
 - Verify extended matches and performance on physical mobile devices.
 - Provision an HTTPS backend for public private rooms and test it from the deployed frontend. The current production preview is a static Pages build. The tested local room server uses in-memory state, so an instance restart ends its rooms.
 - Compare like-for-like full builds on candidate static hosting before changing the public address. Asset response timings alone cover part of the loading chain.
+
+The 844 × 390 landscape touch run also replayed a complete 33-ply match, including captures, queenside castling and checkmate. The game showed Silver Kingdom wins with 33 moves and displayed zero WebGL canvases throughout 2D play. [Final position and run result](mobile-complete-match.json) · [Result screenshot](mobile-landscape-checkmate.jpg).
