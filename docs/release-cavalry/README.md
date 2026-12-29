@@ -21,3 +21,17 @@ node --import tsx src/game/pieces/generate.mjs --board n
 ```
 
 Creative review should assess the horse and rider silhouette, the smaller shield and lance pennon, and the lance strike at the default tactical camera. The head and horse are still procedural sculpts and retain visible stylization at close range.
+
+## Gameplay and performance
+
+[Before tactical view](tactical-before.jpg) · [Revised tactical view](tactical-after.jpg) · [Knight capture recording](knight-gameplay.webm)
+
+Three focused, visible production runs used Edge on Ryzen 5 7535HS and Radeon 660M. Each measured the same opening interaction, e2–e4 and Nxe5. The silent capture recording shows the knight strike and a confirmed Nxe5 in the move ledger.
+
+| Build | Pointer FPS | Normal FPS | Knight capture FPS | Capture p95 | Capture median triangles |
+|---|---:|---:|---:|---:|---:|
+| [Main](profile-baseline.json) | 59.7 | 59.9 | 59.9 | 17.0 ms | 221,658 |
+| [Cavalry 1](profile-review-1.json) | 58.3 | 59.9 | 59.9 | 16.9 ms | 216,322 |
+| [Cavalry 2](profile-review-2.json) | 57.9 | 59.9 | 59.9 | 17.1 ms | 216,322 |
+
+Median draw counts stayed at 46 during capture and the idle board issued zero draws. A comparison across different board positions or a long session may give different figures.
