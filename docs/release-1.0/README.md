@@ -8,6 +8,20 @@ Baseline main is `4e6d113`, which contains the infantry redesign from [PR #13](h
 
 The [local production build baseline](desktop-local-baseline.json) ran in focused hardware-accelerated Edge at 1440 × 900 on Ryzen 5 7535HS / Radeon 660M. Pointer movement rendered 58.5 FPS, a normal pawn move 59.9 FPS, and a pawn capture 59.9 FPS, all with p95 of 17.1 ms. The idle board issued zero draws. The first public profiling attempt reached the renderer but timed out waiting for the normal move sample, so it produced no FPS result. The existing [Phase 2 evidence](../phase-2-pawn/README.md#performance-results) also shows substantial variation across sessions.
 
+### Follow-up desktop runs
+
+Headed production replay used the same opening pointer sweep, e2–e4 and exd5 fixture on each build. Data show rendered FPS with capture p95 where shown.
+
+| Build | Pointer FPS | Normal FPS | Pawn capture FPS | Capture p95 |
+|---|---:|---:|---:|---:|
+| [Phase 1.1 production preview](desktop-phase-1-1.json) | 58.3 | 59.9 | 59.9 | 17.1 ms |
+| [Current main, local repeat](desktop-local-repeat.json) | 57.7 | 59.8 | 59.9 | 16.8 ms |
+| [Current public Pages, retry](desktop-public-baseline.json) | 58.1 | 59.9 | 59.9 | 17.1 ms |
+| [2D change, desktop production preview](desktop-candidate.json) | 59.1 | 59.9 | 59.9 | 17.0 ms |
+
+
+The current pawn matched the Phase 1.1 capture frame rate in these runs and submitted 217,028 versus 244,548 triangles per median capture frame. Earlier slow Phase 2 runs remain in the record. These short runs measure a specific move and do not establish every class or extended-match frame rate. [Public desktop gameplay recording](desktop-public-gameplay.webm).
+
 ## 2D gameplay review
 
 The board now positions its animation in square coordinates. Normal moves translate the glyph between squares, castling also slides the rook, and a capture fades the defender at its actual square, including en passant. Promotion preserves the moving pawn appearance until landing. Portrait and compact landscape default to 2D. The 3D renderer is available from the view switch, and 3D recovery offers a 2D continuation of the active match. The match store owns the result and timing across both renderers.
@@ -18,7 +32,6 @@ Verification on this branch passed 74 Vitest tests, 12 desktop and emulated mobi
 
 ## Release items still open
 
-- Repeat the headed pawn performance baseline against the deployed production build and with a comparable Phase 1.1 build before extending the art changes.
 - Redesign and validate the five remaining classes, including weapon contact and grounded movement. Infantry is the sole approved Phase 2 character update in main.
 - Verify extended matches and performance on physical mobile devices.
 - Provision an HTTPS backend for public private rooms and test it from the deployed frontend. The current production preview is a static Pages build. The tested local room server uses in-memory state, so an instance restart ends its rooms.
