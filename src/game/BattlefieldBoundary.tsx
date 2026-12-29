@@ -4,6 +4,7 @@ interface BoundaryProps {
   children: ReactNode
   onReturnToMenu: () => void
   onRetry?: () => void
+  onUse2D?: () => void
 }
 
 interface BoundaryState {
@@ -13,8 +14,7 @@ interface BoundaryState {
 export function supportsWebGL(): boolean {
   try {
     const canvas = document.createElement('canvas')
-    return !!(window.WebGL2RenderingContext && canvas.getContext('webgl2')) ||
-      !!canvas.getContext('webgl')
+    return !!canvas.getContext('webgl2')
   } catch {
     return false
   }
@@ -25,12 +25,14 @@ export function GraphicsFallback({
   message,
   detail,
   onRetry,
+  onUse2D,
   onReturnToMenu,
 }: {
   title: string
   message: string
   detail?: string
   onRetry?: () => void
+  onUse2D?: () => void
   onReturnToMenu: () => void
 }) {
   return <div className="loading" role="alert">
@@ -40,6 +42,7 @@ export function GraphicsFallback({
       <p>{message}</p>
       {detail && <p style={{ fontSize: 13, opacity: 0.72, wordBreak: 'break-word' }}>{detail}</p>}
       {onRetry && <button className="gold mt-4" onClick={onRetry}>Retry renderer</button>}
+      {onUse2D && <button className="steel mt-3" onClick={onUse2D}>Continue in 2D</button>}
       <a className="steel mt-3" style={{ display: 'block', textAlign: 'center', padding: 12 }} href={`${import.meta.env.BASE_URL}graphics-help.html`} target="_blank" rel="noopener noreferrer">How to fix graphics errors</a>
       <button className="steel mt-3" onClick={onReturnToMenu}>Main menu</button>
     </div>
@@ -69,6 +72,7 @@ export class BattlefieldBoundary extends Component<BoundaryProps, BoundaryState>
         message="A graphics or asset loading error prevented the courtyard from rendering. Your match state is preserved."
         detail={this.state.error.message}
         onRetry={this.retry}
+        onUse2D={this.props.onUse2D}
         onReturnToMenu={this.props.onReturnToMenu}
       />
     }

@@ -129,7 +129,7 @@ function BoardShadows({ ready, quality, contextLost }: { ready: boolean; quality
   return null
 }
 
-function Battlefield() {
+function Battlefield({ onUse2D }: { onUse2D: () => void }) {
   const options = useOptions(useShallow(s => ({
     graphics: s.graphics, shadows: s.shadows, resolution: s.resolution,
     coordinates: s.coordinates, reduced: s.reduced, fast: s.fast,
@@ -166,6 +166,7 @@ function Battlefield() {
     setAttempt(a => a + 1)
   }, [])
   useEffect(() => {
+    if (!hasWebGL) return
     let active = true
     void preloadWarriors().then(status => {
       if (!active) return
@@ -178,16 +179,16 @@ function Battlefield() {
       setReady(true)
     })
     return () => { active = false }
-  }, [attempt])
+  }, [attempt, hasWebGL])
   if (!hasWebGL) {
     return <GraphicsFallback
       title="WebGL not supported"
-      message="War of Kings requires WebGL 2 hardware or software acceleration in Edge, Chrome, or Firefox."
-      onReturnToMenu={menu}
+      message="The 3D battlefield requires WebGL 2. You can continue this match in 2D."
+      onReturnToMenu={menu} onUse2D={onUse2D}
     />
   }
   const dpr = Math.min(window.devicePixelRatio,effectiveRes) * (adaptive ? adaptiveScales[tier] : 1)
-  return <BattlefieldBoundary onReturnToMenu={menu} onRetry={retry}>
+  return <BattlefieldBoundary onReturnToMenu={menu} onUse2D={onUse2D} onRetry={retry}>
     <div ref={containerRef} className="battlefield" data-ready={visible && !contextLost} data-phase="idle">
       <Canvas key={attempt} frameloop={options.graphics === 'high' && !options.reduced ? 'always' : 'demand'} shadows={effectiveShadows === 'low' ? false : {type:PCFShadowMap}} dpr={dpr}
         gl={{antialias:true,alpha:false,powerPreference:'high-performance',toneMapping:ACESFilmicToneMapping,toneMappingExposure:0.96}}
@@ -229,7 +230,7 @@ function Battlefield() {
         title="Graphics context lost"
         message="Your graphics driver reset the 3D view. Waiting for it to restore, or retry below. Your match is preserved."
         onRetry={retry}
-        onReturnToMenu={menu}
+        onReturnToMenu={menu} onUse2D={onUse2D}
       />}
     </div>
   </BattlefieldBoundary>

@@ -1,6 +1,8 @@
+import type { CSSProperties } from 'react'
 import { type Square } from 'chess.js'
 import { useMatch, canPlay, select } from '../store/match'
 import { useOptions } from '../store/settings'
+import { capturedAt, castle, other } from '../game/engine/rules'
 import { ChessGlyph, pieceTitles } from './ChessIcons'
 
 const files = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] as const
@@ -23,6 +25,17 @@ export function Minimap({ variant = 'mini' }: { variant?: 'mini' | 'full' }) {
   const displayFiles = flipped ? [...files].reverse() : files
   const full = variant === 'full'
   const playable = canPlay(state)
+  const animatedMove = full && sequence?.flat && sequence.duration > 0 ? sequence.move : null
+  const rookMove = animatedMove && castle(animatedMove)
+  const captured = animatedMove?.captured ? capturedAt(animatedMove) : null
+  const motion = (from: string, to: Square) => {
+    const direction = flipped ? -1 : 1
+    return {
+      '--from-x': (from.charCodeAt(0) - to.charCodeAt(0)) * 100 * direction + '%',
+      '--from-y': (Number(to[1]) - Number(from[1])) * 100 * direction + '%',
+      '--move-time': sequence!.duration + 'ms',
+    } as CSSProperties
+  }
 
   const describe = (square: Square) => {
     const piece = game.get(square)
@@ -52,6 +65,9 @@ export function Minimap({ variant = 'mini' }: { variant?: 'mini' | 'full' }) {
               const square = (file + rank) as Square
               const piece = game.get(square)
               const dark = ((file.charCodeAt(0) - 97) + (rank - 1)) % 2 === 0
+              const mover = animatedMove?.to === square ? animatedMove.from
+                : rookMove?.[1] === square ? rookMove[0] : null
+              const defeated = captured === square ? animatedMove?.captured : null
               const isSel = selected === square
               const isLast = last && (last.from === square || last.to === square)
               const isCheck = kingInCheck === square
@@ -81,7 +97,17 @@ export function Minimap({ variant = 'mini' }: { variant?: 'mini' | 'full' }) {
                 >
                   {full && showCoords && isLeftFile && <span className="coord-rank" aria-hidden="true">{rank}</span>}
                   {full && showCoords && isBottomRank && <span className="coord-file" aria-hidden="true">{file}</span>}
-                  {piece && <ChessGlyph type={piece.type} color={piece.color} size={full ? 38 : 18} />}
+                  {defeated && animatedMove && <span className="flat-captured" aria-hidden="true"
+                    style={{ '--move-time': sequence!.duration + 'ms' } as CSSProperties}>
+                    <ChessGlyph type={defeated} color={other(animatedMove.color)} size={38}/>
+                  </span>}
+                  {piece && (mover ? <span className="flat-move" aria-hidden="true" style={motion(mover, square)}>
+                    <ChessGlyph type={animatedMove?.to === square && animatedMove.promotion ? animatedMove.piece : piece.type}
+                      color={piece.color} size={38}/>
+                  </span> : <ChessGlyph type={piece.type} color={piece.color} size={full ? 38 : 18}/>)}
+                  {isCheck && full && sequence?.flat && sequence.finale > 0 &&
+                    <span className="flat-mate" aria-hidden="true"
+                      style={{ '--move-time': sequence.duration + 'ms', '--finale-time': sequence.finale + 'ms' } as CSSProperties}/>}
                   {isTarget && <i className={isCapture ? 'mm-cap' : 'mm-dot'} aria-hidden="true" />}
                 </button>
               )

@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect, useState, useRef, memo } from 'react'
+import { lazy, Suspense, useEffect, useState, useRef, useCallback, memo } from 'react'
 import {
   ArrowLeft, ArrowLeftRight, Settings as Gear, RotateCcw, FastForward, Camera, Eye,
   Flag, Handshake, History, FileText, Undo2, BookOpen, SkipForward, Shield, Swords,
@@ -10,7 +10,7 @@ import { online } from '../multiplayer'
 import { useMatch, start, menu, undo, skip, resign, agreeDraw, clocks, play } from '../store/match'
 import { useOptions } from '../store/settings'
 import { other, promotions, sideName, units } from '../game/engine/rules'
-import { useViewport } from '../hooks/useViewport'
+import { resolveBoardView, useViewport } from '../hooks/useViewport'
 import { IconButton, Modal, Utilities, formatTime } from '../components/Controls'
 import { ChessGlyph, pieceTitles } from '../components/ChessIcons'
 import { Minimap } from '../components/Minimap'
@@ -113,7 +113,6 @@ export function Game() {
   const [panel,setPanel] = useState<Panel|null>(null)
   const [ledger,setLedger] = useState(true)
   const fast = useOptions(o=>o.fast)
-  const pieceStyle = useOptions(o=>o.pieceStyle)
   const boardView = useOptions(o=>o.boardView)
   const showMinimap = useOptions(o=>o.showMinimap)
   const selectedPiece = selected ? game.get(selected) : null
@@ -126,19 +125,15 @@ export function Game() {
     s.thinking ? 'AI thinking' : selectedPiece && selected ? pieceTitles[selectedPiece.type] + ' · ' + units[selectedPiece.type] + ' · ' + selected : sideName[turn] + ' to move'
   const waiting = room && !room.started
   const confirm = {restart:()=>start(),resign,draw:agreeDraw,exit:menu}
-  const showSkip = !!(sequence && (sequence.battle || sequence.finale > 0))
-  const cinematic = !!(sequence && (sequence.cinematic || (!sequence.battle && sequence.finale > 0)))
-  const effectiveView = boardView === 'auto' ? (viewport.isPortraitNarrow ? '2d' : '3d') : boardView
+  const showSkip = !!(sequence && (sequence.battle || sequence.finale > 0 || sequence.flat && sequence.move.captured && sequence.duration > 0))
+  const cinematic = !!(sequence && !sequence.flat && (sequence.cinematic || (!sequence.battle && sequence.finale > 0)))
+  const effectiveView = resolveBoardView(boardView, viewport)
   const is2D = effectiveView === '2d'
-  const showCaptureOverlay = is2D && showSkip && pieceStyle !== 'classic'
-  const show3DCanvas = !is2D || showCaptureOverlay
-  const toggleView = () => useOptions.getState().update({ boardView: is2D ? '3d' : '2d' })
+  const select2D = useCallback(() => { skip(); useOptions.getState().update({ boardView: '2d' }) }, [])
+  const toggleView = () => is2D ? useOptions.getState().update({ boardView: '3d' }) : select2D()
   useEffect(() => {
-    // Warm warrior GLBs in memory on 2D matches so the first Living Chess capture starts immediately.
-    if (is2D && pieceStyle !== 'classic') {
-      void import('../game/pieces').then(({ preloadWarriors }) => preloadWarriors()).catch(() => {})
-    }
-  }, [is2D, pieceStyle])
+    if (sequence && !!sequence.flat !== is2D) skip(sequence)
+  }, [is2D, sequence])
 
   const sharedModals = <>
     {waiting && <Modal title="Waiting for opponent" close={menu}>
@@ -193,10 +188,10 @@ export function Game() {
   if (viewport.isMobile) {
     const modeClass = viewport.isPortraitNarrow ? 'mobile-portrait' : 'mobile-landscape'
     return <main className={`game mobile ${modeClass}${cinematic ? ' cinematic' : ''}${is2D ? ' view-2d' : ' view-3d'}`}>
-      {show3DCanvas && (
-        <div className={is2D ? 'cinematic-overlay' : 'mobile-3d-bg'}>
-          <BattlefieldBoundary onReturnToMenu={() => { if (is2D) skip(); else menu() }}>
-            <Suspense fallback={<div className="loading">Entering the courtyard…</div>}><Battlefield/></Suspense>
+      {!is2D && (
+        <div className="mobile-3d-bg">
+          <BattlefieldBoundary onReturnToMenu={menu} onUse2D={select2D}>
+            <Suspense fallback={<div className="loading">Entering the courtyard…</div>}><Battlefield onUse2D={select2D}/></Suspense>
           </BattlefieldBoundary>
         </div>
       )}
@@ -283,16 +278,16 @@ export function Game() {
         </div>
       )}
 
-      {showSkip && (!is2D || showCaptureOverlay) && <button className="skip mobile-skip" onClick={()=>skip()}><SkipForward size={18}/> Skip</button>}
+      {showSkip && <button className="skip mobile-skip" onClick={()=>skip()}><SkipForward size={18}/> Skip</button>}
       {sharedModals}
     </main>
   }
 
   return <main className={`game${cinematic ? ' cinematic' : ''}${is2D ? ' view-2d' : ' view-3d'}`}>
-    {show3DCanvas ? (
-      <div className={is2D ? 'cinematic-overlay' : undefined} style={is2D ? undefined : { position: 'absolute', inset: 0 }}>
-        <BattlefieldBoundary onReturnToMenu={is2D ? skip : menu}>
-          <Suspense fallback={<div className="loading">Entering the courtyard…</div>}><Battlefield/></Suspense>
+    {!is2D ? (
+      <div style={{ position: 'absolute', inset: 0 }}>
+        <BattlefieldBoundary onReturnToMenu={menu} onUse2D={select2D}>
+          <Suspense fallback={<div className="loading">Entering the courtyard…</div>}><Battlefield onUse2D={select2D}/></Suspense>
         </BattlefieldBoundary>
       </div>
     ) : (
@@ -329,7 +324,7 @@ export function Game() {
       <IconButton label={is2D ? 'Switch to 3D view' : 'Switch to 2D board'} icon={is2D ? Box : LayoutGrid} onClick={toggleView}/>
       <IconButton label="Flip board" icon={ArrowLeftRight} onClick={()=>set({flipped:!s.flipped})}/>
     </div>
-    {showSkip && (!is2D || showCaptureOverlay) && <button className="skip" onClick={()=>skip()}><SkipForward size={16}/> Skip <kbd>Space</kbd></button>}
+    {showSkip && <button className="skip" onClick={()=>skip()}><SkipForward size={16}/> Skip <kbd>Space</kbd></button>}
     {sharedModals}
   </main>
 }

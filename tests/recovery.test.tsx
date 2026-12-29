@@ -34,9 +34,13 @@ test('BattlefieldBoundary catches render failures and retries cleanly', () => {
   expect(screen.getByText('Courtyard ready')).toBeTruthy()
 })
 
-test('GraphicsFallback routes user back to the main menu', () => {
+test('GraphicsFallback offers 2D recovery, graphics help, and the main menu', () => {
   const onMenu = vi.fn()
-  render(<GraphicsFallback title="WebGL unavailable" message="No GPU context" onReturnToMenu={onMenu}/>)
+  const onUse2D = vi.fn()
+  render(<GraphicsFallback title="WebGL unavailable" message="No GPU context" onReturnToMenu={onMenu} onUse2D={onUse2D}/>)
+  fireEvent.click(screen.getByRole('button', { name: 'Continue in 2D' }))
+  expect(onUse2D).toHaveBeenCalledOnce()
+  expect(screen.getByRole('link', { name: 'How to fix graphics errors' }).getAttribute('href')).toBe('/graphics-help.html')
   fireEvent.click(screen.getByRole('button', { name: 'Main menu' }))
   expect(onMenu).toHaveBeenCalledOnce()
 })

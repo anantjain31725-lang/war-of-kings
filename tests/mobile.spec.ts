@@ -89,7 +89,7 @@ test.describe('mobile portrait 360x800 (Android)', () => {
 test.describe('mobile portrait 390x844 (iPhone)', () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
 
-  test('local capture triggers 3D cinematic, skip restores 2D board, promotion fits, optional 3D view works', async ({ page }) => {
+  test('2D capture is skippable, promotion fits, and optional 3D view works', async ({ page }) => {
     await page.goto('/')
     await button(page, 'Local multiplayer').waitFor()
     await page.evaluate(() => document.fonts.ready)
@@ -117,14 +117,14 @@ test.describe('mobile portrait 390x844 (iPhone)', () => {
     await expect(page.locator('[data-square="d5"] .mm-cap')).toBeVisible()
     await page.locator('[data-square="d5"]').tap()
 
-    // Cinematic 3D overlay starts with touch-friendly Skip button
+    // The 2D capture retains a touch-friendly Skip button
     const skipBtn = page.locator('.mobile-skip')
     await expect(skipBtn).toBeVisible()
     const skipBox = await skipBtn.boundingBox()
     expect(skipBox!.height).toBeGreaterThanOrEqual(42)
     await skipBtn.tap()
 
-    // 2D board reliably restores with updated position & turn
+    // The board settles on the authoritative position and turn
     await expect(page.getByLabel('Interactive 2D chess board')).toBeVisible()
     await expect(page.locator('.m-turn')).toContainText('Crimson')
     await expect(page.locator('[data-square="d5"]')).toHaveAttribute('aria-label', /White Pawn/)
@@ -164,8 +164,10 @@ test.describe('mobile landscape viewports', () => {
       await assertModalFits(page, `${vp.width}x${vp.height} setup modal`)
       await page.getByLabel('Time per player').selectOption('5')
       await button(page, 'Start battle').tap()
+      await expect(page.getByLabel('Interactive 2D chess board')).toBeVisible()
+      await expect(page.locator('canvas')).toHaveCount(0)
+      await button(page, 'Switch to 3D view').tap()
       await page.waitForSelector('.battlefield[data-ready=true]', { timeout: 30000 })
-      await page.waitForTimeout(1500)
       await assertNoOverflow(page, `${vp.width}x${vp.height} 3D board`)
       await shot(page, `mobile-${vp.width}x${vp.height}-landscape-3d`)
 

@@ -5,6 +5,12 @@ import { online, type RoomState } from '../multiplayer'
 import { canCheckmate, outcome, other, readGame, exportPgn, type Result, type Mode } from '../game/engine/rules'
 import { sequence, type Sequence } from '../game/combat/timeline'
 import { useOptions } from './settings'
+import { readViewport, resolveBoardView } from '../hooks/useViewport'
+
+function moveSequence(move: Move, mate: boolean) {
+  const options = useOptions.getState()
+  return sequence(move, mate, options, resolveBoardView(options.boardView, readViewport()) === '2d')
+}
 
 export type Config = { mode: Mode, level: Level, minutes: number, side: Color }
 type Clock = Record<Color, number>
@@ -173,7 +179,7 @@ function commit(move: Move) {
   const result = outcome(s.game)
   set({ history: [...s.history, next], result, ended: result ? Date.now() : 0,
     selected: null, promotion: null, thinking: false, remaining, pastClocks: [...s.pastClocks,remaining], ticking: 0,
-    sequence: sequence(next, result?.reason === 'Checkmate', useOptions.getState()) })
+    sequence: moveSequence(next, result?.reason === 'Checkmate') })
   saveMatch()
 }
 
@@ -234,5 +240,5 @@ export function receiveRoom(room: RoomState | null) {
   set({ ...next, room, result: room.result, ended: room.result ? Date.now() : 0,
     started, flipped: same ? s.flipped : next.flipped,
     spectate: !!same && s.spectate, resetCamera: same ? s.resetCamera : s.resetCamera + 1,
-    sequence: animate ? sequence(last, room.result?.reason === 'Checkmate', useOptions.getState()) : null })
+    sequence: animate ? moveSequence(last, room.result?.reason === 'Checkmate') : null })
 }
