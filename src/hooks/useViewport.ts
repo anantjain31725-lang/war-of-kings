@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import type { BoardView } from '../store/settings'
 
 export interface ViewportState {
   width: number
@@ -9,7 +10,7 @@ export interface ViewportState {
   isCoarse: boolean
 }
 
-function readViewport(): ViewportState {
+export function readViewport(): ViewportState {
   const width = typeof window !== 'undefined' ? window.innerWidth : 1440
   const height = typeof window !== 'undefined' ? window.innerHeight : 900
   const isCoarse = typeof window !== 'undefined' && typeof window.matchMedia === 'function'
@@ -25,6 +26,10 @@ function readViewport(): ViewportState {
     isMobile: isPortraitNarrow || isCompactLandscape,
     isCoarse,
   }
+}
+
+export function resolveBoardView(choice: BoardView, viewport: ViewportState) {
+  return choice === 'auto' ? (viewport.isMobile ? '2d' : '3d') : choice
 }
 
 export function useViewport(): ViewportState {

@@ -107,7 +107,7 @@ test('Living Chess starts classic, morphs into warriors on capture, returns to c
   await button(page, 'Close').click()
 })
 
-test('mobile 2D Living Chess auto-plays 3D capture and automatically restores 2D board without another tap', async ({ browser }) => {
+test('mobile 2D Living Chess capture completes without loading a 3D scene', async ({ browser }) => {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true })
   const page = await ctx.newPage()
   const mobileErrors: string[] = []
@@ -128,16 +128,16 @@ test('mobile 2D Living Chess auto-plays 3D capture and automatically restores 2D
     await button(page, 'FEN').tap()
     await page.getByLabel('Game data').fill('4k3/8/8/3p4/4P3/8/8/4K3 w - - 0 1')
     await button(page, 'Replace game from FEN').tap()
-    await page.waitForTimeout(800)
 
     await page.locator('[data-square="e4"]').tap()
     await page.locator('[data-square="d5"]').tap()
 
-    // Overlay mounts automatically for Living Chess capture...
-    await expect(page.locator('.cinematic-overlay')).toBeVisible()
-    // ...and automatically unmounts back to the synchronized 2D board without forcing a Skip tap!
-    await expect(page.getByLabel('Interactive 2D chess board')).toBeVisible({ timeout: 10000 })
-    await expect(page.locator('.cinematic-overlay')).toHaveCount(0)
+    await expect(page.locator('[data-square="d5"] .flat-captured')).toBeVisible()
+    await expect(page.getByLabel('Interactive 2D chess board')).toBeVisible()
+    await expect(page.locator('canvas')).toHaveCount(0)
+    await expect(page.locator('.flat-move')).toHaveCount(0)
+    expect(await page.evaluate(() => performance.getEntriesByType('resource')
+      .some(resource => resource.name.includes('/assets/models/')))).toBe(false)
     await expect(page.locator('.m-turn')).toContainText('Crimson')
     await expect(page.locator('[data-square="d5"]')).toHaveAttribute('aria-label', /White Pawn/)
     await expect(page.locator('[data-square="e4"]')).toHaveAttribute('aria-label', 'e4')
@@ -145,4 +145,28 @@ test('mobile 2D Living Chess auto-plays 3D capture and automatically restores 2D
   } finally {
     await ctx.close()
   }
+})
+
+test('WebGL unavailable on desktop can continue the same match in 2D', async ({ page }) => {
+  await page.addInitScript(() => {
+    const getContext = HTMLCanvasElement.prototype.getContext
+    HTMLCanvasElement.prototype.getContext = function (this: HTMLCanvasElement, kind: string, options?: unknown) {
+      if (kind === 'webgl2' || kind === 'webgl') return null
+      return Reflect.apply(getContext, this, [kind, options])
+    } as typeof getContext
+  })
+  await page.goto('/')
+  await button(page, 'Local multiplayer').click()
+  await button(page, 'Start battle').click()
+  await expect(page.getByRole('alert')).toContainText('WebGL not supported')
+  const help = page.getByRole('link', { name: 'How to fix graphics errors' })
+  const path = await help.getAttribute('href')
+  expect((await page.request.get(path!)).ok()).toBe(true)
+  await button(page, 'Continue in 2D').click()
+  await expect(page.getByLabel('Interactive 2D chess board')).toBeVisible()
+  await page.locator('[data-square=e2]').click()
+  await page.locator('[data-square=e4]').click()
+  await expect(page.locator('.ledger')).toContainText('e4')
+  await expect(page.locator('[data-square=e4]')).toHaveAttribute('aria-label', 'e4 White Pawn')
+  await expect(page.locator('canvas')).toHaveCount(0)
 })
