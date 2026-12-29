@@ -34,3 +34,6 @@ The four prebuilt armor atlas PNGs in public/assets/models/materials/ are derive
 
 ## Phase 2 pawn
 The two pawn GLBs are original War of Kings procedural models under GPL-3.0-or-later. Their armor, face, cloth, sword and shield ship as part of the indexed mesh. Both factions use the existing project-owned atlas, with no new textures, recordings, or external model dependencies. The [pawn source](src/game/pieces/pawn.ts) and [asset specification](docs/phase-2-pawn/asset-specification.md) document regeneration and compatibility.
+
+## Mounted knight refinement
+The revised cavalry armet, saddle cloth, horse barding, lance and shield are original procedural geometry under GPL-3.0-or-later. The combat and tactical knight use project-owned textures and the existing skeleton. See the [cavalry review](docs/release-cavalry/README.md) for provenance and export instructions.

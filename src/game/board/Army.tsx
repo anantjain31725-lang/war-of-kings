@@ -342,7 +342,8 @@ const UnitActor = memo(function UnitActor({square, type, color, seq, pieceStyle,
       const bind = seq.cinematic && !mounted
       const approach = ease((t - 0.025) / (bind ? 0.21 : 0.34))
       const settle = ease((t - 0.81) / 0.18)
-      const reach = { p: 0.82, n: 1.22, r: 1.18, b: 1.08, q: 0.96, k: 1.14 }[type]
+      // The lowered lance reaches the opponent near the end of the thrust.
+      const reach = { p: 0.82, n: 1.54, r: 1.18, b: 1.08, q: 0.96, k: 1.14 }[type]
       const jab = bind ? 0.145 * ease((t - 0.225) / 0.065) * (1 - ease((t - clash) / 0.074)) : 0
       const thrust = ease((t - 0.431) / 0.094) * (1 - ease((t - 0.575) / 0.142))
       const travel = Math.max(0, dist - reach) * approach + jab + (mounted ? 0.31 : 0.153) * thrust
@@ -376,19 +377,17 @@ const UnitActor = memo(function UnitActor({square, type, color, seq, pieceStyle,
     // Quiet move or castling rook move (never transforms in Living Chess!)
     const p = ease(rawT)
     const cavalry = type === 'n'
-    shadowVisible.current = !cavalry || p < 0.01 || p > 0.99
     const xFirst = Math.abs(tx - x) > Math.abs(tz - z)
     const px = MathUtils.lerp(x, tx, cavalry ? (xFirst ? ease(p * 1.5) : ease(3 * p - 2)) : p)
-    const py = cavalry ? Math.sin(Math.PI * p) * 0.35 : 0
     let pz = MathUtils.lerp(z, tz, cavalry ? (xFirst ? ease(3 * p - 2) : ease(p * 1.5)) : p)
     if (rookMove) pz -= sign * Math.sin(p * Math.PI) * 0.42
     const rotY = baseRotY + Math.atan2((tx - x) * sign, (tz - z) * sign) * ease(rawT * 6) * ease((1 - rawT) * 6)
     const act: Action = cavalry || Math.hypot(tx - x, tz - z) > 2 ? 'run' : 'walk'
     if (isLiving || pieceStyle === 'classic') {
-      setActor(cRoot, classicActor, true, px, py, pz, rotY, 1, act, rawT)
+      setActor(cRoot, classicActor, true, px, 0, pz, rotY, 1, act, rawT)
       if (wRoot) wRoot.visible = false
     } else {
-      setActor(wRoot, warriorActor, true, px, py, pz, rotY, 1, act, rawT)
+      setActor(wRoot, warriorActor, true, px, 0, pz, rotY, 1, act, rawT)
     }
   })
 

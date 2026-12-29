@@ -131,27 +131,16 @@ function mace(f: Forge) {
   }
 }
 
-/** Heavy tournament cavalry lance with conical steel vamplate and swallowtail pennon. */
+/** Field lance. The hand anchor and tip length match the combat rig. */
 function lance(f: Forge) {
-  pole(f, 0.84, -0.34, 0.0155)
-  // Tapered grip waist and flared vamplate cone guard
-  f.shell('plate', [
-    [0.04, 0.018, 0.018],
-    [0.062, 0.026, 0.026],
-    [0.105, 0.062, 0.062],
-    [0.125, 0.066, 0.066],
-    [0.142, 0.024, 0.024],
-    [0.21, 0.019, 0.019],
-  ], 18, { subdiv: 2 })
-  f.rod('gold', [0, 0.118, 0], [0, 0.132, 0], 0.068, 0.066, 18)
-  // Steel fluted lance head
-  f.blade('edge', 'steel', 0.81, 0.24, 0.024, 0.009, 0.011)
-  // Fluttering heraldic swallowtail pennon
-  f.quad('silk', [0.012, 0.62, 0], [0.25, 0.67, 0.02], [0.16, 0.72, -0.015], [0.012, 0.78, 0], 0, 0, 1, 1)
-  f.quad('silk', [0.012, 0.78, 0], [0.16, 0.72, -0.015], [0.25, 0.67, 0.02], [0.012, 0.62, 0], 0, 0, 1, 1)
-  f.quad('silk', [0.012, 0.62, 0], [0.24, 0.57, -0.025], [0.16, 0.72, -0.015], [0.012, 0.78, 0], 0, 0, 1, 1)
-  f.quad('silk', [0.012, 0.78, 0], [0.16, 0.72, -0.015], [0.24, 0.57, -0.025], [0.012, 0.62, 0], 0, 0, 1, 1)
-  f.relief('heraldry', [[0.04, 0.69], [0.075, 0.73], [0.11, 0.69], [0.075, 0.65]], 0.007, 0.003)
+  pole(f, .84, -.34, .0155)
+  f.shell('steel', [
+    [.054, .018, .018], [.087, .031, .031], [.11, .039, .039],
+    [.124, .036, .036], [.138, .019, .019],
+  ], 12, { subdiv: 1 })
+  f.blade('edge', 'steel', .81, .24, .02, .008, .008)
+  const pennon: [number, number][] = [[.014,.62],[.177,.62],[.139,.667],[.173,.702],[.014,.708]]
+  f.relief('silk', pennon, 0, .003, .003)
 }
 
 /** Original heraldic four-point compass star emblem. */
@@ -164,7 +153,7 @@ export function star(f: Forge, finish: Finish) {
 }
 
 /** Compound-curved medieval heater shield with steel rim, rivets and embossed emblem. */
-function shield(f: Forge) {
+function shield(f: Forge, cavalry: boolean) {
   const outline: [number, number][] = [
     [-0.142, 0.165], [0, 0.185], [0.142, 0.165],
     [0.132, 0.02], [0.104, -0.095], [0.056, -0.175],
@@ -173,7 +162,7 @@ function shield(f: Forge) {
   ]
   const layers: [Finish, number, number][] = [
     ['steel', 1.0, 0],
-    ['gold', 0.945, 0.01],
+    [cavalry ? 'leather' : 'gold', 0.945, 0.01],
     ['silk', 0.875, 0.017],
   ]
   for (const [finish, sc, z] of layers) {
@@ -181,11 +170,13 @@ function shield(f: Forge) {
       f.relief(finish, outline, 0, 0.0085, 0.011, 2.2)
     }, sc)
   }
-  f.frame([0, 0.005, 0.036], [0, 0, 0], () => star(f, 'heraldry'), 0.108)
+  if (cavalry) {
+    f.relief('hem', [[-.082,.075],[.078,.075],[.084,.051],[-.084,.051]], .031, .001, .004, 2)
+  } else f.frame([0, 0.005, 0.036], [0, 0, 0], () => star(f, 'heraldry'), 0.108)
   // Rim rivets
   for (const [rx, ry] of [[-0.11, 0.13], [0, 0.155], [0.11, 0.13], [-0.095, -0.04], [0.095, -0.04], [0, -0.185]]) {
     const rz = 0.022 - 2.2 * rx * rx
-    f.rod('gold', [rx, ry, rz], [rx, ry, rz + 0.01], 0.006, 0.0045, 8)
+    f.rod(cavalry ? 'bronze' : 'gold', [rx, ry, rz], [rx, ry, rz + 0.01], 0.006, 0.0045, 8)
   }
   // Leather arm straps on back
   f.rod('leather', [-0.06, 0.04, -0.025], [0.06, 0.04, -0.025], 0.01, 0.01, 8)
@@ -195,7 +186,7 @@ export function weapon(f: Forge, type: PieceSymbol, side: number, fist: Point) {
   if (side === 1) {
     if (type === 'p' || type === 'n') {
       const [x, y, z] = fist
-      f.frame([x, y + 0.042, z + 0.042], [-0.08, 0.34, -0.06], () => shield(f), type === 'n' ? 0.84 : 1.04)
+      f.frame([x, y + 0.042, z + 0.042], [-0.08, 0.34, -0.06], () => shield(f, type === 'n'), type === 'n' ? 0.84 : 1.04)
     } else if (type === 'q') {
       f.frame(fist, secondGrip, () => sword(f, false, true))
     }
