@@ -1,0 +1,335 @@
+{
+  "url": "http://127.0.0.1:4199/war-of-kings/",
+  "browser": "159.0.4402.78",
+  "headed": true,
+  "captureMove": "f3e5",
+  "defaultStyle": "hybrid",
+  "viewport": {
+    "width": 1440,
+    "height": 900
+  },
+  "renderer": "ANGLE (AMD, AMD Radeon(TM) 660M (0x00001681) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+  "visibility": "visible",
+  "hasFocus": true,
+  "module": "/war-of-kings/assets/index-CMIlKs2S.js",
+  "devices": [
+    {
+      "vendorId": 4098,
+      "deviceId": 5761,
+      "subSysId": 941692842,
+      "revision": 11,
+      "vendorString": "",
+      "deviceString": "AMD Radeon(TM) 660M",
+      "driverVendor": "AMD",
+      "driverVersion": "32.0.21030.11004"
+    },
+    {
+      "vendorId": 5140,
+      "deviceId": 140,
+      "subSysId": 0,
+      "revision": 0,
+      "vendorString": "",
+      "deviceString": "Microsoft Basic Render Driver",
+      "driverVendor": "Microsoft",
+      "driverVersion": "10.0.26100.10248"
+    }
+  ],
+  "featureStatus": {
+    "2d_canvas": "enabled",
+    "direct_rendering_display_compositor": "disabled_off_ok",
+    "gpu_compositing": "enabled",
+    "multiple_raster_threads": "enabled_on",
+    "opengl": "enabled_on",
+    "rasterization": "enabled",
+    "skia_graphite": "enabled_on",
+    "trees_in_viz": "disabled_off",
+    "video_decode": "enabled",
+    "video_encode": "enabled",
+    "webgl": "enabled",
+    "webgpu": "enabled",
+    "webnn": "disabled_off"
+  },
+  "samples": [
+    {
+      "kind": "idle",
+      "elapsedMs": 5010.5,
+      "drawingBuffer": [
+        1238,
+        774
+      ],
+      "rafFps": 59.9,
+      "renderedFps": 0,
+      "frameMs": {
+        "p50": 0,
+        "p95": 0,
+        "max": 0
+      },
+      "draws": {
+        "median": 0,
+        "max": 0
+      },
+      "triangles": {
+        "median": 0,
+        "max": 0
+      },
+      "cpu": [
+        {
+          "type": "browser",
+          "id": 11444,
+          "oneCorePct": 0.5
+        },
+        {
+          "type": "renderer",
+          "id": 19888,
+          "oneCorePct": 0
+        },
+        {
+          "type": "renderer",
+          "id": 23224,
+          "oneCorePct": 3.9
+        },
+        {
+          "type": "GPU",
+          "id": 9704,
+          "oneCorePct": 1.7
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "id": 16580,
+          "oneCorePct": 0.1
+        },
+        {
+          "type": "storage.mojom.StorageService",
+          "id": 2488,
+          "oneCorePct": 0
+        },
+        {
+          "type": "entity_extraction_service.mojom.Extractor",
+          "id": 6668,
+          "oneCorePct": 0
+        },
+        {
+          "type": "audio.mojom.AudioService",
+          "id": 6784,
+          "oneCorePct": 0.7
+        }
+      ],
+      "gpuProcessMemory": {
+        "Name": "pid_9704_luid_0x00000000_0x0000F4BD_phys_0",
+        "DedicatedUsage": 270999552,
+        "SharedUsage": 50028544
+      }
+    },
+    {
+      "kind": "pointer",
+      "elapsedMs": 5007.7,
+      "drawingBuffer": [
+        1238,
+        774
+      ],
+      "rafFps": 58.1,
+      "renderedFps": 57.9,
+      "frameMs": {
+        "p50": 16.7,
+        "p95": 17,
+        "max": 166.7
+      },
+      "draws": {
+        "median": 46,
+        "max": 48
+      },
+      "triangles": {
+        "median": 199300,
+        "max": 199428
+      },
+      "cpu": [
+        {
+          "type": "browser",
+          "id": 11444,
+          "oneCorePct": 4.9
+        },
+        {
+          "type": "renderer",
+          "id": 19888,
+          "oneCorePct": 0
+        },
+        {
+          "type": "renderer",
+          "id": 23224,
+          "oneCorePct": 34
+        },
+        {
+          "type": "GPU",
+          "id": 9704,
+          "oneCorePct": 34.5
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "id": 16580,
+          "oneCorePct": 0
+        },
+        {
+          "type": "storage.mojom.StorageService",
+          "id": 2488,
+          "oneCorePct": 0
+        },
+        {
+          "type": "entity_extraction_service.mojom.Extractor",
+          "id": 6668,
+          "oneCorePct": 0
+        },
+        {
+          "type": "audio.mojom.AudioService",
+          "id": 6784,
+          "oneCorePct": 0.7
+        }
+      ],
+      "gpuProcessMemory": {
+        "Name": "pid_9704_luid_0x00000000_0x0000F4BD_phys_0",
+        "DedicatedUsage": 291528704,
+        "SharedUsage": 52125696
+      }
+    },
+    {
+      "kind": "normal",
+      "elapsedMs": 267.1,
+      "drawingBuffer": [
+        1238,
+        774
+      ],
+      "rafFps": 59.9,
+      "renderedFps": 59.9,
+      "frameMs": {
+        "p50": 16.7,
+        "p95": 16.8,
+        "max": 16.8
+      },
+      "draws": {
+        "median": 45,
+        "max": 52
+      },
+      "triangles": {
+        "median": 206316,
+        "max": 206316
+      },
+      "cpu": [
+        {
+          "type": "browser",
+          "id": 11444,
+          "oneCorePct": 2.7
+        },
+        {
+          "type": "renderer",
+          "id": 19888,
+          "oneCorePct": 0
+        },
+        {
+          "type": "renderer",
+          "id": 23224,
+          "oneCorePct": 34.8
+        },
+        {
+          "type": "GPU",
+          "id": 9704,
+          "oneCorePct": 83.6
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "id": 16580,
+          "oneCorePct": 0
+        },
+        {
+          "type": "storage.mojom.StorageService",
+          "id": 2488,
+          "oneCorePct": 0
+        },
+        {
+          "type": "entity_extraction_service.mojom.Extractor",
+          "id": 6668,
+          "oneCorePct": 0
+        },
+        {
+          "type": "audio.mojom.AudioService",
+          "id": 6784,
+          "oneCorePct": 0.6
+        }
+      ],
+      "gpuProcessMemory": {
+        "Name": "pid_9704_luid_0x00000000_0x0000F4BD_phys_0",
+        "DedicatedUsage": 418586624,
+        "SharedUsage": 50028544
+      }
+    },
+    {
+      "kind": "capture",
+      "elapsedMs": 1819.2,
+      "drawingBuffer": [
+        1065,
+        666
+      ],
+      "rafFps": 59.9,
+      "renderedFps": 59.9,
+      "frameMs": {
+        "p50": 16.7,
+        "p95": 17.1,
+        "max": 17.3
+      },
+      "draws": {
+        "median": 46,
+        "max": 52
+      },
+      "triangles": {
+        "median": 216322,
+        "max": 216532
+      },
+      "cpu": [
+        {
+          "type": "browser",
+          "id": 11444,
+          "oneCorePct": 1.1
+        },
+        {
+          "type": "renderer",
+          "id": 19888,
+          "oneCorePct": 0
+        },
+        {
+          "type": "renderer",
+          "id": 23224,
+          "oneCorePct": 24.9
+        },
+        {
+          "type": "GPU",
+          "id": 9704,
+          "oneCorePct": 24
+        },
+        {
+          "type": "network.mojom.NetworkService",
+          "id": 16580,
+          "oneCorePct": 0.2
+        },
+        {
+          "type": "storage.mojom.StorageService",
+          "id": 2488,
+          "oneCorePct": 0
+        },
+        {
+          "type": "entity_extraction_service.mojom.Extractor",
+          "id": 6668,
+          "oneCorePct": 0
+        },
+        {
+          "type": "audio.mojom.AudioService",
+          "id": 6784,
+          "oneCorePct": 0.7
+        }
+      ],
+      "gpuProcessMemory": {
+        "Name": "pid_9704_luid_0x00000000_0x0000F4BD_phys_0",
+        "DedicatedUsage": 397017088,
+        "SharedUsage": 52125696
+      }
+    }
+  ],
+  "pageErrors": []
+}

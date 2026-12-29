@@ -8,6 +8,28 @@ import { sides, star, weapon } from './armory.ts'
 export const height = { p: 0.84, r: 1.08, n: 0.86, b: 1.05, q: 1.04, k: 1.18 }
 const width = { p: 0.94, r: 1.16, n: 0.96, b: 0.94, q: 0.84, k: 1.06 }
 
+function cavalryArmet(f: Forge) {
+  f.joint('Helm', 'Chest', [0, .835, 0])
+  f.shell('mail', [[.794, .068, .062], [.844, .056, .056], [.895, .062, .063]], 14)
+  f.shell('recess', [[.844, .052, .061, .002], [.915, .069, .079, .005], [.951, .062, .073]], 15)
+  f.shell('plate', [
+    [.923, .077, .088, -.01], [.95, .081, .086, -.012],
+    [.979, .061, .070, -.009], [1.002, .02, .033, -.011],
+  ], 20, { keel: .007 })
+  f.shell('steel', [
+    [.836, .053, .059, .016], [.867, .066, .082, .025],
+    [.899, .072, .092, .02], [.907, .071, .087, .014],
+  ], 18, { keel: .024 })
+  // Cheek hinges frame a narrow continuous sight slit.
+  for (const side of sides) {
+    f.rod('bronze', [side * .073, .909, .014], [side * .082, .909, .014], .010, .009, 7)
+    f.frame([side * .053, .859, .048], [0, side * .74, 0], () =>
+      f.relief('plate', [[-.023,.042],[.023,.043],[.027,-.007],[.004,-.025],[-.02,-.011]], .008, .003, .008))
+  }
+  // A discrete field-color tie marks the rear crest without a tournament plume.
+  f.tube('silk', [[0,.973,-.053],[0,1.007,-.091],[0,.976,-.145],[0,.936,-.163]], [.014,.02,.014,.004], 8, 5)
+}
+
 function helmet(f: Forge, type: PieceSymbol) {
   f.joint('Helm', 'Chest', [0, 0.835, 0])
   const royal = type === 'k' || type === 'q'
@@ -76,20 +98,6 @@ function helmet(f: Forge, type: PieceSymbol) {
       f.rod('gold', [-0.048, 1.01, 0.07 * s], [0.048, 1.01, 0.07 * s], 0.009, 0.009, 8)
       f.tube('heraldry', [[0.086 * s, 0.98, 0], [0.058 * s, 1.09, 0], [0, 1.2, 0]], [0.009, 0.008, 0.005], 10, 8)
     }
-  } else if (type === 'n') {
-    // Fluted cavalry armet crest with sweeping horsehair plume
-    f.tube('gold', [[0, 0.93, 0.082], [0, 1.015, 0.01], [0, 0.95, -0.085]], [0.009, 0.016, 0.009], 12, 8)
-    f.tube('silk', [
-      [0, 1.018, -0.005],
-      [0, 1.095, -0.055],
-      [0, 1.07, -0.15],
-      [0, 0.95, -0.225],
-    ], [0.018, 0.036, 0.028, 0.006], 14, 10)
-    f.tube('hem', [
-      [0, 1.06, -0.065],
-      [0, 1.03, -0.165],
-      [0, 0.91, -0.245],
-    ], [0.014, 0.018, 0.004], 10, 8)
   } else if (heavy) {
     // Heavy Guardian greathelm crowned with unmistakable wide fortress crenellations
     f.shell('steel', [
@@ -261,9 +269,10 @@ function torso(f: Forge, type: PieceSymbol) {
   // Heraldic chest emblem
   f.frame([0, 0.706, 0.125], [0, 0, 0], () => star(f, royal ? 'gold' : 'silk'), 0.058)
 
-  // Decorative gilded breastplate piping, rondels & bishop stole
+  // The cavalry cuirass retains the full chest profile under silver or blackened trim.
+  const trim = type === 'n' ? 'steel' : 'gold'
   for (const s of sides) {
-    f.tube('gold', [
+    f.tube(trim, [
       [0, 0.568, 0.102],
       [s * 0.065 * wide, 0.675, 0.112],
       [s * 0.102 * wide, 0.76, 0.078],
@@ -314,7 +323,7 @@ function arm(f: Forge, type: PieceSymbol, side: number) {
         [0.052, 0.068, 0.072],
         [0.08, 0.048, 0.052],
       ], 16, { subdiv: 1 })
-      f.shell('gold', [[0.016, 0.077, 0.084], [0.026, 0.075, 0.082]], 16, { subdiv: 1 })
+      f.shell(type === 'n' ? 'steel' : 'gold', [[0.016, 0.077, 0.084], [0.026, 0.075, 0.082]], 16, { subdiv: 1 })
     }
   }, heavy ? 1.18 : type === 'q' ? 0.86 : 0.98)
 
@@ -328,7 +337,7 @@ function arm(f: Forge, type: PieceSymbol, side: number) {
   f.rod('mail', elbow, fist, 0.038, 0.028, 10)
   const wrist: Point = [fist[0], fist[1] + 0.008, fist[2] - 0.032]
   f.rod('plate', elbow, wrist, 0.046, 0.032, 14)
-  f.rod('gold', wrist, fist, 0.033, 0.029, 12)
+  f.rod(type === 'n' ? 'steel' : 'gold', wrist, fist, 0.033, 0.029, 12)
 
   f.joint('Hand' + name, 'Elbow' + name, fist)
   const [px, py, pz] = fist
@@ -392,11 +401,12 @@ export function buildModel(type: PieceSymbol, detail = 1) {
   if (type === 'p') return buildPawn(detail, height.p)
   const f = new Forge(detail)
   const riding = type === 'n'
-  if (riding) horse(f)
+  if (riding) horse(f, detail > .8)
   f.frame(riding ? [0, 0.25, -0.03] : [0, 0, 0], [0, 0, 0], () => {
     f.joint('Hip', riding ? 'Mount' : null, [0, 0.48, 0])
     torso(f, type)
-    helmet(f, type)
+    if (riding) cavalryArmet(f)
+    else helmet(f, type)
     cloak(f, type)
     for (const side of sides) {
       arm(f, type, side)

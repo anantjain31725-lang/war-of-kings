@@ -122,16 +122,15 @@ export function motion(type: PieceSymbol, action: Action, skeleton: Skeleton) {
       const queen = type === 'q'
 
       if (mounted) {
-        // Dramatic rearing warhorse cavalry charge & couched lance strike!
-        shift(zero, [0, 0.04, -0.05], [0, 0.12, -0.09], [0, -0.05, 0.16], [0, -0.04, 0.11], zero)
-        rotate(body, 0, -0.18, -0.34, 0.14, 0.06, 0)
-        rotate('Neck', 0, -0.26, -0.22, 0.34, 0.18, 0)
+        // The hind legs stay on the board while the rider levels the lance.
+        shift(zero, [0, 0, -.021], [0, 0, -.04], [0, 0, .105], [0, 0, .064], zero)
+        rotate('Neck', 0, -.11, -.08, .18, .09, 0)
         rotate('Chest', 0, [-0.12, -0.16, 0], [-0.18, -0.32, 0.05], [0.32, 0.12, -0.05], [0.22, 0.2, 0], 0)
         rotate('UpperR', 0, -0.22, -0.55, -1.24, -0.72, 0)
         rotate('ElbowR', 0, -0.45, -0.58, -0.08, -0.22, 0)
-        rotate('HandR', 0, 0.65, 1.18, 1.88, 1.48, 0)
-        rotate('ForeR', 0, -0.65, -1.12, -0.12, 0, 0)
-        rotate('ForeL', 0, -0.48, -0.92, -0.22, 0, 0)
+        rotate('HandR', 0, 0.65, 1.18, 2.02, 1.6, 0)
+        rotate('ForeR', 0, -.09, -.21, 0, 0, 0)
+        rotate('ForeRKnee', 0, .08, .14, 0, 0, 0)
         rotate('Tail', 0.1, 0.42, 0.68, 0.54, 0.32, 0.1)
         rotate('Cape', 0, 0.25, 0.48, 0.62, 0.42, 0)
         if (hasCapeLow) rotate('CapeLow', 0, 0.15, 0.36, 0.48, 0.24, 0)
